@@ -98,7 +98,12 @@ RESULTS は P1e/P1f の凍結対象（`prototypes/mv_electron/p1e_common.targets
 
 ## 終わった段階のキャッシュの圧縮（2026-10-19）
 
-`scripts/archive_run.sh <dir>` で `~/.cache/chatcarlo/archive/` に `tar` + `zstd -19` で保存している。全ファイルの SHA256 を
+`scripts/archive_run.sh <dir>` で `~/.cache/chatcarlo/archive/` に `tar` + `zstd -19` で保存している。
+**2026-11-23（使用者の指示、OS 更新の容量確保）: `archive/` の中身（59 ファイル）は個人 Drive の
+`マイドライブ/chatcarlo_archive/archive/` へ移した（SHA256 照合済み）。手元の `archive/` は空なので、下の表のアーカイブを
+展開するときは Drive から取ってくる。** 同日 `p8a`・`p9a` も圧縮して `chatcarlo_archive/runs/` に置いたが、どちらも「残す」と決めていた
+（下の英語の節: P9a/P9c の材料読み込みで照合される）と後で気づき、同日 Drive から展開して戻した。
+Drive に置くのは移す前に「残す」一覧と照合してから。全ファイルの SHA256 を
 記録し、展開して照合してから元をゴミ箱に移す。展開先は `<label>.origin` に記録されている。展開は
 `zstd -dc <archive>.tar.zst | tar -xf - -C "$(cat <archive>.origin)"`。
 
