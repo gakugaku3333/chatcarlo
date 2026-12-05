@@ -1,0 +1,36 @@
+08:19:56 new ok
+08:22:56 timeout ['exec']
+08:23:10 uploaded
+08:23:12 boot n of Colab CLI is available: 0.8.1 (current: 0.7.5)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+LAUNCHED
+08:24:23 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:25:27 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:26:35 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:27:36 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:28:43 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:29:44 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:30:55 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:31:58 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:33:12 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:34:24 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:35:26 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:36:28 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:37:36 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:38:39 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:39:54 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:41:00 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:42:14 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:46:14 timeout ['exec']
+08:49:24 timeout ['exec']
+08:49:36 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:50:37 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:54:37 timeout ['exec']
+08:54:59 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'LIBARCHIVE
+08:55:04 got results.json
+08:55:05 got worker.log
+08:55:06 got gpu.txt
+08:55:06 final state RUNNING
+08:55:08 stopped
