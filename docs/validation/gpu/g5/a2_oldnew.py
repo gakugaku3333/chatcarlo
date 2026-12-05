@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent;sys.path[:0]=[str(HERE.parents[3]),str(HERE
 import a2_judge as J
 from prototypes.mv_electron import analysis_p7 as p7
 from prototypes.mv_electron.gpu import p7_core
-ROOT=HERE.parents[3];ARCH=Path.home()/'.cache/chatcarlo/archive';RUN=HERE/'a2_run';out={}
+ROOT=HERE.parents[3];ARCH=J.archive_dir();RUN=HERE/'a2_run';out={}
 keep=[f'results/production_{c}/result.npz' for c in 'ABC'];tables={}
 with subprocess.Popen(['zstd','-dc',str(ARCH/'p7_results.tar.zst')],stdout=subprocess.PIPE) as z,tarfile.open(fileobj=z.stdout,mode='r|') as t:
     for m in t:

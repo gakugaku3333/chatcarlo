@@ -97,12 +97,22 @@ def retry_eligible(statistics,*,kind,healthy=True,retried=False):
     return bool(failed.sum()==1 and not insufficient.any())
 
 
+def archive_dir():
+    """Local stage archive, or its Drive copy (moved there 2026-11-23; see docs/validation/mv/STATUS.md)."""
+    local=Path.home()/'.cache/chatcarlo/archive'
+    if (local/'p7_results.tar.zst').exists():return local
+    for drive in sorted((Path.home()/'Library/CloudStorage').glob('GoogleDrive-*')):
+        candidate=drive/'マイドライブ'/'chatcarlo_archive'/'archive'
+        if (candidate/'p7_results.tar.zst').exists():return candidate
+    raise FileNotFoundError('p7_results.tar.zst: not in ~/.cache/chatcarlo/archive nor Drive chatcarlo_archive/archive')
+
+
 def saved_regression(archive=None):
     """Read only required archived tables; never restore whole history archives."""
     import io
     import subprocess
     import tarfile
-    archive=Path.home()/'.cache/chatcarlo/archive' if archive is None else Path(archive)
+    archive=archive_dir() if archive is None else Path(archive)
     reference_hashes(4);reference_hashes(5)
     stored=json.loads((common.ROOT/'docs/validation/mv/p7/analysis.json').read_text())['conditions']
     reports={};tables={};receipts={}

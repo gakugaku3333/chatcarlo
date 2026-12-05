@@ -106,6 +106,13 @@ RESULTS は P1e/P1f の凍結対象（`prototypes/mv_electron/p1e_common.targets
 Drive に置くのは移す前に「残す」一覧と照合してから。全ファイルの SHA256 を
 記録し、展開して照合してから元をゴミ箱に移す。展開先は `<label>.origin` に記録されている。展開は
 `zstd -dc <archive>.tar.zst | tar -xf - -C "$(cat <archive>.origin)"`。
+**2026-12-05（使用者の指示、容量削減）**: 10-19 に圧縮済みのはずの `p7/work/pilot`（2.9 GB）が手元に残っていた（戻した経緯の記録はない）。
+Drive の `p7_work_pilot.sha256` と手元の 315 ファイルを全件照合して一致、Drive の `.tar.zst` も最後まで展開できて 315 ファイルを確認してから、
+`~/.Trash/p7_work_pilot_2026-12-05/` へ移した。移した後に両スイートを通した（11-08 に消した 1.3 GB の欠落確認と兼ねる）:
+MV 1808 passed・17 skipped（skip の理由は退避済みの生データ・ELSEPA GS・記録済み 10 MV 計算・GPU なしの既知のもの）、`tests/` 1114 passed・1 failed。
+失敗の `test_gpu_g5_a2_judge.py::test_saved_gpu_regression` は、11-23 に `archive/` を Drive へ移したため `a2_judge.saved_regression()` の
+既定の場所 `~/.cache/chatcarlo/archive/p7_results.tar.zst` が無いことによる。Drive の `chatcarlo_archive/archive/` を渡すと合格（A・B・C・stack、
+読み込みに約 10 分）。同日、`a2_judge.archive_dir()` で手元に無ければ Drive を探すようにし（`a2_oldnew.py` も同じ）、`tests/test_gpu_g5_a2_judge.py` 17 passed（8 分）。両スイートの一時出力は空きを最大 4 GiB 減らした（15 → 11 GiB）。確認はテストだけで、退避したフォルダーを読む CLI 経路（`run_p7 analyse` は Drive から `p7_work_pilot` を展開すれば動く想定、11-08 分の G5 側は読む経路の有無を未調査）は走らせていない。テスト後に残った pytest の一時出力 4.1 GB は `~/.Trash/pytest-of-oishifamily_2026-12-05/` へ。未着手の候補: `p9c2/prod_prostate*`（`seed_ratio` の参照の取り直しまで保留）、`runs/mv_water_4mv_20261024/entry` 742 MB・`runs/diag_water_60kev_gpu/add50M_20261026` 265 MB（圧縮記録を書いてから）、`g5/a3/therapy_bundle_2026-11-01` 278 MB。ユーザーがゴミ箱を空にした後の `df` の空きは 16 GiB（pytest の一時出力を移す前 12 GiB）。
 
 | アーカイブ | 元の場所 | ファイル数 | 圧縮前 → 圧縮後 | 展開が必要になる作業 |
 |---|---|---|---|---|
