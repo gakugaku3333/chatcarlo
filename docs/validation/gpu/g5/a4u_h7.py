@@ -31,6 +31,9 @@ EXPECTED_SPEC = {'H3a': 'local-deposition', 'H3b': 'local-deposition',
                  'PDD_20keV_0.25cm_new_N': 'electron-transport', 'PDD_60keV_1.0cm_existing': 'electron-transport',
                  'PDD_60keV_0.25cm_preregistered': 'electron-transport'}
 H6_MANDATORY = ('A1', 'A2', 'A3', 'B', 'B6', 'C2')
+# User acknowledgement of the substitute evidence (needs_user rows), keyed by (file, old sha256).
+USER_ACK = {('g5_base.h', '1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96'): '2026-12-05 「了承して閉じる」',
+            ('photon_physics.h', '04a764e19b072012c4cf03bea7c078852e9447c12968480932370e8e4bbd382b'): '2026-12-05 「了承して閉じる」'}
 
 # Source-hash differences already explained. `stages` must cover every stage holding `old`;
 # `new` must equal the current tree. Kinds:
@@ -279,7 +282,7 @@ def main():
                        needs_user=True, evidence=r['evidence'] + '; preprocessed without P5_GPU, CPU flags',
                        note='not procedure (A): no saved batch exists for H5/PDD (raw batches deleted 2026-11-05)')
             devices = {st: conds[st].get('device', 'cpu (therapy CPU twin; no device field)') for st in r['stages']}
-            row['devices'] = devices
+            row['devices'] = dict(sorted(devices.items()))
             row['ok'] = row['ok'] and all('cpu' in str(d) for d in devices.values())
         else:
             e = load(r['evidence_file'])
@@ -297,7 +300,10 @@ def main():
         ev.append(row)
     check('resolution_evidence', all(r['ok'] for r in ev), ev)
 
-    needs_user = [r for r in ev if r.get('needs_user')]
+    for r in ev:
+        if r.get('needs_user') and (r['file'], r['old']) in USER_ACK:
+            r['user_acknowledged'] = USER_ACK[(r['file'], r['old'])]
+    needs_user = [r for r in ev if r.get('needs_user') and not r.get('user_acknowledged')]
     ok = all(c['status'] == 'match' for c in checks)
     out = dict(stage='A4u-H7', version=2, scope='identity only; no physics value is computed or printed',
                status=('pass_pending_user_acknowledgement' if needs_user else 'pass') if ok else 'mismatch',

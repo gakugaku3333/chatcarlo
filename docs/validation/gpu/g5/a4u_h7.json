@@ -2,56 +2,8 @@
  "stage": "A4u-H7",
  "version": 2,
  "scope": "identity only; no physics value is computed or printed",
- "status": "pass_pending_user_acknowledgement",
- "needs_user": [
-  {
-   "file": "g5_base.h",
-   "old": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
-   "kind": "cpu_preprocessor",
-   "old_matches_record": true,
-   "preprocessed_sha256": [
-    "359f79c18a755c7998206f9243bfcdb213e795baa2794eb38e38364a7bb1dfe1",
-    "359f79c18a755c7998206f9243bfcdb213e795baa2794eb38e38364a7bb1dfe1"
-   ],
-   "ok": true,
-   "needs_user": true,
-   "evidence": "all listed stages ran the CPU twin; 7045bbb added NAN inside #if defined(P5_GPU); preprocessed without P5_GPU, CPU flags",
-   "note": "not procedure (A): no saved batch exists for H5/PDD (raw batches deleted 2026-11-05)",
-   "devices": {
-    "PDD_60keV_1.0cm_existing": "cpu (therapy CPU twin; no device field)",
-    "PDD_20keV_0.25cm_new_N": "cpu (therapy CPU twin; no device field)",
-    "H3b": "cpu",
-    "H3a": "cpu twin of the GPU engine (engine=\"gpu\", gpu_device=\"cpu\")",
-    "PDD_60keV_0.25cm_preregistered": "cpu (therapy CPU twin; no device field)",
-    "H5_60": "cpu (therapy CPU twin; no device field)",
-    "H5_20": "cpu (therapy CPU twin; no device field)"
-   }
-  },
-  {
-   "file": "photon_physics.h",
-   "old": "04a764e19b072012c4cf03bea7c078852e9447c12968480932370e8e4bbd382b",
-   "kind": "batch_rerun",
-   "ok": true,
-   "evidence_file": "a4u_h7_h3b_batch0.json",
-   "evidence_status": "identical",
-   "evidence_sources_equal_current_tree": true,
-   "condition_fields_differing": {
-    "bundle_sha256": {
-     "saved": "e9f44d8c98cf48ee3188a1b6cddba5ccba712b4d46961ba3e44b166e50478492",
-     "now": "162654c86037aad6eb26c3090cc96a475eee25148916189c25c512200843bdbb"
-    },
-    "inputs": [
-     "photon_generator_sha256"
-    ],
-    "sources": [
-     "g5_base.h",
-     "photon_physics.h"
-    ]
-   },
-   "needs_user": true,
-   "note": "procedure (A) covers a one-field difference only; this condition differs in more than one field, so the batch identity is evidence, not procedure (A)"
-  }
- ],
+ "status": "pass",
+ "needs_user": [],
  "checks": [
   {
    "check": "gate_verdicts",
@@ -881,14 +833,15 @@
      "evidence": "all listed stages ran the CPU twin; 7045bbb added NAN inside #if defined(P5_GPU); preprocessed without P5_GPU, CPU flags",
      "note": "not procedure (A): no saved batch exists for H5/PDD (raw batches deleted 2026-11-05)",
      "devices": {
-      "PDD_60keV_1.0cm_existing": "cpu (therapy CPU twin; no device field)",
-      "PDD_20keV_0.25cm_new_N": "cpu (therapy CPU twin; no device field)",
-      "H3b": "cpu",
       "H3a": "cpu twin of the GPU engine (engine=\"gpu\", gpu_device=\"cpu\")",
-      "PDD_60keV_0.25cm_preregistered": "cpu (therapy CPU twin; no device field)",
+      "H3b": "cpu",
+      "H5_20": "cpu (therapy CPU twin; no device field)",
       "H5_60": "cpu (therapy CPU twin; no device field)",
-      "H5_20": "cpu (therapy CPU twin; no device field)"
-     }
+      "PDD_20keV_0.25cm_new_N": "cpu (therapy CPU twin; no device field)",
+      "PDD_60keV_0.25cm_preregistered": "cpu (therapy CPU twin; no device field)",
+      "PDD_60keV_1.0cm_existing": "cpu (therapy CPU twin; no device field)"
+     },
+     "user_acknowledged": "2026-12-05 「了承して閉じる」"
     },
     {
      "file": "photon_physics.h",
@@ -912,7 +865,8 @@
       ]
      },
      "needs_user": true,
-     "note": "procedure (A) covers a one-field difference only; this condition differs in more than one field, so the batch identity is evidence, not procedure (A)"
+     "note": "procedure (A) covers a one-field difference only; this condition differs in more than one field, so the batch identity is evidence, not procedure (A)",
+     "user_acknowledged": "2026-12-05 「了承して閉じる」"
     }
    ]
   }
