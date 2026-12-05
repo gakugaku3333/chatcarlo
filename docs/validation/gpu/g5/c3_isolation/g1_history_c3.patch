@@ -1,0 +1,46 @@
+--- /Users/oishifamily/Projects/viveMonte/chatcarlo/gpu/g1_history.h	2026-11-03 12:15:02
++++ chatcarlo/gpu/g1_history.h	2026-12-06 07:24:43
+@@ -1,3 +1,6 @@
++#ifndef C3_EXP
++#define C3_EXP 0
++#endif
+ #ifndef G1_HISTORY_H
+ #define G1_HISTORY_H
+ #define G5_PHOTON_LOCAL
+@@ -160,7 +163,12 @@
+             int m=g1_material(x,y,z,g);const double *pt=g1_photons(t,m);
+             if(trace && step<trace_capacity){double *a=trace+8*step;a[0]=step;a[1]=x;a[2]=y;a[3]=z;a[4]=m;a[5]=rng->calls;a[6]=e;a[7]=tau;}
+             if(e<5){out[1]+=e;out[2+m]+=e;rec[3]=0;rec[8]=0;break;}
++            double LP[32],LC[32],LR[32],LF[32];int LI[32];double lpart[4];
++#if C3_EXP&1
++            g1_mu(e,m,t,LP,LC,LR,LI,LF,lpart);double pp=lpart[1],pc=lpart[2],pr=lpart[3],total=pp+pc+pr;
++#else
+             double pp=g5_total(pt,e,0),pc=g5_total(pt,e,1),pr=g5_total(pt,e,2),total=pp+pc+pr;
++#endif
+             double mu=total*g1_row(t,DENS)[m],boundary[2];g1_boundary(x,y,z,dx,dy,dz,g,boundary);
+             double tb=mu*boundary[0];bool interact=tau<tb;double ds=interact?tau/(mu>0?mu:1e-30):boundary[0];
+             double o[3]={x,y,z},dir[3]={dx,dy,dz},hit[4];g1_detector(o,dir,ds,g->det,hit);
+@@ -182,10 +190,21 @@
+                     if(child.fluorescent!=1)failed=true;}
+                 rec[3]=0;rec[8]=0;break;
+             }else if(rt<pp+pc){
+-                double sample[2];g5_local_compton(pt,e,rng,sample);
++                double sample[3];
++#if C3_EXP&2
++                if(!(C3_EXP&1))g1_mu(e,m,t,LP,LC,LR,LI,LF,lpart);g1_compton(m,e,t,LC,lpart[2],rng,sample);
++#else
++                g5_local_compton(pt,e,rng,sample);
++#endif
+                 double enew=e*sample[0];out[1]+=e-enew;out[2+m]+=e-enew;e=enew;
+                 g1_scatter(dx,dy,dz,sample[1],rng,newdir);
+-            }else g1_scatter(dx,dy,dz,g5_rayleigh(pt,e,rng),rng,newdir);
++            }else{
++#if C3_EXP&4
++                double rs[2];if(!(C3_EXP&1))g1_mu(e,m,t,LP,LC,LR,LI,LF,lpart);g1_rayleigh(m,e,t,LR,lpart[3],rng,rs);g1_scatter(dx,dy,dz,rs[0],rng,newdir);
++#else
++                g1_scatter(dx,dy,dz,g5_rayleigh(pt,e,rng),rng,newdir);
++#endif
++            }
+             ++photon.scatter;++ints[1];dx=newdir[0];dy=newdir[1];dz=newdir[2];tau=-log(rng_uniform(rng));
+         }
+         if(rec[8]){failed=true;break;}++ended;final[0]=e;
