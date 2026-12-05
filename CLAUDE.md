@@ -35,22 +35,22 @@ and H*(10) must be cross-checked against an established code (EGS5 — PHITS was
 see [docs/plan_egs5_crosscheck.md](docs/plan_egs5_crosscheck.md)) before being used for real patient-dose or
 shielding decisions (see the warning banner in [README.md](README.md)).
 
-**Latest validation (2026-10-07)**: production NumPy transport at commit `9a91953`, 60 keV in water vs EGS5 — a scoped
-benchmark, not blanket validation. Keep these caveats whenever citing it: the historical 2σ/2% criterion gives 42 pass,
-1 fail, 4 insufficient-statistics bins among 47 PDD/OCR bins (the Bonferroni auxiliary criterion does not replace that
-failure), and EGS5's Rayleigh fit warning is an unquantified reference uncertainty. Numbers:
-[docs/egs5_crosscheck/revalidation_2026_10_07/RESULTS.md](docs/egs5_crosscheck/revalidation_2026_10_07/RESULTS.md); the
-old BSF/PDD JSON, figures and reports are historical records, not regenerated data.
+**Validation status**: the EGS5 cross-check covers the production NumPy transport at 60 keV in water — a scoped
+benchmark, not blanket validation. Whenever citing it, keep its caveats: the 2σ/2% criterion has a failing bin and
+insufficient-statistics bins (the Bonferroni auxiliary criterion does not replace that failure), and EGS5's Rayleigh fit
+warning is an unquantified reference uncertainty. Numbers:
+[RESULTS.md](docs/egs5_crosscheck/revalidation_2026_10_07/RESULTS.md); the old BSF/PDD JSON, figures and reports are
+historical records, not regenerated data.
 
 **Therapy-energy extension**: `domain: therapy_mv` with `scoring: pdd_ocr` dispatches to
-`chatcarlo/gpu/therapy_entry.py` (G5 A3, closed 2026-11-02).
+`chatcarlo/gpu/therapy_entry.py`.
 Mohan 10 MV/4 MV, water 30 cm, 10×10 cm² at SSD 100 cm, P7 lateral scoring ±20 cm only.
 Runtime reads an externally exported sealed `therapy_bundle`; it has no prototype import dependency.
-`scoring: seed_ratio` dispatches to `chatcarlo/gpu/seed_entry.py` (G5 A2b, 2026-11-03; `chatcarlo {preview|approve|run} examples/therapy/prostate_seed_7field_g5_a2b.yaml --bundle B --out DIR`, approve takes `--preview DIR`). Diagnostic sources stay
+`scoring: seed_ratio` dispatches to `chatcarlo/gpu/seed_entry.py` (`chatcarlo {preview|approve|run} examples/therapy/prostate_seed_7field_g5_a2b.yaml --bundle B --out DIR`, approve takes `--preview DIR`). Diagnostic sources stay
 at maximum 150 keV; `physics.set` optionally declares the permitted physics set. Standing rules:
 [.claude/rules/mv.md](.claude/rules/mv.md), status: [docs/validation/mv/STATUS.md](docs/validation/mv/STATUS.md).
 
-**Scatter correction moved out (2026-08-20)**: the MC scatter-correction research line now lives in `~/Projects/mcscatter`
+**Scatter correction lives elsewhere**: the MC scatter-correction research line lives in `~/Projects/mcscatter`
 (engine: unmodified `DIDSR/MCGPUv1.3_PCD`, user decision). **`chatcarlo/detector.py`, its two test files and its plan
 `docs/ai/plans/2026-08-03-scatter-phase0-detector-tally.md` stay here** (integrated and audited; an independent
 cross-check for mcscatter) — do not delete them as "unused". `docs/ai/plans/2026-08-03-scatter-variance-reduction.md`
