@@ -57,7 +57,7 @@ diagnostic physics) built as a CPU twin (clang, ctypes) and a CUDA kernel (CuPy 
 source sampling. G4 CLI: `run --engine gpu --gpu-device cpu|colab` (Colab requires `preview` → `approve RUN_DIR` → `run`; detector images: NPZ/JSON/PNG; receipts carry the observed native-call arguments, and CUDA source directions are checked against an independent replay on the same VM because float rounding differs between Mac and VM — G4 results: docs/validation/gpu/g4/RESULTS.md). API: `run_transport(..., engine="gpu", gpu_device="cpu"|"cuda", source_seed=...)` (seed required;
 box-only, `kvp`/`spectrum`, `rect`/`cone`/`parallel`, plane detector, voxel dose grid (G2a API; G2b CLI `run --engine gpu --dose-grid`, also through Colab approval); no `mas`, heel, rotation,
 cylinder/sphere — `gpu_engine_compatible` refuses with a reason). Colab launchers must retry upload/download/exec on CLI errors (not only timeouts) and retry `stop`; if `colab new` prints an OAuth URL, the user runs `colab new` once in a terminal (lessons_learned 2026-10-30). Colab runs go through `chatcarlo.gpu.colab_driver`
-(hash-verified bundles and receipts). Gates: CPU twin vs `transport.py` statistically (51 quantities |z|≤3), T4 GPU vs
+(hash-verified bundles and receipts). Gates: CPU twin vs `transport.py` statistically (51 quantities |z|≤3; since A4u a fixed list of quantities diverges by design, see Physics), T4 GPU vs
 CPU twin within rounding: [docs/validation/gpu/g1/RESULTS.md](../../docs/validation/gpu/g1/RESULTS.md). NVRTC has no
 host `<cmath>` macros (`INFINITY`, `NAN`): CPU-only gates cannot catch GPU compile errors. This rule was written
 after `INFINITY` (2026-10-21) and broken again by `NAN` (2026-11-07, A4u's `photon_physics.h` in the diagnostic
@@ -95,6 +95,32 @@ locally). An emitted photon continues isotropically at the line energy. `physics
 Tests: [tests/test_transport.py](../../tests/test_transport.py) (Beer-Lambert `exp(-μt)`),
 [tests/test_fluorescence.py](../../tests/test_fluorescence.py) (K-edge data vs xraylib, energy conservation on/off,
 emission rate vs K-shell fraction × ω_K).
+
+### GPU physics vs `transport.py` (A4u, D13 — models differ on purpose)
+
+The GPU engine registers one set, `chatcarlo-photon-electron-v1`, with two compile-time specializations
+(`physics_sets.py`); `transport.py`/`kernel.py` were not changed.
+
+| | `transport.py` / `kernel.py` | GPU `local-deposition` (id 1, diagnostic) | GPU `electron-transport` (id 2, therapy) |
+|---|---|---|---|
+| Photoelectric relaxation | K shell only, lines < 5 keV absorbed | all shells + Coster-Kronig, lines ≥ 5 keV, secondary-photon stack | all shells + Coster-Kronig; photons cut at 10 keV (`G5_ELECTRON_PHOTON_CUT`), so 5–10 keV lines deposit locally |
+| Electrons | kerma approximation | local deposition | transported (ESTAR stopping, ELSEPA-GS elastic, brems, annihilation) |
+| Band / quantities | ≤ 150 keV; kerma, H*(10) | 5–150 keV; local deposit, track-length kerma, H*(10) | declared band 5 keV–10 MeV (transported photons ≥ 10 keV); absorbed dose |
+
+**D13 procedure (user decision 2026-11-03, minimal option)**: the quantities expected to differ were fixed before
+measuring — `a4u_gates.DIVERGENT`, the 4 detector fluorescence-ancestry fluences `s2:category:3:{all,roi0,roi1,roi2}`
+(hash `138de34f…`). Every other quantity stays a regression against `transport.py` (H2: 61 quantities, H3a: 47); an
+unexpected one moving beyond the detectable difference means **stop and consult**, never widen the list. The 4 listed
+ones are recorded as a model change and are **not** "validated against EGS5". So `transport.py` stays the permanent
+reference for everything outside that list; a CPU/GPU difference outside it is a bug until shown otherwise, one inside
+it is expected.
+
+**What is validated (A4u, closed 2026-12-05)** — anything between these points is inference:
+- 20 and 60 keV monochromatic in water vs EGS5 (therapy entry, H5 and the central-axis PDD; scope and caveats in the A3 paragraph below).
+- Existing diagnostic points vs `transport.py` (H3a), existing MV configurations on T4 (H6).
+- 100 keV lead L band (H3b): the 9–16 keV total passes (−2.25%), but **H3b closed as a failure**: 14–15 keV is −13.9% and
+  unexplained (15–16 keV is explained by EGS5's line data). Do not call the GPU L-shell relaxation validated.
+- Open: H1's lead table seam (+1.13%) is unjudged.
 
 ## Dose/H*(10) tallying
 
@@ -135,7 +161,7 @@ by raising the default n_histories.
 
 **G5 A3 entry (closed 2026-11-02; docs/validation/gpu/g5/A3_LOCAL.md)**: `therapy_mv/pdd_ocr` uses the package-owned
 therapy launcher and sealed external bundle, P7 scoring ±20 cm for both 10 MV and 4 MV.
-`seed_ratio` moved to `gpu/seed_entry.py` in A2b (2026-11-03). **A4u (2026-11-03, in progress): one registered name, `chatcarlo-photon-electron-v1`, with two compile-time
+`seed_ratio` moved to `gpu/seed_entry.py` in A2b (2026-11-03). **A4u (2026-11-03, closed 2026-12-05; model differences and validated scope: Physics, "GPU physics vs `transport.py`"): one registered name, `chatcarlo-photon-electron-v1`, with two compile-time
 specializations, `local-deposition` (id 1, diagnostic drivers) and `electron-transport` (id 2, therapy drivers).**
 The old names diagnostic-photon-kerma-v1 and therapy-electron-v1 are retired and rejected, so old conditions and
 approvals must be regenerated. `validate` on the therapy entry now also accepts 20 keV–10 MeV monochromatic and **20 and 60 keV monochromatic passed against EGS5 on 2026-11-04 (depth curve to 15 cm only; OCR and deeper bins measured, not judged). That depth curve is the laterally integrated whole-slab depth dose, NOT the central-axis PDD users read (confirmed 2026-11-05: `a4u_h4_gate.py:260` scores `groups[:,450:1050]`, which equals the whole-slab field to 3e-15). The central-axis PDD (the quantity users read) was judged on 2026-11-05: **20 keV passes to 4.12 cm depth** (its ROI ends there), and **60 keV passes at 1.0 cm bins to 14.50 cm** -- the same binning as the canonical 2026-10-07 PDD validation, so only the ORDER of that judgement is post hoc, not the width. **At 0.25 cm bins 60 keV is insufficient statistics**, and that 0.25 cm choice was a design error of ours (4x finer than the project standard for this quantity). No disagreement is detected: the systematic central-axis offset is **+0.054% +- 0.165% (1 sigma), i.e. within +-0.33% at 2 sigma**. Counts, per-bin values, caveats (evaluable exactly at the minimum, one historical-2sigma failure) and the pre-registration are in `docs/validation/gpu/g5/a4u_pdd_final.json` and `A4U_PDD_PREREG.md` -- cite those, not this summary; other energies stay unvalidated. Exactly 20 or exactly 10000 keV halves the sampled bin and shifts its centre by +-0.05 keV (recorded, not changed).**

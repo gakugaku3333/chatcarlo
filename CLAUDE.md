@@ -47,7 +47,8 @@ historical records, not regenerated data.
 Mohan 10 MV/4 MV, water 30 cm, 10×10 cm² at SSD 100 cm, P7 lateral scoring ±20 cm only.
 Runtime reads an externally exported sealed `therapy_bundle`; it has no prototype import dependency.
 `scoring: seed_ratio` dispatches to `chatcarlo/gpu/seed_entry.py` (`chatcarlo {preview|approve|run} examples/therapy/prostate_seed_7field_g5_a2b.yaml --bundle B --out DIR`, approve takes `--preview DIR`). Diagnostic sources stay
-at maximum 150 keV; `physics.set` optionally declares the permitted physics set. Standing rules:
+at maximum 150 keV; `physics.set` optionally names the single GPU physics set, `chatcarlo-photon-electron-v1` (the entry
+picks its specialization: local deposition for diagnostic, electron transport for therapy; retired names are rejected). Standing rules:
 [.claude/rules/mv.md](.claude/rules/mv.md), status: [docs/validation/mv/STATUS.md](docs/validation/mv/STATUS.md).
 
 **Scatter correction lives elsewhere**: the MC scatter-correction research line lives in `~/Projects/mcscatter`
@@ -133,6 +134,9 @@ Claude-only features. [AGENTS.md](AGENTS.md) is the shared entry point for every
 Analytic surface tracking on box/cylinder/sphere primitives (not voxelized; later objects win overlaps; open space is
 `background`). Tallying is a separate uniform `VoxelGrid` with an exact analytic segment–voxel overlap. Physics:
 photoelectric (with K-shell fluorescence, `physics.fluorescence`), bound Compton, Rayleigh; kerma approximation.
+That sentence describes `transport.py`/`kernel.py`. The GPU engine has one physics set (all-shell relaxation with
+Coster-Kronig, compiled for local deposition or electron transport), so CPU and GPU results differ **by design** on a
+fixed list of quantities; that list, what was validated and what is inference: rules file, "GPU physics vs `transport.py`".
 `kernel.py` is an experimental Numba kernel cross-checked statistically against the production `transport.py`.
 `chatcarlo/gpu/` (G1, 2026-10-21) is a CPU-twin/CUDA engine reached through `run_transport(engine="gpu")` and the `run --engine gpu` CLI (G4: Colab via preview → approve → run, detector images; voxel dose grid: G2a API, G2b CLI and Colab (2026-10-23)); see the rules file.
 Details: [.claude/rules/chatcarlo.md](.claude/rules/chatcarlo.md) (auto-loads when you touch `chatcarlo/`, `tests/`, `examples/`;
@@ -144,6 +148,8 @@ Details: [.claude/rules/chatcarlo.md](.claude/rules/chatcarlo.md) (auto-loads wh
 | μ/ρ, photoelectric/Compton/Rayleigh split | `xraylib` (EPDL-based, matches NIST XCOM) | transport free-path/interaction sampling |
 | μen/ρ (mass energy-absorption coefficient) | NIST XAAMDI, bundled CSV (`chatcarlo/data/nist_xaamdi/`) | kerma/absorbed-dose tally |
 | h*(10)/Φ (ambient dose equivalent conversion) | ICRP Publication 74 / ICRU Report 57, bundled CSV (`chatcarlo/data/h_star_10/`) | H*(10) tally |
+| GPU only: per-shell photoelectric fractions, edges, fluorescence yields, radiative rates, line energies, Coster-Kronig | `xraylib`, via `chatcarlo/gpu/generate_photon_tables.py` (shell fractions held constant above xraylib's measured range) | GPU all-shell relaxation |
+| GPU only: photoelectric/incoherent/coherent totals above xraylib's valid range | sealed NIST XCOM responses (no live fetch) | GPU therapy energies |
 
 `xraylib`'s `CS_Energy` diverges from NIST-published μen/ρ by up to ~17% and must not be used for dose — covered by a
 regression test in `tests/test_materials.py`. Re-fetch data with `scripts/fetch_nist_xaamdi.py` /
