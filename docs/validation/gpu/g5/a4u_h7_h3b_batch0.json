@@ -1,0 +1,40 @@
+{
+ "stage": "A4u-H7 H3b batch 0 rerun",
+ "batch": 0,
+ "start": 0,
+ "histories": 200000,
+ "seed": 1,
+ "fault": 0,
+ "completed": 200000,
+ "escaped_total": 62597,
+ "bins_compared": "0-120 keV (saved range); counts above 120 keV required to be zero",
+ "differing_bins": 0,
+ "seconds": 1.55,
+ "condition_fields_differing": {
+  "bundle_sha256": {
+   "saved": "e9f44d8c98cf48ee3188a1b6cddba5ccba712b4d46961ba3e44b166e50478492",
+   "now": "162654c86037aad6eb26c3090cc96a475eee25148916189c25c512200843bdbb"
+  },
+  "inputs": [
+   "photon_generator_sha256"
+  ],
+  "sources": [
+   "g5_base.h",
+   "photon_physics.h"
+  ]
+ },
+ "current_sources": {
+  "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+  "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+  "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+  "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+  "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+  "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+  "g1_history.h": "360d1ce0a47e03def94f9bd3bf062275915c9f5169a7a95dddf41e3ffedc4929",
+  "g1_cpu.cpp": "a5faa252d968deddb758e4db658219c25b285607fd1259513e001affaa4be366",
+  "g1_gpu.cu": "bb0c06fcf0ee1276b557f56eb77b20a4aa9d7431c55bdf58b44e2a00e031b511",
+  "core.py": "f041e933bd88b9f9c4a2255d7b344e89c6ce7cc67db6ec40be5f99251606d181",
+  "physics_sets.py": "e4930f95ccdd12c0954e792e0811061f0ea570393ed4f895d4bb4e3b96934a98"
+ },
+ "status": "identical"
+}

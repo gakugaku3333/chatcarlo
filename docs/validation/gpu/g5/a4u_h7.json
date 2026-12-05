@@ -1,0 +1,920 @@
+{
+ "stage": "A4u-H7",
+ "version": 2,
+ "scope": "identity only; no physics value is computed or printed",
+ "status": "pass_pending_user_acknowledgement",
+ "needs_user": [
+  {
+   "file": "g5_base.h",
+   "old": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+   "kind": "cpu_preprocessor",
+   "old_matches_record": true,
+   "preprocessed_sha256": [
+    "359f79c18a755c7998206f9243bfcdb213e795baa2794eb38e38364a7bb1dfe1",
+    "359f79c18a755c7998206f9243bfcdb213e795baa2794eb38e38364a7bb1dfe1"
+   ],
+   "ok": true,
+   "needs_user": true,
+   "evidence": "all listed stages ran the CPU twin; 7045bbb added NAN inside #if defined(P5_GPU); preprocessed without P5_GPU, CPU flags",
+   "note": "not procedure (A): no saved batch exists for H5/PDD (raw batches deleted 2026-11-05)",
+   "devices": {
+    "PDD_60keV_1.0cm_existing": "cpu (therapy CPU twin; no device field)",
+    "PDD_20keV_0.25cm_new_N": "cpu (therapy CPU twin; no device field)",
+    "H3b": "cpu",
+    "H3a": "cpu twin of the GPU engine (engine=\"gpu\", gpu_device=\"cpu\")",
+    "PDD_60keV_0.25cm_preregistered": "cpu (therapy CPU twin; no device field)",
+    "H5_60": "cpu (therapy CPU twin; no device field)",
+    "H5_20": "cpu (therapy CPU twin; no device field)"
+   }
+  },
+  {
+   "file": "photon_physics.h",
+   "old": "04a764e19b072012c4cf03bea7c078852e9447c12968480932370e8e4bbd382b",
+   "kind": "batch_rerun",
+   "ok": true,
+   "evidence_file": "a4u_h7_h3b_batch0.json",
+   "evidence_status": "identical",
+   "evidence_sources_equal_current_tree": true,
+   "condition_fields_differing": {
+    "bundle_sha256": {
+     "saved": "e9f44d8c98cf48ee3188a1b6cddba5ccba712b4d46961ba3e44b166e50478492",
+     "now": "162654c86037aad6eb26c3090cc96a475eee25148916189c25c512200843bdbb"
+    },
+    "inputs": [
+     "photon_generator_sha256"
+    ],
+    "sources": [
+     "g5_base.h",
+     "photon_physics.h"
+    ]
+   },
+   "needs_user": true,
+   "note": "procedure (A) covers a one-field difference only; this condition differs in more than one field, so the batch identity is evidence, not procedure (A)"
+  }
+ ],
+ "checks": [
+  {
+   "check": "gate_verdicts",
+   "status": "match",
+   "detail": {
+    "recorded": {
+     "H3a": "pass (H3a (1)(2)(3))",
+     "H3b": "fail",
+     "H5": "pass",
+     "H5_20": "pass",
+     "H5_60": "pass",
+     "H6_run": "complete",
+     "H6_session": "g5-a4u-h6-7b435e9422bd",
+     "H6_judgement": "pass",
+     "H6_gates": {
+      "A1": "pass",
+      "A2": "pass",
+      "A3": "pass",
+      "B": "pass",
+      "B6": "pass",
+      "C2": "pass",
+      "B.B1": "pass",
+      "B.B2": "pass",
+      "B.B3": "pass",
+      "B.B4": "pass",
+      "B.B5": "pass"
+     }
+    },
+    "H3b_acceptance": "not met: H3b closed as fail, unexplained residual (user decision 2026-11-04); recorded, not waived"
+   }
+  },
+  {
+   "check": "record_seals_reproduce",
+   "status": "match",
+   "detail": {
+    "H3b": {
+     "recomputed": "caebfcb1d285b8c609347b9fdbd537dba3076de3b358f9d0975a28feb11a2429",
+     "recorded": "caebfcb1d285b8c609347b9fdbd537dba3076de3b358f9d0975a28feb11a2429"
+    },
+    "H5_20": {
+     "recomputed": "832674b27211ad4f987866c90678d1483ee9db7f98a9d689960273a9042aa9ae",
+     "recorded": "832674b27211ad4f987866c90678d1483ee9db7f98a9d689960273a9042aa9ae"
+    },
+    "H5_60": {
+     "recomputed": "90c4430fb252c3122e31e248a4b623967535c720fd8d837dc374ee1b53a350c3",
+     "recorded": "90c4430fb252c3122e31e248a4b623967535c720fd8d837dc374ee1b53a350c3"
+    },
+    "H3b.bundle": {
+     "recomputed": "e9f44d8c98cf48ee3188a1b6cddba5ccba712b4d46961ba3e44b166e50478492",
+     "recorded": "e9f44d8c98cf48ee3188a1b6cddba5ccba712b4d46961ba3e44b166e50478492"
+    }
+   }
+  },
+  {
+   "check": "D13_divergence_sha256",
+   "status": "match",
+   "detail": {
+    "code": "138de34fc7f1cc17e2cd7130f0b2a199bee0c37f8336e708473e1c76d22c43a8",
+    "H2": "138de34fc7f1cc17e2cd7130f0b2a199bee0c37f8336e708473e1c76d22c43a8",
+    "H3a": "138de34fc7f1cc17e2cd7130f0b2a199bee0c37f8336e708473e1c76d22c43a8"
+   }
+  },
+  {
+   "check": "physics_set",
+   "status": "match",
+   "detail": {
+    "H3a": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "local-deposition",
+      "id": 1,
+      "tag": 17852070779063545495
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "local-deposition",
+      "id": 1,
+      "tag": 17852070779063545495
+     },
+     "ok": true
+    },
+    "H3b": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "local-deposition",
+      "id": 1,
+      "tag": 17852070779063545495
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "local-deposition",
+      "id": 1,
+      "tag": 17852070779063545495
+     },
+     "ok": true
+    },
+    "H5_20": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "ok": true
+    },
+    "H5_60": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "ok": true
+    },
+    "PDD_20keV_0.25cm_new_N": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "ok": true
+    },
+    "PDD_60keV_1.0cm_existing": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "ok": true
+    },
+    "PDD_60keV_0.25cm_preregistered": {
+     "recorded": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "current": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+     },
+     "ok": true
+    },
+    "H6": {
+     "recorded": null,
+     "ok": null,
+     "note": "H6 run.json declares no physics_set; its bundle hashes physics_set.h / physics_sets.py, checked in sources below"
+    }
+   }
+  },
+  {
+   "check": "EGS5_seals",
+   "status": "match",
+   "detail": [
+    {
+     "stage": "H3b",
+     "file": "docs/egs5_crosscheck/fluorescence/fluor_on/egs5job.out",
+     "recorded": "a23ffc257cf53c314d764f2f9581111abbcb253202831a16f26346991f6769b8",
+     "actual": "a23ffc257cf53c314d764f2f9581111abbcb253202831a16f26346991f6769b8",
+     "ok": true
+    },
+    {
+     "stage": "H3b",
+     "file": "docs/egs5_crosscheck/fluorescence/fluor_on/egs5job.out",
+     "recorded": "a23ffc257cf53c314d764f2f9581111abbcb253202831a16f26346991f6769b8",
+     "actual": "a23ffc257cf53c314d764f2f9581111abbcb253202831a16f26346991f6769b8",
+     "ok": true
+    },
+    {
+     "stage": "H5_20",
+     "file": "main/config.json",
+     "recorded": "3897b86dce308089d2203d292c58e77124b777dc9ac4a1b52e452cb0a2108830",
+     "actual": "3897b86dce308089d2203d292c58e77124b777dc9ac4a1b52e452cb0a2108830",
+     "ok": true
+    },
+    {
+     "stage": "H5_20",
+     "file": "main/summary.json",
+     "recorded": "342e63c9643a0f78650b03b937fe03c8f98d352dffeb3a535959bde3012e48d1",
+     "actual": "342e63c9643a0f78650b03b937fe03c8f98d352dffeb3a535959bde3012e48d1",
+     "ok": true
+    },
+    {
+     "stage": "H5_20",
+     "file": "main/result.npz",
+     "recorded": "eed492336dced531150e284c6bcac44fe34b058f32c1829d5ee1d426bc5abaa6",
+     "actual": "eed492336dced531150e284c6bcac44fe34b058f32c1829d5ee1d426bc5abaa6",
+     "ok": true
+    },
+    {
+     "stage": "H5_20",
+     "file": "pilot/config.json",
+     "recorded": "8e73a29b2c5767a4c2ad9b00499fe1d746f6d61741828c709a862550084df6a2",
+     "actual": "8e73a29b2c5767a4c2ad9b00499fe1d746f6d61741828c709a862550084df6a2",
+     "ok": true
+    },
+    {
+     "stage": "H5_20",
+     "file": "pilot/summary.json",
+     "recorded": "1cec4442e5f1b3c728bb4cc3dcdc3ce28a142a41f462161020004df1a57b044c",
+     "actual": "1cec4442e5f1b3c728bb4cc3dcdc3ce28a142a41f462161020004df1a57b044c",
+     "ok": true
+    },
+    {
+     "stage": "H5_60",
+     "file": "main/config.json",
+     "recorded": "eabe1782a727e5a2cd853df67b4c4b99d5370930aaea9b11fd4cb884522cf919",
+     "actual": "eabe1782a727e5a2cd853df67b4c4b99d5370930aaea9b11fd4cb884522cf919",
+     "ok": true
+    },
+    {
+     "stage": "H5_60",
+     "file": "main/summary.json",
+     "recorded": "94afeaa518711c357f1df52f26ff8b3f6a5d01f06af38c4fcc6d4d7510d4773f",
+     "actual": "94afeaa518711c357f1df52f26ff8b3f6a5d01f06af38c4fcc6d4d7510d4773f",
+     "ok": true
+    },
+    {
+     "stage": "H5_60",
+     "file": "main/result.npz",
+     "recorded": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "actual": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "ok": true
+    },
+    {
+     "stage": "H5_60",
+     "file": "pilot/config.json",
+     "recorded": "d7e9eaaabe8ce0983998c3462d5522f2340a00c878146c1f21048645d12c2641",
+     "actual": "d7e9eaaabe8ce0983998c3462d5522f2340a00c878146c1f21048645d12c2641",
+     "ok": true
+    },
+    {
+     "stage": "H5_60",
+     "file": "pilot/summary.json",
+     "recorded": "a69740d3c222875915b254ccd15474ea12c7dc02106e78025616b53c52220e79",
+     "actual": "a69740d3c222875915b254ccd15474ea12c7dc02106e78025616b53c52220e79",
+     "ok": true
+    },
+    {
+     "stage": "PDD_20keV_0.25cm_new_N",
+     "file": "result.npz",
+     "recorded": "8c6ac6ee85e94445a42cef52ad3ea10a9b4de095f545bbc8e91b5ca3f3ea8136",
+     "actual": "8c6ac6ee85e94445a42cef52ad3ea10a9b4de095f545bbc8e91b5ca3f3ea8136",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "file": "main/config.json",
+     "recorded": "eabe1782a727e5a2cd853df67b4c4b99d5370930aaea9b11fd4cb884522cf919",
+     "actual": "eabe1782a727e5a2cd853df67b4c4b99d5370930aaea9b11fd4cb884522cf919",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "file": "main/summary.json",
+     "recorded": "94afeaa518711c357f1df52f26ff8b3f6a5d01f06af38c4fcc6d4d7510d4773f",
+     "actual": "94afeaa518711c357f1df52f26ff8b3f6a5d01f06af38c4fcc6d4d7510d4773f",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "file": "main/result.npz",
+     "recorded": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "actual": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "file": "pilot/config.json",
+     "recorded": "d7e9eaaabe8ce0983998c3462d5522f2340a00c878146c1f21048645d12c2641",
+     "actual": "d7e9eaaabe8ce0983998c3462d5522f2340a00c878146c1f21048645d12c2641",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "file": "pilot/summary.json",
+     "recorded": "a69740d3c222875915b254ccd15474ea12c7dc02106e78025616b53c52220e79",
+     "actual": "a69740d3c222875915b254ccd15474ea12c7dc02106e78025616b53c52220e79",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "file": "main/config.json",
+     "recorded": "eabe1782a727e5a2cd853df67b4c4b99d5370930aaea9b11fd4cb884522cf919",
+     "actual": "eabe1782a727e5a2cd853df67b4c4b99d5370930aaea9b11fd4cb884522cf919",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "file": "main/summary.json",
+     "recorded": "94afeaa518711c357f1df52f26ff8b3f6a5d01f06af38c4fcc6d4d7510d4773f",
+     "actual": "94afeaa518711c357f1df52f26ff8b3f6a5d01f06af38c4fcc6d4d7510d4773f",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "file": "main/result.npz",
+     "recorded": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "actual": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "file": "pilot/config.json",
+     "recorded": "d7e9eaaabe8ce0983998c3462d5522f2340a00c878146c1f21048645d12c2641",
+     "actual": "d7e9eaaabe8ce0983998c3462d5522f2340a00c878146c1f21048645d12c2641",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "file": "pilot/summary.json",
+     "recorded": "a69740d3c222875915b254ccd15474ea12c7dc02106e78025616b53c52220e79",
+     "actual": "a69740d3c222875915b254ccd15474ea12c7dc02106e78025616b53c52220e79",
+     "ok": true
+    },
+    {
+     "stage": "PDD_20keV_0.25cm_new_N",
+     "file": "result.npz",
+     "recorded": "8c6ac6ee85e94445a42cef52ad3ea10a9b4de095f545bbc8e91b5ca3f3ea8136",
+     "actual": "8c6ac6ee85e94445a42cef52ad3ea10a9b4de095f545bbc8e91b5ca3f3ea8136",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "file": "result.npz",
+     "recorded": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "actual": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "file": "result.npz",
+     "recorded": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "actual": "bc704ac74d6d31be8e9b0b2b33333e279e36b521b260060aede911802ec0639f",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "check": "N_seed_source",
+   "status": "match",
+   "detail": [
+    {
+     "stage": "H5_20",
+     "CPU_N": 20127000,
+     "CPU_seed": 20111,
+     "EGS5_N": 18438400,
+     "EGS5_seed": 20101,
+     "config_N": 18438400,
+     "config_seed": 20101,
+     "edges_cum_equal_mono": true,
+     "config_spectrum_equal_mono": true,
+     "ok": true
+    },
+    {
+     "stage": "H5_60",
+     "CPU_N": 23164000,
+     "CPU_seed": 60111,
+     "EGS5_N": 23216500,
+     "EGS5_seed": 60101,
+     "config_N": 23216500,
+     "config_seed": 60101,
+     "edges_cum_equal_mono": true,
+     "config_spectrum_equal_mono": true,
+     "ok": true
+    },
+    {
+     "stage": "PDD_20keV_0.25cm_new_N",
+     "CPU_N": 47953300,
+     "CPU_seed": 20211,
+     "EGS5_N": 52727700,
+     "EGS5_seed": 20201,
+     "config_N": 52727700,
+     "config_seed": 20201,
+     "edges_cum_equal_mono": true,
+     "config_spectrum_equal_mono": true,
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_1.0cm_existing",
+     "CPU_N": 23164000,
+     "CPU_seed": 60111,
+     "EGS5_N": 23216500,
+     "EGS5_seed": 60101,
+     "config_N": 23216500,
+     "config_seed": 60101,
+     "edges_cum_equal_mono": true,
+     "config_spectrum_equal_mono": true,
+     "ok": true
+    },
+    {
+     "stage": "PDD_60keV_0.25cm_preregistered",
+     "CPU_N": 23164000,
+     "CPU_seed": 60111,
+     "EGS5_N": 23216500,
+     "EGS5_seed": 60101,
+     "config_N": 23216500,
+     "config_seed": 60101,
+     "edges_cum_equal_mono": true,
+     "config_spectrum_equal_mono": true,
+     "ok": true
+    },
+    {
+     "stage": "H3a",
+     "N": 1000000,
+     "seed": {
+      "reference": [
+       5000,
+       5001,
+       5002,
+       5003,
+       5004,
+       5005,
+       5006,
+       5007,
+       5008,
+       5009
+      ],
+      "transport": [
+       6000,
+       6001,
+       6002,
+       6003,
+       6004,
+       6005,
+       6006,
+       6007,
+       6008,
+       6009
+      ],
+      "source": [
+       7000,
+       7001,
+       7002,
+       7003,
+       7004,
+       7005,
+       7006,
+       7007,
+       7008,
+       7009
+      ]
+     },
+     "ok": true,
+     "note": "no external reference config to compare; sealed inside the record"
+    },
+    {
+     "stage": "H3b",
+     "N": 4000000,
+     "seed": 1,
+     "ok": true,
+     "note": "no external reference config to compare; sealed inside the record"
+    },
+    {
+     "stage": "H6.B",
+     "seeds": {
+      "B1": 9504005,
+      "B2": 20301831,
+      "B3": 9502101,
+      "B4": 9504002,
+      "B5": 9504003
+     },
+     "expected": {
+      "B1": 9504005,
+      "B2": 20301831,
+      "B3": 9502101,
+      "B4": 9504002,
+      "B5": 9504003
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "check": "therapy_tables",
+   "status": "match",
+   "detail": {
+    "stages": [
+     "H5_20",
+     "H5_60",
+     "PDD_20keV_0.25cm_new_N",
+     "PDD_60keV_0.25cm_preregistered",
+     "PDD_60keV_1.0cm_existing"
+    ],
+    "differing": {}
+   }
+  },
+  {
+   "check": "H6_A3_bundle",
+   "status": "match",
+   "detail": {
+    "run_equals_judgement": true,
+    "missing": [],
+    "note": "tables/spectrum/geometry npz are the sealed bundle itself; no tree copy to compare"
+   }
+  },
+  {
+   "check": "sources",
+   "status": "match",
+   "detail": {
+    "unresolved": [],
+    "resolved": [
+     {
+      "stage": "H3a",
+      "path": "H3a.gpu_sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     },
+     {
+      "stage": "H3b",
+      "path": "H3b.sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     },
+     {
+      "stage": "H3b",
+      "path": "H3b.sources.photon_physics.h",
+      "file": "photon_physics.h",
+      "sha256": "04a764e19b072012c4cf03bea7c078852e9447c12968480932370e8e4bbd382b",
+      "current": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+      "kind": "batch_rerun"
+     },
+     {
+      "stage": "H5_20",
+      "path": "H5_20.sources.photon_physics.h",
+      "file": "photon_physics.h",
+      "sha256": "a9c89e4b4b5036ed0f8d3ff78e1e9003340c0ce6309556c15799a35aa919ce6c",
+      "current": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+      "kind": "procedure_A"
+     },
+     {
+      "stage": "H5_20",
+      "path": "H5_20.sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     },
+     {
+      "stage": "H5_60",
+      "path": "H5_60.sources.photon_physics.h",
+      "file": "photon_physics.h",
+      "sha256": "a9c89e4b4b5036ed0f8d3ff78e1e9003340c0ce6309556c15799a35aa919ce6c",
+      "current": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+      "kind": "procedure_A"
+     },
+     {
+      "stage": "H5_60",
+      "path": "H5_60.sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     },
+     {
+      "stage": "PDD_20keV_0.25cm_new_N",
+      "path": "PDD_20keV_0.25cm_new_N.sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     },
+     {
+      "stage": "PDD_60keV_1.0cm_existing",
+      "path": "PDD_60keV_1.0cm_existing.sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     },
+     {
+      "stage": "PDD_60keV_0.25cm_preregistered",
+      "path": "PDD_60keV_0.25cm_preregistered.sources.g5_base.h",
+      "file": "g5_base.h",
+      "sha256": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+      "current": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "kind": "cpu_preprocessor"
+     }
+    ],
+    "current": {
+     "__init__.py": {
+      "path": "chatcarlo/gpu/__init__.py",
+      "sha256": "2442d90bbd92232c7a0eba31c99790f87aaf2d2e7e0cf7df73170ba0ebd4f27a"
+     },
+     "bundle.py": {
+      "path": "chatcarlo/gpu/bundle.py",
+      "sha256": "38d2710002532f0586dda0fb75191252657f9d74b13e8484343132a91f54440b"
+     },
+     "catalog.py": {
+      "path": "chatcarlo/gpu/catalog.py",
+      "sha256": "b89a52fe9dc79f0fa860e54e8399f04e90db1289e82cb8bca5945fa83eb4059e"
+     },
+     "colab_driver.py": {
+      "path": "chatcarlo/gpu/colab_driver.py",
+      "sha256": "51c13f9329985b6287e613e14ec00148d402322f1a14920d86bd3018418faa90"
+     },
+     "core.py": {
+      "path": "chatcarlo/gpu/core.py",
+      "sha256": "f041e933bd88b9f9c4a2255d7b344e89c6ce7cc67db6ec40be5f99251606d181"
+     },
+     "g1_common.h": {
+      "path": "chatcarlo/gpu/g1_common.h",
+      "sha256": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314"
+     },
+     "g1_cpu.cpp": {
+      "path": "chatcarlo/gpu/g1_cpu.cpp",
+      "sha256": "a5faa252d968deddb758e4db658219c25b285607fd1259513e001affaa4be366"
+     },
+     "g1_geometry.h": {
+      "path": "chatcarlo/gpu/g1_geometry.h",
+      "sha256": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74"
+     },
+     "g1_gpu.cu": {
+      "path": "chatcarlo/gpu/g1_gpu.cu",
+      "sha256": "bb0c06fcf0ee1276b557f56eb77b20a4aa9d7431c55bdf58b44e2a00e031b511"
+     },
+     "g1_history.h": {
+      "path": "chatcarlo/gpu/g1_history.h",
+      "sha256": "360d1ce0a47e03def94f9bd3bf062275915c9f5169a7a95dddf41e3ffedc4929"
+     },
+     "g2_core.py": {
+      "path": "chatcarlo/gpu/g2_core.py",
+      "sha256": "70ed3488b49210e361779926e90683ab4172be9fedf7a9deb3f42ddde648f344"
+     },
+     "g2_tables.py": {
+      "path": "chatcarlo/gpu/g2_tables.py",
+      "sha256": "f281937fbab6284bd8165ef5f09ccc6673c254fc801b116d6bab7a5273a89f49"
+     },
+     "g2_tally.h": {
+      "path": "chatcarlo/gpu/g2_tally.h",
+      "sha256": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4"
+     },
+     "g5_base.h": {
+      "path": "chatcarlo/gpu/g5_base.h",
+      "sha256": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a"
+     },
+     "generate_photon_tables.py": {
+      "path": "chatcarlo/gpu/generate_photon_tables.py",
+      "sha256": "982870d94d95472974d9274e5b4b31ab7d2e8ed9e76f563dbcf46dcb3b7da750"
+     },
+     "photon_physics.h": {
+      "path": "chatcarlo/gpu/photon_physics.h",
+      "sha256": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1"
+     },
+     "physics_set.h": {
+      "path": "chatcarlo/gpu/physics_set.h",
+      "sha256": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e"
+     },
+     "physics_sets.py": {
+      "path": "chatcarlo/gpu/physics_sets.py",
+      "sha256": "e4930f95ccdd12c0954e792e0811061f0ea570393ed4f895d4bb4e3b96934a98"
+     },
+     "run_egs5_60kev.py": {
+      "path": "docs/validation/gpu/g2/run_egs5_60kev.py",
+      "sha256": "4a19b09e28ecea122bf9ac62c9712e36032cf5692d6a6705f1a8d1a667db0374"
+     },
+     "run_gates.py": {
+      "path": "docs/validation/gpu/g2/run_gates.py",
+      "sha256": "c5a3933c8e2ecb2c7ae5a39aa447fd2df1bda743fc6e6f7aafe45d085c69a9fb"
+     },
+     "source_host.py": {
+      "path": "chatcarlo/gpu/source_host.py",
+      "sha256": "761dfcd2f9343efd8014734ae81c0c363e97bff1a5475f3842711c70e5ad5530"
+     },
+     "t2_cpu.cpp": {
+      "path": "chatcarlo/gpu/t2_cpu.cpp",
+      "sha256": "683574d16444644028fe7bad3e444d0ad6c039165c672d2df452098f20384f26"
+     },
+     "t2_field.h": {
+      "path": "chatcarlo/gpu/t2_field.h",
+      "sha256": "d079dc22dc94bf25e5b7520f22c818ddeba2cc680b48a9680742f69c13cc048e"
+     },
+     "t2_functions.h": {
+      "path": "chatcarlo/gpu/t2_functions.h",
+      "sha256": "3d14d94e59ff53fe823e3c7016e7f171120dc8ea6012f3d53f633852a4370f55"
+     },
+     "t2_kernel.h": {
+      "path": "chatcarlo/gpu/t2_kernel.h",
+      "sha256": "eac0599da4ab903e5781c7b03871d0d029d021c702015abddf299f6adb4bb502"
+     },
+     "t2_logs.h": {
+      "path": "chatcarlo/gpu/t2_logs.h",
+      "sha256": "90182d93a91bd6d093f83e25ac907864572c261ef5a8d86eaa5d3fba955bc496"
+     },
+     "t2_materials.h": {
+      "path": "chatcarlo/gpu/t2_materials.h",
+      "sha256": "1ef89fce05c6f2e630da2f5c42601096f26946832b452c28948dccdfc115e39d"
+     },
+     "t2_physics.h": {
+      "path": "chatcarlo/gpu/t2_physics.h",
+      "sha256": "f88aa17d397251b9f14b916f15a5d2a3de377ca417a7f8a28b8bde5e078b8abd"
+     },
+     "t2_rng.h": {
+      "path": "chatcarlo/gpu/t2_rng.h",
+      "sha256": "2617cc5099d0ce6caff46f6f8187ccda396b370f7332ecfd7bf8685c69185a98"
+     },
+     "t2_seed_cpu.cpp": {
+      "path": "chatcarlo/gpu/t2_seed_cpu.cpp",
+      "sha256": "3ba3980f72ed25986e04187e109f41ad811b97618942031bf25047b58a7b6611"
+     },
+     "t2_seed_entry.h": {
+      "path": "chatcarlo/gpu/t2_seed_entry.h",
+      "sha256": "b0c22103d72c21daed1b344e85e736f877851acf968429012eb7ea0bcde33109"
+     },
+     "t2_seed_geometry.h": {
+      "path": "chatcarlo/gpu/t2_seed_geometry.h",
+      "sha256": "fed70a65a50a404cc6926f60d1edc20c3f7b29fec81ccc8baad6f0408019565c"
+     },
+     "t2_seed_grid.h": {
+      "path": "chatcarlo/gpu/t2_seed_grid.h",
+      "sha256": "3d730fa01b557244a2935992a7fce3eba8d5f2d6fec43d635d072a565ed47c07"
+     },
+     "t2_seed_kernel.h": {
+      "path": "chatcarlo/gpu/t2_seed_kernel.h",
+      "sha256": "53ea4c28726e1ca9fbfaed42b30ced5ac9e71e0fca3d5550d8ad24a9c8b0cdda"
+     },
+     "t2_seed_probe.h": {
+      "path": "chatcarlo/gpu/t2_seed_probe.h",
+      "sha256": "651656e465a6aa7e80a29f927bf1bcad41434fb6519c23c121d1acbf05f33cf0"
+     },
+     "t2_tables.h": {
+      "path": "chatcarlo/gpu/t2_tables.h",
+      "sha256": "ef985128511eefae3dfae424a10871221ea40041e26fe629b7ce9653b42335ad"
+     },
+     "t2_transport.h": {
+      "path": "chatcarlo/gpu/t2_transport.h",
+      "sha256": "b63608a5a744d2e2624f16b67db0f76a00f34b4e00e4e5a98a07417945a853f5"
+     },
+     "therapy.py": {
+      "path": "chatcarlo/gpu/therapy.py",
+      "sha256": "debc17288badee2d02ac8b0a71fc9a137d14828b8cc81118e08efc72b256f811"
+     },
+     "validation.py": {
+      "path": "chatcarlo/gpu/validation.py",
+      "sha256": "e730c3821c7391a00fc65bd74d515ad141528b2f5787b83620499ba803c4e11f"
+     }
+    },
+    "differing": {
+     "g5_base.h": {
+      "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a": [
+       "H6"
+      ],
+      "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96": [
+       "H3a",
+       "H3b",
+       "H5_20",
+       "H5_60",
+       "PDD_20keV_0.25cm_new_N",
+       "PDD_60keV_0.25cm_preregistered",
+       "PDD_60keV_1.0cm_existing"
+      ]
+     },
+     "photon_physics.h": {
+      "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1": [
+       "H3a",
+       "H6",
+       "PDD_20keV_0.25cm_new_N",
+       "PDD_60keV_0.25cm_preregistered",
+       "PDD_60keV_1.0cm_existing"
+      ],
+      "04a764e19b072012c4cf03bea7c078852e9447c12968480932370e8e4bbd382b": [
+       "H3b"
+      ],
+      "a9c89e4b4b5036ed0f8d3ff78e1e9003340c0ce6309556c15799a35aa919ce6c": [
+       "H5_20",
+       "H5_60"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "check": "resolution_evidence",
+   "status": "match",
+   "detail": [
+    {
+     "file": "photon_physics.h",
+     "old": "a9c89e4b4b5036ed0f8d3ff78e1e9003340c0ce6309556c15799a35aa919ce6c",
+     "kind": "procedure_A",
+     "ok": true,
+     "evidence": "A4U.md \"封印の不一致の扱い\" 適用の実例 (2026-11-05): one field, comment-only, batch 0 and all 100 batches identical",
+     "needs_user": false
+    },
+    {
+     "file": "g5_base.h",
+     "old": "1403e2d0783c390a86494521be215bd8a7c6a403a5d436f04d0a18df5930cb96",
+     "kind": "cpu_preprocessor",
+     "old_matches_record": true,
+     "preprocessed_sha256": [
+      "359f79c18a755c7998206f9243bfcdb213e795baa2794eb38e38364a7bb1dfe1",
+      "359f79c18a755c7998206f9243bfcdb213e795baa2794eb38e38364a7bb1dfe1"
+     ],
+     "ok": true,
+     "needs_user": true,
+     "evidence": "all listed stages ran the CPU twin; 7045bbb added NAN inside #if defined(P5_GPU); preprocessed without P5_GPU, CPU flags",
+     "note": "not procedure (A): no saved batch exists for H5/PDD (raw batches deleted 2026-11-05)",
+     "devices": {
+      "PDD_60keV_1.0cm_existing": "cpu (therapy CPU twin; no device field)",
+      "PDD_20keV_0.25cm_new_N": "cpu (therapy CPU twin; no device field)",
+      "H3b": "cpu",
+      "H3a": "cpu twin of the GPU engine (engine=\"gpu\", gpu_device=\"cpu\")",
+      "PDD_60keV_0.25cm_preregistered": "cpu (therapy CPU twin; no device field)",
+      "H5_60": "cpu (therapy CPU twin; no device field)",
+      "H5_20": "cpu (therapy CPU twin; no device field)"
+     }
+    },
+    {
+     "file": "photon_physics.h",
+     "old": "04a764e19b072012c4cf03bea7c078852e9447c12968480932370e8e4bbd382b",
+     "kind": "batch_rerun",
+     "ok": true,
+     "evidence_file": "a4u_h7_h3b_batch0.json",
+     "evidence_status": "identical",
+     "evidence_sources_equal_current_tree": true,
+     "condition_fields_differing": {
+      "bundle_sha256": {
+       "saved": "e9f44d8c98cf48ee3188a1b6cddba5ccba712b4d46961ba3e44b166e50478492",
+       "now": "162654c86037aad6eb26c3090cc96a475eee25148916189c25c512200843bdbb"
+      },
+      "inputs": [
+       "photon_generator_sha256"
+      ],
+      "sources": [
+       "g5_base.h",
+       "photon_physics.h"
+      ]
+     },
+     "needs_user": true,
+     "note": "procedure (A) covers a one-field difference only; this condition differs in more than one field, so the batch identity is evidence, not procedure (A)"
+    }
+   ]
+  }
+ ]
+}
