@@ -3201,3 +3201,7 @@ H2 の 4 量そのもの）は直していない。H7 の役目は、段と段�
 - 旧実装の材料ごとの表に戻す案は、吸収端のすぐ近く（幅およそ 0.01〜0.05 keV）で総断面積が最大 160% 違う（鉛 L1 端 15.86 keV で −11.6%、K 端 88.00 keV で +44〜+162%、鉄・銅の K 端で ±50% 前後）。
   それ以外のエネルギー・材料では相対 3×10⁻⁶ 以下。道具は [c3_isolation/mu_probe.py](c3_isolation/mu_probe.py)。
 - 計画: [2026-12-06-chatcarlo-gpu-g5-c3-total-xs-speedup.md](../../../ai/plans/2026-12-06-chatcarlo-gpu-g5-c3-total-xs-speedup.md)（段 1 はビット一致の置き換えのみ）。
+- **案 C（材料ごとに前もって作る表、ユーザー決定でビット一致を外した 2026-12-06）**: 材料の全元素の格子点の和集合を節点に、今の `g5_total` の値の対数を表にし、log E の等間隔の索引で引く
+  （[c3_isolation/c3_table_prototype.patch](c3_isolation/c3_table_prototype.patch)・[c3table.py](c3_isolation/c3table.py)・[probeC.py](c3_isolation/probeC.py)）。
+  g2b の CPU 比は **1.16**（本番 1.86）。今の `g5_total` との相対差は単体元素 3×10⁻¹¹ 以下、混合物 1.1×10⁻⁷ 以下、
+  例外は鉛ガラスの鉛 L3 端を挟む 2 節点の間（40 万点中 7 点）で最大 3.2×10⁻³。g2b 50,000 履歴の出力は `kerma` の和が相対 9×10⁻¹⁰ 違うだけ。計画は案 C で書き直した。

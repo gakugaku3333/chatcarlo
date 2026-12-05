@@ -1,6 +1,6 @@
 import sys,time,json,statistics,tempfile
 from pathlib import Path
-sys.path.insert(0,sys.argv[1])
+sys.path.insert(0,sys.argv[1]);sys.path.insert(0,'.')
 import numpy as np
 from chatcarlo.gpu import core,g2_core
 from chatcarlo.gpu.bundle import create,load
@@ -26,6 +26,10 @@ for v in variants:
     kw=dict(grid=g2_core.grid_from(c['grid'])) if c['grid'] else {}
     cls=g2_core.Core if c['grid'] else core.Core
     drivers[v]=cls(a,'cpu',build_dir=tmp/('b'+v),_test_legacy_physics=legacy,**kw)
+    if v=='3':
+        import ctypes,c3table
+        T,O=c3table.build(drivers[v].lib,a,int(a['nm']));drivers[v]._c3=(T,O)
+        drivers[v].lib.c3_set_table(T.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),O.ctypes.data_as(ctypes.POINTER(ctypes.c_longlong)))
 times={v:[] for v in variants};ints={}
 for rep in range(4):
     for v in (variants if rep%2==0 else variants[::-1]):
@@ -44,3 +48,6 @@ b=variants[0]
 for v in variants[1:]:
     diff=[k for k in outs[b] if outs[b][k].tobytes()!=outs[v][k].tobytes()]
     print(v,'vs',b,'keys',len(outs[b]),'byte-different',diff)
+for k in ('deposits','scatter_sum','escaped_spectrum'):
+    print(k,[float(np.sum(outs[v][k])) for v in variants])
+print('kerma sum',[float(outs[v]['kerma'].sum()) for v in variants])
