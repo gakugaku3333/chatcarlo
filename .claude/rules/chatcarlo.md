@@ -109,7 +109,7 @@ The GPU engine registers one set, `chatcarlo-photon-electron-v1`, with two compi
 
 Diagnostic GPU totals and elemental selection use sealed per-material tables on smooth intervals and the elemental tables
 at absorption edges and outside the tabulated range. R1 limits relative totals error to 1e-6 and elemental weight error to 1e-12.
-T4 and L4 are FP64-throughput limited in this kernel, so extra double-precision instructions directly affect runtime. **Before planning a GPU speed change, measure a scratch trial on T4** (`docs/validation/gpu/trial_launch.py`): the CPU twin ranked causes differently (C3: CPU 1.88→1.27, T4 2.47→1.87 for the same change; lessons「GPU の性能は」, recurred 2026-12-06).
+T4 and L4 are FP64-throughput limited in this kernel, so extra double-precision instructions directly affect runtime. **Before planning a GPU speed change, measure a scratch trial on T4** (`docs/validation/gpu/trial_launch.py`): the CPU twin ranked causes differently (C3: CPU 1.88→1.27, T4 2.47→1.87 for the same change; lessons「GPU の速さは」, recurred 2026-12-06; the plan template requires the trial result).
 The table code lives in `photon_table.h`: `photon_physics.h` must stay byte-identical because `a4u_d2_fixed.json` pins its
 per-function hashes for the therapy bundles (C3, 2026-12-06; record `docs/validation/gpu/g5/A4U.md`).
 
