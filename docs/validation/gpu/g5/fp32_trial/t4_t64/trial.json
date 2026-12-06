@@ -1,0 +1,8 @@
+{
+ "session": "trial-f5d56fce1d",
+ "gpu": "T4",
+ "status": "done",
+ "exit": "0",
+ "tail": "finite\": true}, {\"variant\": \"tray_t64\", \"repeat\": 0, \"kernel_s\": 0.0182260799407959, \"deposits\": [52600.195855140686, 1721487.0205011368], \"endings\": [50614.0, 5936.0, 43450.0], \"scatter_sum\": 77207.0, \"n_fluorescence\": 0.0, \"completed\": 100000.0, \"kerma_sum\": 0.0, \"h10_sum\": 0.0, \"finite\": true}, {\"variant\": \"tray_t64\", \"repeat\": 1, \"kernel_s\": 0.01942425537109375, \"deposits\": [52600.19585514068\n",
+ "elapsed_s": 80.57552218437195
+}

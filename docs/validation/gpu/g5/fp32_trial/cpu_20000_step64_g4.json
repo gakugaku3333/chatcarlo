@@ -1,0 +1,38 @@
+{
+ "fp64": {
+  "deposits": [
+   10811.129987517977,
+   344873.9355377778
+  ],
+  "endings": [
+   10117.0,
+   1153.0,
+   8730.0
+  ],
+  "scatter_sum": 15417.0,
+  "n_fluorescence": 0.0,
+  "completed": 20000.0,
+  "kerma_sum": 0.0,
+  "h10_sum": 0.0,
+  "finite": true,
+  "seconds": 0.18102029200235847
+ },
+ "step64": {
+  "deposits": [
+   10811.129948616028,
+   344873.935628891
+  ],
+  "endings": [
+   10117.0,
+   1153.0,
+   8730.0
+  ],
+  "scatter_sum": 15417.0,
+  "n_fluorescence": 0.0,
+  "completed": 20000.0,
+  "kerma_sum": 0.0,
+  "h10_sum": 0.0,
+  "finite": true,
+  "seconds": 0.28664291599125136
+ }
+}

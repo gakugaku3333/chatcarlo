@@ -1,0 +1,154 @@
+{
+ "device": "Tesla T4",
+ "n": 500000,
+ "options": [
+  "-DP5_GPU",
+  "-DP5_RNG_PHILOX",
+  "--fmad=false",
+  "-DG5_PHOTON_STACK_CAP=32",
+  "-DG5_PHOTON_FAULT=0",
+  "-DG5_TEST_TWO_PHOTONS=0",
+  "-DG5_TEST_LEGACY_LOCAL=0",
+  "-DG5_SET_ID=1",
+  "-DG5_SET_TAG=17852070779063545495ULL"
+ ],
+ "variants": {
+  "fp64": {
+   "ptx_f64_lines": 11893,
+   "ptx_f32_lines": 221,
+   "compile_s": 7.7813505249999935
+  },
+  "fp32": {
+   "ptx_f64_lines": 62,
+   "ptx_f32_lines": 10093,
+   "compile_s": 6.292732804999986
+  }
+ },
+ "runs": [
+  {
+   "variant": "fp64",
+   "repeat": 0,
+   "kernel_s": 0.286154541015625,
+   "deposits": [
+    41388.73373174465,
+    18833172.76158649
+   ],
+   "endings": [
+    268431.0,
+    231569.0,
+    0.0
+   ],
+   "scatter_sum": 1937294.0,
+   "n_fluorescence": 0.0,
+   "completed": 500000.0,
+   "kerma_sum": 18825800.345057834,
+   "h10_sum": 13487163.244179964,
+   "finite": true
+  },
+  {
+   "variant": "fp32",
+   "repeat": 0,
+   "kernel_s": 0.05840339279174805,
+   "deposits": [
+    41501.140625,
+    18832482.0
+   ],
+   "endings": [
+    268435.0,
+    231565.0,
+    0.0
+   ],
+   "scatter_sum": 1937326.0,
+   "n_fluorescence": 0.0,
+   "completed": 500000.0,
+   "kerma_sum": 18826268.0,
+   "h10_sum": 13487198.0,
+   "finite": true
+  },
+  {
+   "variant": "fp32",
+   "repeat": 1,
+   "kernel_s": 0.0608504638671875,
+   "deposits": [
+    41501.14453125,
+    18832496.0
+   ],
+   "endings": [
+    268435.0,
+    231565.0,
+    0.0
+   ],
+   "scatter_sum": 1937326.0,
+   "n_fluorescence": 0.0,
+   "completed": 500000.0,
+   "kerma_sum": 18826268.0,
+   "h10_sum": 13487198.0,
+   "finite": true
+  },
+  {
+   "variant": "fp64",
+   "repeat": 1,
+   "kernel_s": 0.2846864318847656,
+   "deposits": [
+    41388.73373174465,
+    18833172.761586532
+   ],
+   "endings": [
+    268431.0,
+    231569.0,
+    0.0
+   ],
+   "scatter_sum": 1937294.0,
+   "n_fluorescence": 0.0,
+   "completed": 500000.0,
+   "kerma_sum": 18825800.345057834,
+   "h10_sum": 13487163.244179964,
+   "finite": true
+  },
+  {
+   "variant": "fp64",
+   "repeat": 2,
+   "kernel_s": 0.281565673828125,
+   "deposits": [
+    41388.73373174466,
+    18833172.761586513
+   ],
+   "endings": [
+    268431.0,
+    231569.0,
+    0.0
+   ],
+   "scatter_sum": 1937294.0,
+   "n_fluorescence": 0.0,
+   "completed": 500000.0,
+   "kerma_sum": 18825800.345057838,
+   "h10_sum": 13487163.244179964,
+   "finite": true
+  },
+  {
+   "variant": "fp32",
+   "repeat": 2,
+   "kernel_s": 0.058504863739013674,
+   "deposits": [
+    41501.13671875,
+    18832494.0
+   ],
+   "endings": [
+    268435.0,
+    231565.0,
+    0.0
+   ],
+   "scatter_sum": 1937326.0,
+   "n_fluorescence": 0.0,
+   "completed": 500000.0,
+   "kerma_sum": 18826268.0,
+   "h10_sum": 13487198.0,
+   "finite": true
+  }
+ ],
+ "median_kernel_s": {
+  "fp64": 0.2846864318847656,
+  "fp32": 0.058504863739013674
+ },
+ "ratio_fp32_over_fp64": 0.20550632972454083
+}

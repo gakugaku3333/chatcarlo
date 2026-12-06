@@ -1,0 +1,224 @@
+{
+ "device": "Tesla T4",
+ "n": 100000,
+ "options": [
+  "-DP5_GPU",
+  "-DP5_RNG_PHILOX",
+  "--fmad=false",
+  "-DG5_PHOTON_STACK_CAP=32",
+  "-DG5_PHOTON_FAULT=0",
+  "-DG5_TEST_TWO_PHOTONS=0",
+  "-DG5_TEST_LEGACY_LOCAL=0",
+  "-DG5_SET_ID=1",
+  "-DG5_SET_TAG=17852070779063545495ULL"
+ ],
+ "variants": {
+  "fp64": {
+   "ptx_f64_lines": 11893,
+   "ptx_f32_lines": 221,
+   "compile_s": 0.18046562600000016
+  },
+  "tray": {
+   "ptx_f64_lines": 2970,
+   "ptx_f32_lines": 8642,
+   "compile_s": 0.0020139990000132
+  },
+  "tray64o": {
+   "ptx_f64_lines": 4808,
+   "ptx_f32_lines": 5229,
+   "compile_s": 0.002024619000025041
+  }
+ },
+ "runs": [
+  {
+   "variant": "fp64",
+   "repeat": 0,
+   "kernel_s": 0.06440972900390625,
+   "deposits": [
+    8658.655025796534,
+    3764537.7393163885
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.4032696355,
+   "h10_sum": 2700118.762930424,
+   "finite": true
+  },
+  {
+   "variant": "tray",
+   "repeat": 0,
+   "kernel_s": 0.015199071884155273,
+   "deposits": [
+    8658.654899597168,
+    3764537.758796692
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.579106249,
+   "h10_sum": 2700119.6523473687,
+   "finite": true
+  },
+  {
+   "variant": "tray64o",
+   "repeat": 0,
+   "kernel_s": 0.020498720169067383,
+   "deposits": [
+    8658.654899597168,
+    3764537.758796692
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.453746534,
+   "h10_sum": 2700119.7127122306,
+   "finite": true
+  },
+  {
+   "variant": "tray64o",
+   "repeat": 1,
+   "kernel_s": 0.019407360076904297,
+   "deposits": [
+    8658.654899597168,
+    3764537.758796692
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.453746534,
+   "h10_sum": 2700119.7127122306,
+   "finite": true
+  },
+  {
+   "variant": "tray",
+   "repeat": 1,
+   "kernel_s": 0.014431743621826172,
+   "deposits": [
+    8658.654899597168,
+    3764537.758796692
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.579106249,
+   "h10_sum": 2700119.6523473687,
+   "finite": true
+  },
+  {
+   "variant": "fp64",
+   "repeat": 1,
+   "kernel_s": 0.05976678466796875,
+   "deposits": [
+    8658.65502579654,
+    3764537.739316388
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.4032696355,
+   "h10_sum": 2700118.762930424,
+   "finite": true
+  },
+  {
+   "variant": "fp64",
+   "repeat": 2,
+   "kernel_s": 0.060062080383300784,
+   "deposits": [
+    8658.65502579654,
+    3764537.7393163857
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.4032696355,
+   "h10_sum": 2700118.762930424,
+   "finite": true
+  },
+  {
+   "variant": "tray",
+   "repeat": 2,
+   "kernel_s": 0.014333760261535645,
+   "deposits": [
+    8658.654899597168,
+    3764537.758796692
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.5791062494,
+   "h10_sum": 2700119.6523473687,
+   "finite": true
+  },
+  {
+   "variant": "tray64o",
+   "repeat": 2,
+   "kernel_s": 0.01921027183532715,
+   "deposits": [
+    8658.654899597168,
+    3764537.758796692
+   ],
+   "endings": [
+    53645.0,
+    46355.0,
+    0.0
+   ],
+   "scatter_sum": 387669.0,
+   "n_fluorescence": 0.0,
+   "completed": 100000.0,
+   "kerma_sum": 3767243.453746534,
+   "h10_sum": 2700119.7127122306,
+   "finite": true
+  }
+ ],
+ "median_kernel_s": {
+  "fp64": 0.060062080383300784,
+  "tray": 0.014431743621826172,
+  "tray64o": 0.019407360076904297
+ },
+ "ratio_over_fp64": {
+  "fp64": 1.0,
+  "tray": 0.24028044865789677,
+  "tray64o": 0.32312167599010067
+ }
+}
