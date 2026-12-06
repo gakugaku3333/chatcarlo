@@ -1,0 +1,16 @@
+09:38:47 new ok
+09:39:02 uploaded
+09:39:09 boot n of Colab CLI is available: 0.8.1 (current: 0.7.5)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+LAUNCHED
+09:40:11 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | [0;36m  File [0;32m"/tmp/ipykernel_820/3501435854.py"[0;36m, line [0;32m4[0m | [0;31
+09:41:46 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | C3_STATE=RUNNING | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword
+09:42:48 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | C3_STATE=DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'L
+09:42:58 got out.tgz
+09:42:59 got results.json
+09:43:00 got worker.log
+09:43:01 got gpu.txt
+09:43:01 final state DONE
+09:43:03 stopped

@@ -1,0 +1,101 @@
+--- /Users/oishifamily/Projects/viveMonte/chatcarlo/gpu/g1_history.h	2026-11-03 12:15:02
++++ chatcarlo/gpu/g1_history.h	2026-12-06 09:37:45
+@@ -100,6 +100,30 @@
+ #endif
+ }
+ 
++#ifndef C3_FAST
++#define C3_FAST 0
++#endif
++#ifndef C3_HITCAP
++#define C3_HITCAP 128
++#endif
++#ifndef C3_EXP
++#define C3_EXP 0
++#endif
++#if C3_FAST==3
++// Trial only. Table at data+offsets[21]: per-material offsets (nm), then per material
++// n, nb, lo, inv, hi, lE[n], v0[n], v1[n], v2[n], bucket[nb], flag[n-1]. Returns false -> caller uses g5_total.
++P5_FN bool c3_table_totals(const G1Tables *t,int m,double e,double *out){
++    const double *base=t->data+t->offsets[21];const double *h=base+(long long)base[m];
++    int n=int(h[0]),nb=int(h[1]);double le=log(e);
++    if(le<h[2] || le>h[4])return false;
++    const double *lE=h+5,*v0=lE+n,*v1=v0+n,*v2=v1+n,*bk=v2+n,*fl=bk+nb;
++    int b=int((le-h[2])*h[3]);if(b<0)b=0;if(b>=nb)b=nb-1;int k=int(bk[b]);
++    while(k+1<n-1 && lE[k+1]<=le)++k;
++    if(fl[k]!=0.)return false;
++    double u=(le-lE[k])/(lE[k+1]-lE[k]);
++    out[0]=exp(v0[k]+u*(v0[k+1]-v0[k]));out[1]=exp(v1[k]+u*(v1[k+1]-v1[k]));out[2]=exp(v2[k]+u*(v2[k+1]-v2[k]));return true;
++}
++#endif
+ #ifndef G5_TEST_TWO_PHOTONS
+ #define G5_TEST_TWO_PHOTONS 0
+ #endif
+@@ -144,14 +168,14 @@
+     for(int k=0;k<3;++k){stack[0].xyz[k]=origin[k];stack[0].dir[k]=direction[k];}
+     stack[0].energy=energy;stack[0].scatter=stack[0].fluorescent=0;
+     for(int j=0;j<t->nm+2;++j)out[j]=0.;for(int j=0;j<9;++j)ints[j]=0;
+-    int created=1,ended=0,hit_count=0,pixels[128];
++    int created=1,ended=0,hit_count=0,pixels[C3_HITCAP];
+ #if G5_TEST_TWO_PHOTONS
+     // Fixed verification-only pair, each carrying half the incident energy.
+     top=1;created=2;stack[0].energy=energy/2;stack[1]=stack[0];
+     stack[0].dir[0]=.1;stack[1].dir[0]=-.1;stack[0].dir[2]=stack[1].dir[2]=sqrt(.99);
+     stack[0].fluorescent=stack[1].fluorescent=1;
+ #endif
+-    double hit_energy[128];bool failed=false;
++    double hit_energy[C3_HITCAP];bool failed=false;
+     while(top>=0 && !failed){
+         G5Photon photon=stack[top--];double e=photon.energy,x=photon.xyz[0],y=photon.xyz[1],z=photon.xyz[2];
+         double dx=photon.dir[0],dy=photon.dir[1],dz=photon.dir[2],tau=-log(rng_uniform(rng));
+@@ -160,7 +184,15 @@
+             int m=g1_material(x,y,z,g);const double *pt=g1_photons(t,m);
+             if(trace && step<trace_capacity){double *a=trace+8*step;a[0]=step;a[1]=x;a[2]=y;a[3]=z;a[4]=m;a[5]=rng->calls;a[6]=e;a[7]=tau;}
+             if(e<5){out[1]+=e;out[2+m]+=e;rec[3]=0;rec[8]=0;break;}
+-            double pp=g5_total(pt,e,0),pc=g5_total(pt,e,1),pr=g5_total(pt,e,2),total=pp+pc+pr;
++            double pp,pc,pr;
++#if C3_FAST==3
++            {double tt[3];if(!c3_table_totals(t,m,e,tt)){tt[0]=g5_total(pt,e,0);tt[1]=g5_total(pt,e,1);tt[2]=g5_total(pt,e,2);}pp=tt[0];pc=tt[1];pr=tt[2];}
++#elif C3_EXP&1
++            {double LP[32],LC[32],LR[32],LF[32];int LI[32];double lpart[4];g1_mu(e,m,t,LP,LC,LR,LI,LF,lpart);pp=lpart[1];pc=lpart[2];pr=lpart[3];}
++#else
++            pp=g5_total(pt,e,0);pc=g5_total(pt,e,1);pr=g5_total(pt,e,2);
++#endif
++            double total=pp+pc+pr;
+             double mu=total*g1_row(t,DENS)[m],boundary[2];g1_boundary(x,y,z,dx,dy,dz,g,boundary);
+             double tb=mu*boundary[0];bool interact=tau<tb;double ds=interact?tau/(mu>0?mu:1e-30):boundary[0];
+             double o[3]={x,y,z},dir[3]={dx,dy,dz},hit[4];g1_detector(o,dir,ds,g->det,hit);
+@@ -182,7 +214,12 @@
+                     if(child.fluorescent!=1)failed=true;}
+                 rec[3]=0;rec[8]=0;break;
+             }else if(rt<pp+pc){
+-                double sample[2];g5_local_compton(pt,e,rng,sample);
++                double sample[3];
++#if C3_EXP&2
++                {double LP[32],LC[32],LR[32],LF[32];int LI[32];double lpart[4];g1_mu(e,m,t,LP,LC,LR,LI,LF,lpart);g1_compton(m,e,t,LC,lpart[2],rng,sample);}
++#else
++                g5_local_compton(pt,e,rng,sample);
++#endif
+                 double enew=e*sample[0];out[1]+=e-enew;out[2+m]+=e-enew;e=enew;
+                 g1_scatter(dx,dy,dz,sample[1],rng,newdir);
+             }else g1_scatter(dx,dy,dz,g5_rayleigh(pt,e,rng),rng,newdir);
+@@ -207,7 +244,7 @@
+                 agg[base+2+bin]+=1.;
+ #endif
+ }
+-            if(rec[3]==2){if(hit_count==128){failed=true;break;}
++            if(rec[3]==2){if(hit_count==C3_HITCAP){failed=true;break;}
+                 pixels[hit_count]=int(rec[4])*int(g->det[15])+int(rec[5]);hit_energy[hit_count++]=e;}}
+         for(int j=3;j<7;++j)ints[j]=rec[j];out[0]=e;
+     }
+--- /Users/oishifamily/Projects/viveMonte/chatcarlo/gpu/core.py	2026-11-03 11:58:13
++++ chatcarlo/gpu/core.py	2026-12-06 08:18:12
+@@ -58,7 +58,7 @@
+         self.set_options=(f'-DG5_PHOTON_STACK_CAP={int(_test_stack_capacity)}',f'-DG5_PHOTON_FAULT={int(_test_photon_fault)}',f'-DG5_TEST_TWO_PHOTONS={int(_test_two_photons)}',f'-DG5_TEST_LEGACY_LOCAL={int(_test_legacy_physics)}',f'-DG5_SET_ID={self.physics_set["id"]}',f'-DG5_SET_TAG={self.physics_set["tag"]}ULL')
+         self.cuda_options=CUDA_OPTIONS+self.set_options+((f'-DP5_FAULT={fault}',) if fault else ())
+         self.a={k:np.ascontiguousarray(v) for k,v in arrays.items()};self.device=device;self.rng=rng
+-        if not _test_legacy_physics and self.a['offsets'].shape!=(21,):raise ValueError('A4u photon tables missing; regenerate bundle')
++        if not _test_legacy_physics and self.a['offsets'].shape not in ((21,),(22,)):raise ValueError('A4u photon tables missing; regenerate bundle')
+         self.me=int(self.a['me'].item());self.ng=int(self.a['ng'].item());self.nm=int(self.a['nm'].item())
+         if not 1<=self.me<=32 or not 1<=self.nm<=32:raise ValueError('G1 table capacity exceeded')
+         self._hash_cache = {}

@@ -1,0 +1,17 @@
+09:44:49 new ok
+09:45:25 uploaded
+09:45:33 boot n of Colab CLI is available: 0.8.1 (current: 0.7.5)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+LAUNCHED
+09:49:33 timeout ['exec']
+09:49:48 poll [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.7.5) | [colab] Run 'colab update' to update. | [colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json |  | C3_STATE=DONE | ttr.com.apple.provenance' | tar: Ignoring unknown extended header keyword 'L
+09:50:12 rc 1 ['download'] t1.prod.r.colab.dev', port=443): Max retries exceeded with url: /api/contents/content/c3trial/out.tgz?authuser=0&colab-runtime-proxy-token=eyJhbGciOiJFUzI1NiIsICJraWQiOiJCN1JEaXcifQ.eyJhdWQiOiJncHUtbDQtcy1hc3MxYTEtdXRncXh4ZnFid3ZqIiwgImV4cCI6MTc5NjUyMTQ4OCwgInBvcnQiOjgwODB9.E6DzwT6k4-8MFoEby79KKd83tSLoV_PjpBrlLOse-5BwH9k61daDgAPf3DtfPdUjk5Co_5pvg6uT8tu0ijsuKA&content=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)')))
+
+09:50:23 got out.tgz
+09:50:24 got results.json
+09:50:25 got worker.log
+09:50:59 got gpu.txt
+09:50:59 final state DONE
+09:51:01 stopped
