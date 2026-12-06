@@ -1,0 +1,74 @@
+{
+  "g2b": {
+    "integer": [
+      "i:0",
+      "i:1",
+      "i:2",
+      "i:3",
+      "i:4",
+      "i:5",
+      "i:6",
+      "i:7",
+      "i:8",
+      "endings:0",
+      "endings:1",
+      "endings:2"
+    ],
+    "continuous": [
+      "deposit:air",
+      "deposit:water",
+      "kerma",
+      "h10"
+    ]
+  },
+  "g4": {
+    "integer": [
+      "i:0",
+      "i:1",
+      "i:2",
+      "i:3",
+      "i:4",
+      "i:5",
+      "i:6",
+      "i:7",
+      "i:8",
+      "endings:0",
+      "endings:1",
+      "endings:2",
+      "detector_count"
+    ],
+    "continuous": [
+      "deposit:air",
+      "deposit:aluminum",
+      "detector_energy_keV"
+    ]
+  },
+  "hz": {
+    "integer": [
+      "i:0",
+      "i:1",
+      "i:2",
+      "i:3",
+      "i:4",
+      "i:5",
+      "i:6",
+      "i:7",
+      "i:8",
+      "endings:0",
+      "endings:1",
+      "endings:2",
+      "detector_count"
+    ],
+    "continuous": [
+      "deposit:air",
+      "deposit:aluminum",
+      "deposit:lead",
+      "deposit:iron",
+      "deposit:copper",
+      "deposit:lead_glass",
+      "deposit:bone",
+      "deposit:concrete",
+      "detector_energy_keV"
+    ]
+  }
+}

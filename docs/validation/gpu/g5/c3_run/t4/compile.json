@@ -1,0 +1,280 @@
+{
+  "status": "pass",
+  "rows": [
+    {
+      "module": "local-deposition legacy=0",
+      "kernels": 10,
+      "symbols": [
+        "c3_selection_probe_kernel",
+        "c3_table_probe_kernel",
+        "g1_direction_probe_kernel",
+        "g1_geometry_probe_flat",
+        "g1_geometry_probe_kernel",
+        "g1_histories_kernel",
+        "g1_physics_probe_kernel",
+        "g2_histories_kernel",
+        "g5_physics_set_kernel",
+        "g5_relax_probe_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 6.840404088000014,
+      "identity": {
+        "source_sha256": "6538c35588994c160c87b28df4e139951f9b0c9e450db274335ec4ce386aaf94",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "--fmad=false",
+          "-DG5_PHOTON_STACK_CAP=32",
+          "-DG5_PHOTON_FAULT=0",
+          "-DG5_TEST_TWO_PHOTONS=0",
+          "-DG5_TEST_LEGACY_LOCAL=0",
+          "-DG5_SET_ID=1",
+          "-DG5_SET_TAG=17852070779063545495ULL"
+        ],
+        "flags_sha256": "4c99fabb92ba9754d0feb751afb456431879f2c4294cc20432be94957d122fd3"
+      }
+    },
+    {
+      "module": "electron-transport legacy=0",
+      "kernels": 4,
+      "symbols": [
+        "p8g2_init",
+        "p8g2_kernel",
+        "t2_identity",
+        "t2_score_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 23.643440153,
+      "identity": {
+        "source_sha256": "b4d6621bad574cd135abe6b85f45cdf9b9972a106d714ec2f3f166b2d047eaf8",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "-DT2_FIELD=1",
+          "-DT2_SOURCE_CHECK=0",
+          "-DG5_SET_ID=2",
+          "-DG5_SET_TAG=1ULL",
+          "-DP8G_STACK_CAP=18",
+          "-DG5_TEST_LEGACY_ELECTRON=0"
+        ],
+        "flags_sha256": "5b818612bd703a47000509539ce09b524bc8de78d6e3e4ff22bb79bc0dafcdab"
+      }
+    },
+    {
+      "module": "seed legacy=0",
+      "kernels": 8,
+      "symbols": [
+        "t2_seed_boundary_probe",
+        "t2_seed_fixed_kernel",
+        "t2_seed_identity",
+        "t2_seed_init",
+        "t2_seed_kernel",
+        "t2_seed_probe",
+        "t2_seed_score_probe",
+        "t2_seed_source_probe"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 60.505550615999994,
+      "identity": {
+        "source_sha256": "1bf39b5d0e5ac5199121fbe6332e8ce6d7f0960c2432ce1d337b198d61feb58d",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "-DT2_SEED=1",
+          "-DT2S_CHECK=0",
+          "-DT2_SEED_FAULT=0",
+          "-DG5_SET_ID=2",
+          "-DG5_SET_TAG=1ULL",
+          "-DP8G_STACK_CAP=18",
+          "-DG5_TEST_LEGACY_ELECTRON=0"
+        ],
+        "flags_sha256": "f8156c73dcb967236ea60384696b4b2a4dd0fdf83b53cef8f007d60616e13aa7"
+      }
+    },
+    {
+      "module": "local-deposition legacy=1",
+      "kernels": 10,
+      "symbols": [
+        "c3_selection_probe_kernel",
+        "c3_table_probe_kernel",
+        "g1_direction_probe_kernel",
+        "g1_geometry_probe_flat",
+        "g1_geometry_probe_kernel",
+        "g1_histories_kernel",
+        "g1_physics_probe_kernel",
+        "g2_histories_kernel",
+        "g5_physics_set_kernel",
+        "g5_relax_probe_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 4.9270013109999695,
+      "identity": {
+        "source_sha256": "6538c35588994c160c87b28df4e139951f9b0c9e450db274335ec4ce386aaf94",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "--fmad=false",
+          "-DG5_PHOTON_STACK_CAP=32",
+          "-DG5_PHOTON_FAULT=0",
+          "-DG5_TEST_TWO_PHOTONS=0",
+          "-DG5_TEST_LEGACY_LOCAL=1",
+          "-DG5_SET_ID=1",
+          "-DG5_SET_TAG=17852070779063545495ULL"
+        ],
+        "flags_sha256": "ccebbf2d1fd0662f7a78df40c6aa42af2ea5839bb21e6c56d523f11b12ddbf1c"
+      }
+    },
+    {
+      "module": "electron-transport legacy=1",
+      "kernels": 4,
+      "symbols": [
+        "p8g2_init",
+        "p8g2_kernel",
+        "t2_identity",
+        "t2_score_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 20.566006963000007,
+      "identity": {
+        "source_sha256": "b4d6621bad574cd135abe6b85f45cdf9b9972a106d714ec2f3f166b2d047eaf8",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "-DT2_FIELD=1",
+          "-DT2_SOURCE_CHECK=0",
+          "-DG5_SET_ID=2",
+          "-DG5_SET_TAG=1ULL",
+          "-DP8G_STACK_CAP=18",
+          "-DG5_TEST_LEGACY_ELECTRON=1"
+        ],
+        "flags_sha256": "86f54cdae32f5b599c0882e2f10f9b38ae87951b3d9e9d859dcd2d40ff35955b"
+      }
+    },
+    {
+      "module": "seed legacy=1",
+      "kernels": 8,
+      "symbols": [
+        "t2_seed_boundary_probe",
+        "t2_seed_fixed_kernel",
+        "t2_seed_identity",
+        "t2_seed_init",
+        "t2_seed_kernel",
+        "t2_seed_probe",
+        "t2_seed_score_probe",
+        "t2_seed_source_probe"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 54.152849583000034,
+      "identity": {
+        "source_sha256": "1bf39b5d0e5ac5199121fbe6332e8ce6d7f0960c2432ce1d337b198d61feb58d",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "-DT2_SEED=1",
+          "-DT2S_CHECK=0",
+          "-DT2_SEED_FAULT=0",
+          "-DG5_SET_ID=2",
+          "-DG5_SET_TAG=1ULL",
+          "-DP8G_STACK_CAP=18",
+          "-DG5_TEST_LEGACY_ELECTRON=1"
+        ],
+        "flags_sha256": "f769ed0952c1bdbae3b35e1e42334e7b80f1704d6fc6aa7cec21360cb118b77d"
+      }
+    },
+    {
+      "module": "diagnostic probes (CUDA_OPTIONS only)",
+      "kernels": 10,
+      "symbols": [
+        "c3_selection_probe_kernel",
+        "c3_table_probe_kernel",
+        "g1_direction_probe_kernel",
+        "g1_geometry_probe_flat",
+        "g1_geometry_probe_kernel",
+        "g1_histories_kernel",
+        "g1_physics_probe_kernel",
+        "g2_histories_kernel",
+        "g5_physics_set_kernel",
+        "g5_relax_probe_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 7.473756159000004,
+      "identity": {
+        "source_sha256": "6538c35588994c160c87b28df4e139951f9b0c9e450db274335ec4ce386aaf94",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "--fmad=false"
+        ],
+        "flags_sha256": "1f4d8c9b0e53cb97ac974bc37da0d4586cc6ae21ea0008dce8f29af954d12a64"
+      }
+    },
+    {
+      "module": "old",
+      "kernels": 6,
+      "symbols": [
+        "g1_direction_probe_kernel",
+        "g1_geometry_probe_flat",
+        "g1_geometry_probe_kernel",
+        "g1_histories_kernel",
+        "g1_physics_probe_kernel",
+        "g2_histories_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 3.327547288000005,
+      "identity": {
+        "source_sha256": "da3645b296c090ce719989326e4954dbb09792ed0a778cb619bd82996c30736a",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "--fmad=false"
+        ],
+        "flags_sha256": "1f4d8c9b0e53cb97ac974bc37da0d4586cc6ae21ea0008dce8f29af954d12a64"
+      }
+    },
+    {
+      "module": "before",
+      "kernels": 8,
+      "symbols": [
+        "g1_direction_probe_kernel",
+        "g1_geometry_probe_flat",
+        "g1_geometry_probe_kernel",
+        "g1_histories_kernel",
+        "g1_physics_probe_kernel",
+        "g2_histories_kernel",
+        "g5_physics_set_kernel",
+        "g5_relax_probe_kernel"
+      ],
+      "status": "pass",
+      "error": null,
+      "seconds": 6.704184286000043,
+      "identity": {
+        "source_sha256": "4cfb3b9af8f62d568c7bee2179777cafeac8a8c16c1bacbcfe952b38015fbc47",
+        "flags": [
+          "-DP5_GPU",
+          "-DP5_RNG_PHILOX",
+          "--fmad=false",
+          "-DG5_PHOTON_STACK_CAP=32",
+          "-DG5_PHOTON_FAULT=0",
+          "-DG5_TEST_TWO_PHOTONS=0",
+          "-DG5_TEST_LEGACY_LOCAL=0",
+          "-DG5_SET_ID=1",
+          "-DG5_SET_TAG=17852070779063545495ULL"
+        ],
+        "flags_sha256": "4c99fabb92ba9754d0feb751afb456431879f2c4294cc20432be94957d122fd3"
+      }
+    }
+  ],
+  "done": {
+    "total": 9,
+    "failed": [],
+    "seconds": 188.14074044700007
+  }
+}

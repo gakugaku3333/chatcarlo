@@ -15,7 +15,7 @@ HERE=Path(__file__).resolve().parent
 FIELDS='n_elem zs fracs log_e step n_grid photo compt rayl incoh_q incoh_s rayl_x rayl_a k_edge k_omega k_line_e k_line_p n_lines k_frac density_g_cm3'.split()
 CPU_FLAGS=('-O2','-ffp-contract=off','-std=c++11','-shared','-fPIC')
 CUDA_OPTIONS=('-DP5_GPU','-DP5_RNG_PHILOX','--fmad=false')
-SOURCES=('g5_base.h','physics_set.h','g2_tally.h','g1_common.h','photon_physics.h','g1_geometry.h','g1_history.h','g1_cpu.cpp','g1_gpu.cu')
+SOURCES=('g5_base.h','physics_set.h','g2_tally.h','g1_common.h','photon_physics.h','photon_table.h','g1_geometry.h','g1_history.h','g1_cpu.cpp','g1_gpu.cu')
 
 class Geometry(ctypes.Structure):
     _fields_=[('centers',ctypes.c_void_p),('halves',ctypes.c_void_p),('materials',ctypes.c_void_p),('nb',ctypes.c_int),('bg',ctypes.c_int),('world',ctypes.c_void_p),('det',ctypes.c_void_p)]
@@ -47,8 +47,34 @@ def cuda_source():
     probes=probes.replace('    for(int i=0;i<n;++i){const double *a=x+10*i;', '    if(blockIdx.x || threadIdx.x)return;for(int i=0;i<n;++i){const double *a=x+10*i;')
     return (HERE/'g1_gpu.cu').read_text().replace('//@@COMMON@@',expand('g1_history.h'))+'\n'+probes
 
+def cpu_library(build_dir, flags):
+    build_dir = Path(build_dir)
+    build_dir.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(''.join((HERE/s).read_text() for s in SOURCES).encode()
+                            + repr(CPU_FLAGS + tuple(flags)).encode()).hexdigest()[:20]
+    target = build_dir/f'g1-{digest}.so'
+    if not target.exists():
+        compiler = shutil.which('clang++') or shutil.which('g++')
+        if compiler is None:
+            raise RuntimeError('clang++ or g++ is required for CPU twin')
+        subprocess.run([compiler, *CPU_FLAGS, *flags, str(HERE/'g1_cpu.cpp'), '-o', str(target)],
+                       check=True, capture_output=True)
+    return target
+
+
+def execution_arrays(arrays):
+    """Make the native diagnostic input from the original catalogue and sealed C3 table."""
+    if 'c3_totals' not in arrays or 'c3_offsets' not in arrays:
+        raise ValueError('C3 totals missing; regenerate bundle')
+    table = arrays['c3_totals']
+    starts = arrays['c3_offsets']
+    if starts.shape != (int(arrays['nm'].item()),):
+        raise ValueError('C3 material offsets shape')
+    return dict(data=np.concatenate((arrays['data'], starts + len(starts), table)),
+                offsets=np.append(arrays['offsets'], len(arrays['data'])))
+
 class Core:
-    def __init__(self,arrays,device='cpu',*,build_dir=None,rng='philox',fault=0,physics_set=physics_sets.DIAGNOSTIC,physics_declaration=None,_test_legacy_physics=False,_test_photon_fault=0,_test_two_photons=False,_test_stack_capacity=32):
+    def __init__(self,arrays,device='cpu',*,build_dir=None,rng='philox',fault=0,physics_set=physics_sets.DIAGNOSTIC,physics_declaration=None,_test_legacy_physics=False,_test_photon_fault=0,_test_two_photons=False,_test_stack_capacity=32,_test_c3_trace=False):
         if device not in ('cpu','cuda'):raise ValueError('device must be cpu or cuda')
         if rng not in ('mt','philox') or (device=='cuda' and rng!='philox'):raise ValueError('MT is CPU verification only')
         if physics_set != physics_sets.DIAGNOSTIC:
@@ -56,9 +82,14 @@ class Core:
         self.physics_set=physics_sets.declaration(physics_set, specialization=physics_sets.LOCAL)
         if physics_declaration is not None:physics_sets.check(physics_declaration,self.physics_set)
         self.set_options=(f'-DG5_PHOTON_STACK_CAP={int(_test_stack_capacity)}',f'-DG5_PHOTON_FAULT={int(_test_photon_fault)}',f'-DG5_TEST_TWO_PHOTONS={int(_test_two_photons)}',f'-DG5_TEST_LEGACY_LOCAL={int(_test_legacy_physics)}',f'-DG5_SET_ID={self.physics_set["id"]}',f'-DG5_SET_TAG={self.physics_set["tag"]}ULL')
+        if _test_c3_trace:
+            if device != 'cpu':raise ValueError('C3 trace is CPU verification only')
+            self.set_options += ('-DC3_TEST_TRACE',)
         self.cuda_options=CUDA_OPTIONS+self.set_options+((f'-DP5_FAULT={fault}',) if fault else ())
         self.a={k:np.ascontiguousarray(v) for k,v in arrays.items()};self.device=device;self.rng=rng
         if not _test_legacy_physics and self.a['offsets'].shape!=(21,):raise ValueError('A4u photon tables missing; regenerate bundle')
+        if not _test_legacy_physics:
+            self.a.update(execution_arrays(self.a))
         self.me=int(self.a['me'].item());self.ng=int(self.a['ng'].item());self.nm=int(self.a['nm'].item())
         if not 1<=self.me<=32 or not 1<=self.nm<=32:raise ValueError('G1 table capacity exceeded')
         self._hash_cache = {}
@@ -66,19 +97,14 @@ class Core:
         if device=='cpu':
             self._temp=None
             if build_dir is None:self._temp=tempfile.TemporaryDirectory(prefix='chatcarlo-g1-');build_dir=self._temp.name
-            build_dir=Path(build_dir);build_dir.mkdir(parents=True,exist_ok=True)
-            digest=hashlib.sha256(''.join((HERE/s).read_text() for s in SOURCES).encode()+f'{rng}:{fault}:{self.set_options}'.encode()).hexdigest()[:20]
-            target=build_dir/f'g1-{digest}.so'
-            if not target.exists():
-                compiler=shutil.which('clang++') or shutil.which('g++')
-                if compiler is None:raise RuntimeError('clang++ or g++ is required for CPU twin')
-                subprocess.run([compiler,*CPU_FLAGS,*self.set_options,'-DP5_RNG_'+rng.upper(),f'-DP5_FAULT={fault}',str(HERE/'g1_cpu.cpp'),'-o',str(target)],check=True,capture_output=True)
+            self.cpu_flags=self.set_options+('-DP5_RNG_'+rng.upper(),f'-DP5_FAULT={fault}')
+            target=cpu_library(build_dir,self.cpu_flags)
             self.lib=ctypes.CDLL(str(target));self.fn=self.lib.g1_histories
             self.fn.restype=None
             self.fn.argtypes=[ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.POINTER(Geometry),ctypes.c_uint64,ctypes.c_uint64,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int]
         else:
             import cupy as cp
-            self.cp=cp;self.gpu={k:cp.asarray(v) for k,v in self.a.items()}
+            self.cp=cp;self.gpu={k:cp.asarray(v) for k,v in self.a.items() if k not in ('c3_totals', 'c3_offsets')}
             self.module=cp.RawModule(code=cuda_source(),backend='nvrtc',options=self.cuda_options)
             self.fn=self.module.get_function('g1_histories_kernel')
             self.fn.compile()
@@ -222,7 +248,8 @@ def array_sha(array):
 
 
 def expected_observation(a, o, d, e, seed, start, fluorescence, device):
-    values = {k:array_sha(a[k]) for k in ('data','offsets',*GEOMETRY_INPUTS)}
+    values = {k:array_sha(v) for k,v in execution_arrays(a).items()}
+    values.update({k:array_sha(a[k]) for k in GEOMETRY_INPUTS})
     values.update({k:int(a[k].item()) for k in ('me','ng','nm')})
     values.update(seed=int(seed), start=int(start), n=len(e), origins=array_sha(o), directions=array_sha(d), energies=array_sha(e), fluorescence=int(fluorescence), record=0, trace_capacity=0, nb=len(a['materials']), bg=int(a['background'].item()))
     layout = CPU_INPUTS if device == 'cpu' else CUDA_INPUTS

@@ -38,8 +38,10 @@ def diagnostic_arrays(frozen=None):
         return {k: v for k, v in np.load(path, allow_pickle=False).items()
                 if not k.startswith('B4_')}
     from chatcarlo.gpu import core
+    from chatcarlo.gpu.photon_totals import photon_totals_table
     from chatcarlo.kernel import bake_scene_materials
     a = core.pack(bake_scene_materials(['air', 'lead']))
+    a['c3_totals'], a['c3_offsets'], _ = photon_totals_table(a).values()
     a.update(centers=np.array([[0., 0., 1.]]), halves=np.array([[1., 1., .1]]),
              materials=np.array([1], np.int64), background=np.array(0),
              world=np.array([0., 0., 0., 50., 50., 50.]), detector=np.array([]))

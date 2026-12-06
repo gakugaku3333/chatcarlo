@@ -404,7 +404,7 @@ def test_gpu_g4_cuda_observation_positions_without_device(prepared,with_plane):
     driver=object.__new__(core.Core);driver.a=a;driver.device='cuda';driver._hash_cache={}
     driver.cp=SimpleNamespace(ndarray=DeviceArray,asnumpy=np.asarray)
     driver.check_physics_set=lambda: core.physics_sets.declaration()
-    arrays={k:v.view(DeviceArray) for k,v in a.items()}
+    arrays={k:v.view(DeviceArray) for k,v in dict(a, **core.execution_arrays(a)).items()}
     o=np.zeros((2,3));d=np.ones((2,3));e=np.full(2,60.)
     arrays.update(origins=o.view(DeviceArray),directions=d.view(DeviceArray),energies=e.view(DeviceArray))
     scalars=dict(me=int(a['me']),ng=int(a['ng']),nm=int(a['nm']),nb=len(a['materials']),bg=int(a['background']),seed=12,start=0,n=2,fluorescence=int(settings['fluorescence']),record=0,trace_capacity=0)

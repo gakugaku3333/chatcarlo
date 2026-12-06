@@ -107,6 +107,12 @@ The GPU engine registers one set, `chatcarlo-photon-electron-v1`, with two compi
 | Electrons | kerma approximation | local deposition | transported (ESTAR stopping, ELSEPA-GS elastic, brems, annihilation) |
 | Band / quantities | ≤ 150 keV; kerma, H*(10) | 5–150 keV; local deposit, track-length kerma, H*(10) | declared band 5 keV–10 MeV (transported photons ≥ 10 keV); absorbed dose |
 
+Diagnostic GPU totals and elemental selection use sealed per-material tables on smooth intervals and the elemental tables
+at absorption edges and outside the tabulated range. R1 limits relative totals error to 1e-6 and elemental weight error to 1e-12.
+T4 and L4 are FP64-throughput limited in this kernel, so extra double-precision instructions directly affect runtime.
+The table code lives in `photon_table.h`: `photon_physics.h` must stay byte-identical because `a4u_d2_fixed.json` pins its
+per-function hashes for the therapy bundles (C3, 2026-12-06; record `docs/validation/gpu/g5/A4U.md`).
+
 **D13 procedure (user decision 2026-11-03, minimal option)**: the quantities expected to differ were fixed before
 measuring — `a4u_gates.DIVERGENT`, the 4 detector fluorescence-ancestry fluences `s2:category:3:{all,roi0,roi1,roi2}`
 (hash `138de34f…`). Every other quantity stays a regression against `transport.py` (H2: 61 quantities, H3a: 47); an

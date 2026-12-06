@@ -1,0 +1,884 @@
+{
+  "status": "pass",
+  "scenes": {
+    "g2b": {
+      "status": "pass",
+      "quantities": {
+        "i:0": {
+          "before": 387669,
+          "after": 387669,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:1": {
+          "before": 334024,
+          "after": 334024,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:2": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "relative": null,
+          "judged": false,
+          "passed": true
+        },
+        "i:3": {
+          "before": 46355,
+          "after": 46355,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:4": {
+          "before": -100000,
+          "after": -100000,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "i:5": {
+          "before": -100000,
+          "after": -100000,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "i:6": {
+          "before": -100000,
+          "after": -100000,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "i:7": {
+          "before": 2985889,
+          "after": 2985889,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:8": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "relative": null,
+          "judged": false,
+          "passed": true
+        },
+        "endings:0": {
+          "before": 53645,
+          "after": 53645,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "endings:1": {
+          "before": 46355,
+          "after": 46355,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "endings:2": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "relative": null,
+          "judged": false,
+          "passed": true
+        },
+        "deposit:air": {
+          "before": 8658.655025796535,
+          "after": 8658.655025796535,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "deposit:water": {
+          "before": 3764537.739316389,
+          "after": 3764537.739316389,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "kerma": {
+          "before": 3767243.4067781866,
+          "after": 3767243.4032696364,
+          "delta": -0.003508550114929676,
+          "relative": 9.313308793949818e-10,
+          "judged": true,
+          "passed": true
+        },
+        "h10": {
+          "before": 2700118.768806465,
+          "after": 2700118.762930424,
+          "delta": -0.005876041017472744,
+          "relative": 2.176215759601617e-09,
+          "judged": true,
+          "passed": true
+        }
+      },
+      "fallback_bytes": {
+        "deposits": true,
+        "endings": true,
+        "scatter_sum": true,
+        "n_fluorescence": true,
+        "completed": true,
+        "created": true,
+        "escaped_spectrum": true,
+        "d": true,
+        "i": true,
+        "terminals": true,
+        "kerma": true,
+        "h10": true,
+        "box_sum": true,
+        "box_sum2": true
+      },
+      "high_z_trace": {},
+      "entry_s": 0.02333708299556747,
+      "n_histories": 100000,
+      "fallback_histories": 10000,
+      "config": {
+        "id": "g2b",
+        "kind": "diagnostic",
+        "bundle": "g2b",
+        "production_n": 500000,
+        "sizes": [
+          500000,
+          100000
+        ],
+        "seed": 20261026,
+        "source_seed": 12671299258706851920,
+        "start": 0,
+        "scene": "docs/validation/gpu/water60_100M/scene_100M.yaml",
+        "grid": {
+          "layout_version": "g2-grid-v1",
+          "origin_cm": [
+            -65.0,
+            -65.0,
+            -50.0
+          ],
+          "shape": [
+            130,
+            130,
+            120
+          ],
+          "voxel_size_cm": 1.0
+        },
+        "detector": null,
+        "flags": {
+          "observe": true,
+          "record": false,
+          "trace_capacity": 0,
+          "fluorescence": true
+        },
+        "launch": {
+          "blocks": "ceil(n/128)",
+          "threads": 128,
+          "capacity": null
+        },
+        "scene_file_sha256": "e708cb5906cf9b8b53a0d6c1e1ef8943a3189042bd0a67596c6ab2292181ea86",
+        "scene_model_sha256": "1fea20b9dbc8a562e5e331f2732bd30f926d4c86d7f28b9e0f2d92dd98eae8e5"
+      },
+      "bundle": "42c15970eaeca0a7df75db37d8927ee9a541a974cdd03574f053ab142b3daa17",
+      "c3_sha256": "f7d666c66383afcefa3d81ebeb217b2fc94ebd692db892fa8101889a7191da03",
+      "physical": {
+        "tables.npz": "512db8950b1f479478d70eee67b1ad8bde64476e1594bac96dfa32734cea6a40",
+        "geometry.npz": "9492422ded45c58479a015daa906e30bbfeac2d3eeb1417d7a69a37893a05851",
+        "spectrum.npz": "2380915c889232a346742ac60f8ca348d9cb0296d5b0e299f5359506f503ade7",
+        "source.json": "937139d908183592c51d791e0c4532adb7821017bd9aa09d784b70654d4840b1"
+      },
+      "source_arrays": [
+        "78de799074a34229bcb5dadf67bd89eaa9445a3d402548d7f4a84618f396704d",
+        "41e0fdbe3d7388c4a560c674b831014a25d156f74c89f860b80a3af848b1deab",
+        "73607bf57ab752e8b152e1462c722ef8afb10ee1ef7d0445beef604fc287efda"
+      ],
+      "native": {
+        "before": {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "360d1ce0a47e03def94f9bd3bf062275915c9f5169a7a95dddf41e3ffedc4929",
+            "g1_cpu.cpp": "a5faa252d968deddb758e4db658219c25b285607fd1259513e001affaa4be366",
+            "g1_gpu.cu": "bb0c06fcf0ee1276b557f56eb77b20a4aa9d7431c55bdf58b44e2a00e031b511"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        },
+        "after": {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        }
+      }
+    },
+    "g4": {
+      "status": "pass",
+      "quantities": {
+        "i:0": {
+          "before": 77206,
+          "after": 77206,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:1": {
+          "before": 26593,
+          "after": 26593,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:2": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "relative": null,
+          "judged": false,
+          "passed": true
+        },
+        "i:3": {
+          "before": 92837,
+          "after": 92837,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:4": {
+          "before": 2030254,
+          "after": 2030254,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:5": {
+          "before": 2313777,
+          "after": 2313777,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:6": {
+          "before": -50044,
+          "after": -50044,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "i:7": {
+          "before": 510272,
+          "after": 510272,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:8": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "relative": null,
+          "judged": false,
+          "passed": true
+        },
+        "endings:0": {
+          "before": 50613,
+          "after": 50613,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "endings:1": {
+          "before": 5937,
+          "after": 5937,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "endings:2": {
+          "before": 43450,
+          "after": 43450,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:air": {
+          "before": 52632.29927054412,
+          "after": 52632.29927054412,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:aluminum": {
+          "before": 1721420.0066316891,
+          "after": 1721420.0066316891,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "detector_count": {
+          "before": 43450,
+          "after": 43450,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "detector_energy_keV": {
+          "before": 1940658.4788844131,
+          "after": 1940658.4788844131,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        }
+      },
+      "fallback_bytes": {
+        "deposits": true,
+        "endings": true,
+        "scatter_sum": true,
+        "n_fluorescence": true,
+        "completed": true,
+        "created": true,
+        "escaped_spectrum": true,
+        "images": true,
+        "category_count": true,
+        "d": true,
+        "i": true,
+        "terminals": true
+      },
+      "high_z_trace": {},
+      "entry_s": 0.18166504098917358,
+      "n_histories": 100000,
+      "fallback_histories": 10000,
+      "config": {
+        "id": "g4",
+        "kind": "diagnostic",
+        "bundle": "g4",
+        "production_n": 100000,
+        "sizes": [
+          100000
+        ],
+        "seed": 2040,
+        "source_seed": 3712336832425968660,
+        "start": 0,
+        "scene": "docs/validation/gpu/g4/scene_portrait_detector.yaml",
+        "grid": null,
+        "detector": {
+          "center_cm": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "u_axis": [
+            1,
+            0,
+            0
+          ],
+          "size_cm": [
+            15,
+            18
+          ],
+          "shape": [
+            100,
+            120
+          ]
+        },
+        "flags": {
+          "observe": true,
+          "record": false,
+          "trace_capacity": 0,
+          "fluorescence": true
+        },
+        "launch": {
+          "blocks": "ceil(n/128)",
+          "threads": 128,
+          "capacity": null
+        },
+        "scene_file_sha256": "1dba953e6c52df5cafa8fef42326f0d9a5c4ec708047f47f8e643a792f267d7b",
+        "scene_model_sha256": "127c53035f2bbccfa43187952599a7a1898d80239c33b688e68acc5fb139c4cf"
+      },
+      "bundle": "5989085b5643b0ed586faa949ddb2e26a1d31d0b3c8dba102b082b03355a4dae",
+      "c3_sha256": "eeec5eb6ffba7d173615a4b1bb683e8da7a2a75227120e56a2a9c24e122a5bc6",
+      "physical": {
+        "tables.npz": "a12193094febe288ea0ab5f4a53e25b5d5e95f383f9d65c8ad58fd481b5bd822",
+        "geometry.npz": "9b84fcecbaae7c9c1f71b59eb73a09ef75e76b362fa81c34ceedab8e2f076a48",
+        "spectrum.npz": "5a426db426796a03823d5392c58c9d940fccbb766d512958b1fadab3077dba4b",
+        "source.json": "ab71d0a8fbc23957c000a83dea916514fc267beb404f14b9a166c0d914bce43b"
+      },
+      "source_arrays": [
+        "c6716ab7c6eae83b7545abf569e0b7c4f79ab359d9ff31a1e278236c5356fd9c",
+        "4550963d26a9728d5ea87ffca1cd140e68046e926064eef31f5aef3b1fd80021",
+        "52c18d46661f42e631f3400a7be5f43d3577d69f894c5de53a4a60045830b76d"
+      ],
+      "native": {
+        "before": {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "360d1ce0a47e03def94f9bd3bf062275915c9f5169a7a95dddf41e3ffedc4929",
+            "g1_cpu.cpp": "a5faa252d968deddb758e4db658219c25b285607fd1259513e001affaa4be366",
+            "g1_gpu.cu": "bb0c06fcf0ee1276b557f56eb77b20a4aa9d7431c55bdf58b44e2a00e031b511"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        },
+        "after": {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        }
+      }
+    },
+    "hz": {
+      "status": "pass",
+      "quantities": {
+        "i:0": {
+          "before": 50371,
+          "after": 50371,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:1": {
+          "before": 29836,
+          "after": 29836,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:2": {
+          "before": 9785,
+          "after": 9785,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "i:3": {
+          "before": 167774,
+          "after": 167774,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:4": {
+          "before": 3851055,
+          "after": 3851055,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:5": {
+          "before": 4237815,
+          "after": 4237815,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:6": {
+          "before": -10706,
+          "after": -10706,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "i:7": {
+          "before": 468987,
+          "after": 468987,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "i:8": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "relative": null,
+          "judged": false,
+          "passed": true
+        },
+        "endings:0": {
+          "before": 20535,
+          "after": 20535,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "endings:1": {
+          "before": 10707,
+          "after": 10707,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "endings:2": {
+          "before": 78543,
+          "after": 78543,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:air": {
+          "before": 48235.00395488558,
+          "after": 48235.00395488558,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:aluminum": {
+          "before": 620513.4902142178,
+          "after": 620513.4902142178,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:lead": {
+          "before": 632027.4849328492,
+          "after": 632027.4849328492,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:iron": {
+          "before": 61351.801514244646,
+          "after": 61351.801514244646,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:copper": {
+          "before": 4922.94292503178,
+          "after": 4922.94292503178,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "deposit:lead_glass": {
+          "before": 17110.353096381343,
+          "after": 17110.353096381343,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "deposit:bone": {
+          "before": 60.71716285687256,
+          "after": 60.71716285687256,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "deposit:concrete": {
+          "before": 6113.958723354822,
+          "after": 6113.958723354822,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": false,
+          "passed": true
+        },
+        "detector_count": {
+          "before": 78543,
+          "after": 78543,
+          "delta": 0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        },
+        "detector_energy_keV": {
+          "before": 7780575.754727408,
+          "after": 7780575.754727408,
+          "delta": 0.0,
+          "relative": 0.0,
+          "judged": true,
+          "passed": true
+        }
+      },
+      "fallback_bytes": {
+        "deposits": true,
+        "endings": true,
+        "scatter_sum": true,
+        "n_fluorescence": true,
+        "completed": true,
+        "created": true,
+        "escaped_spectrum": true,
+        "images": true,
+        "category_count": true,
+        "d": true,
+        "i": true,
+        "terminals": true
+      },
+      "high_z_trace": {
+        "lead": true,
+        "iron": true,
+        "copper": true,
+        "lead_glass": true,
+        "bone": true,
+        "concrete": true
+      },
+      "entry_s": 0.10693470899423119,
+      "n_histories": 100000,
+      "fallback_histories": 10000,
+      "config": {
+        "id": "hz",
+        "kind": "diagnostic",
+        "bundle": "g4",
+        "production_n": 100000,
+        "sizes": [
+          100000
+        ],
+        "seed": 20261206,
+        "source_seed": 20261207,
+        "start": 0,
+        "scene": "docs/validation/gpu/g4/scene_portrait_detector.yaml",
+        "grid": null,
+        "detector": {
+          "center_cm": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "u_axis": [
+            1,
+            0,
+            0
+          ],
+          "size_cm": [
+            15,
+            18
+          ],
+          "shape": [
+            100,
+            120
+          ]
+        },
+        "flags": {
+          "observe": true,
+          "record": false,
+          "trace_capacity": 0,
+          "fluorescence": true
+        },
+        "launch": {
+          "blocks": "ceil(n/128)",
+          "threads": 128,
+          "capacity": null
+        },
+        "scene_file_sha256": "1dba953e6c52df5cafa8fef42326f0d9a5c4ec708047f47f8e643a792f267d7b",
+        "scene_model_sha256": "127c53035f2bbccfa43187952599a7a1898d80239c33b688e68acc5fb139c4cf"
+      },
+      "bundle": "4f8854f6a8c7460889c2a451b0d2ee573f20e78e0b3ec294a59348f86624edca",
+      "c3_sha256": "acfa91430ddd6e66d6fa69895cab8e8ee7eeef2c2a1ad708741bea33bc9fc82a",
+      "physical": {
+        "tables.npz": "fd9ef64cfe2ede6200ce0529387e9f0414bf7b4b7d30bab0b7fc9adbfab0f6f4",
+        "geometry.npz": "9602f118bba1f875b90efbb48b7272eb6557a1ff5784dc89a047e6cf9c2575b6",
+        "spectrum.npz": "b558a03b69df47bdd3a93014a1bea3d11c1067f761a6a38bdbcfb8c1453a6d52",
+        "source.json": "9f91e0ed4196d768045c20cf23f0026c3e688bec7d24e41acc67371a8d48862e"
+      },
+      "source_arrays": [
+        "c6716ab7c6eae83b7545abf569e0b7c4f79ab359d9ff31a1e278236c5356fd9c",
+        "3ba54fa2f71cd460076fdbd02f6d7f0abb3d5784af9abae92ca4733e93057a2b",
+        "b336c285838ccf5fe1d9f5be95e2bd60d5c29edd2fe9df71226d81c6b4b6b404"
+      ],
+      "native": {
+        "before": {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "360d1ce0a47e03def94f9bd3bf062275915c9f5169a7a95dddf41e3ffedc4929",
+            "g1_cpu.cpp": "a5faa252d968deddb758e4db658219c25b285607fd1259513e001affaa4be366",
+            "g1_gpu.cu": "bb0c06fcf0ee1276b557f56eb77b20a4aa9d7431c55bdf58b44e2a00e031b511"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        },
+        "after": {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        }
+      }
+    }
+  },
+  "keys_sha256": "c5c4f0e5423015f82b4bd6b38177fe3279f1c2d401730bbdf45ec5b42bbddffe"
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 import xraylib as x
+from chatcarlo.gpu.photon_totals import photon_totals_table
 from chatcarlo.gpu import core,physics_sets,therapy_scene,validation
 from chatcarlo.gpu.generate_photon_tables import element,material,measured
 from chatcarlo.kernel import bake_scene_materials
@@ -13,6 +14,7 @@ from chatcarlo.kernel import bake_scene_materials
 
 def arrays(names=('air','lead')):
     a=core.pack(bake_scene_materials(list(names)))
+    a['c3_totals'], a['c3_offsets'], _ = photon_totals_table(a).values()
     a.update(centers=np.array([[0.,0.,1.]]),halves=np.array([[1.,1.,.1]]),materials=np.array([1],np.int64),background=np.array(0),world=np.array([0.,0.,0.,50.,50.,50.]),detector=np.array([]))
     return a
 

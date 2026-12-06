@@ -1,0 +1,493 @@
+{
+  "status": "pass",
+  "coefficients": {
+    "air": {
+      "points": 432460,
+      "used_table": 432457,
+      "max_total_relative": [
+        5.771173559836998e-08,
+        1.0063577310133466e-08,
+        1.4864565135360391e-08,
+        5.6793607638920713e-08,
+        1.6286386416876733e-08,
+        2.7824602261893286e-09
+      ],
+      "max_weight_relative": 5.314273520803367e-15,
+      "max_probability_difference": 7.216449660063518e-16,
+      "status": "pass"
+    },
+    "aluminum": {
+      "points": 422155,
+      "used_table": 422152,
+      "max_total_relative": [
+        1.1000992021917644e-15,
+        6.658434583173186e-16,
+        1.1009191237021107e-15,
+        1.1624420529799825e-15,
+        1.6639306817059114e-15,
+        2.5437282711209285e-16
+      ],
+      "max_weight_relative": 1.1009191237021107e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass"
+    },
+    "bone": {
+      "points": 432513,
+      "used_table": 432496,
+      "max_total_relative": [
+        8.308692508299192e-08,
+        7.405059560477809e-08,
+        9.134233671741426e-08,
+        8.309777986233122e-08,
+        3.556322832935215e-09,
+        8.879136120055349e-10
+      ],
+      "max_weight_relative": 4.779780585035449e-15,
+      "max_probability_difference": 5.551115123125783e-16,
+      "status": "pass"
+    },
+    "concrete": {
+      "points": 432512,
+      "used_table": 432496,
+      "max_total_relative": [
+        8.586382444921902e-08,
+        3.958748519944823e-08,
+        1.1286366475523994e-07,
+        8.557144895759467e-08,
+        9.891783914481207e-09,
+        1.7993630373634683e-09
+      ],
+      "max_weight_relative": 5.030207382549401e-15,
+      "max_probability_difference": 6.661338147750939e-16,
+      "status": "pass"
+    },
+    "copper": {
+      "points": 422183,
+      "used_table": 422167,
+      "max_total_relative": [
+        1.1026261023471293e-15,
+        6.648433898907947e-16,
+        6.609482135510127e-16,
+        1.2783369566602502e-15,
+        7.166885420790267e-16,
+        2.467021533567947e-16
+      ],
+      "max_weight_relative": 1.1026261023471293e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass",
+      "edge_regression": {
+        "energy": 8.978965911108844,
+        "used_fallback": true
+      }
+    },
+    "iron": {
+      "points": 422183,
+      "used_table": 422167,
+      "max_total_relative": [
+        1.0975060279690298e-15,
+        6.644939665564543e-16,
+        9.735004297199929e-16,
+        1.2167385700943028e-15,
+        8.216230080782038e-16,
+        2.4719155706193424e-16
+      ],
+      "max_weight_relative": 1.0975060279690298e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass",
+      "edge_regression": {
+        "energy": 7.112008696606988,
+        "used_fallback": true
+      }
+    },
+    "lead": {
+      "points": 422275,
+      "used_table": 422242,
+      "max_total_relative": [
+        1.1063336300878936e-15,
+        6.617832212557206e-16,
+        6.623143063179847e-16,
+        1.2504169816367145e-15,
+        4.076677702454838e-16,
+        3.459270008625749e-16
+      ],
+      "max_weight_relative": 1.1063336300878936e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass",
+      "edge_regression": {
+        "energy": 15.861023079305392,
+        "used_fallback": true
+      }
+    },
+    "lead_glass": {
+      "points": 432621,
+      "used_table": 429719,
+      "max_total_relative": [
+        3.218764281919167e-08,
+        9.37434147065754e-08,
+        1.6703021981409706e-08,
+        3.1969214185284787e-08,
+        1.0071586452151692e-09,
+        7.216979147633387e-10
+      ],
+      "max_weight_relative": 2.7022572011259865e-15,
+      "max_probability_difference": 4.440892098500626e-16,
+      "status": "pass"
+    },
+    "soft_tissue": {
+      "points": 432544,
+      "used_table": 432514,
+      "max_total_relative": [
+        3.1873111505519344e-08,
+        1.1309648477229153e-07,
+        2.8433455248113963e-08,
+        3.192233644896117e-08,
+        8.38778928891667e-09,
+        1.3790789047037779e-09
+      ],
+      "max_weight_relative": 4.924295875033448e-15,
+      "max_probability_difference": 7.771561172376096e-16,
+      "status": "pass"
+    },
+    "water": {
+      "points": 422626,
+      "used_table": 422623,
+      "max_total_relative": [
+        3.8377276101937686e-11,
+        1.335226538324254e-07,
+        9.399371722344102e-09,
+        5.97686782952895e-09,
+        5.970836592523357e-09,
+        4.686455788609923e-10
+      ],
+      "max_weight_relative": 3.0851860404872733e-15,
+      "max_probability_difference": 3.3306690738754696e-16,
+      "status": "pass"
+    },
+    "water_reversed": {
+      "points": 422626,
+      "used_table": 422623,
+      "max_total_relative": [
+        3.8377276101937686e-11,
+        1.335226538324254e-07,
+        9.399371722344102e-09,
+        5.97686782952895e-09,
+        5.970836592523357e-09,
+        4.686455788609923e-10
+      ],
+      "max_weight_relative": 3.0851860404872733e-15,
+      "max_probability_difference": 3.3306690738754696e-16,
+      "status": "pass"
+    }
+  },
+  "selection": {
+    "water": true,
+    "water_reversed": true,
+    "lead": true,
+    "synthetic": true
+  },
+  "scenes": {
+    "g2b": {
+      "status": "pass",
+      "exact": {
+        "i": true,
+        "endings": true,
+        "escaped_spectrum": true,
+        "completed": true,
+        "created": true,
+        "scatter_sum": true,
+        "n_fluorescence": true,
+        "terminal_keys_and_multiplicity": true
+      },
+      "relative_energy": {
+        "d": 0.0,
+        "terminals": 0.0
+      },
+      "grid": {
+        "kerma": {
+          "status": "pass",
+          "voxel_failures": 0,
+          "total_difference": 9.313225746154785e-10,
+          "total_rounding_bound": 0.02450904384223485
+        },
+        "h10": {
+          "status": "pass",
+          "voxel_failures": 0,
+          "total_difference": 0.0,
+          "total_rounding_bound": 0.017566512713902842
+        }
+      },
+      "config": {
+        "id": "g2b",
+        "kind": "diagnostic",
+        "bundle": "g2b",
+        "production_n": 500000,
+        "sizes": [
+          500000,
+          100000
+        ],
+        "seed": 20261026,
+        "source_seed": 12671299258706851920,
+        "start": 0,
+        "scene": "docs/validation/gpu/water60_100M/scene_100M.yaml",
+        "grid": {
+          "layout_version": "g2-grid-v1",
+          "origin_cm": [
+            -65.0,
+            -65.0,
+            -50.0
+          ],
+          "shape": [
+            130,
+            130,
+            120
+          ],
+          "voxel_size_cm": 1.0
+        },
+        "detector": null,
+        "flags": {
+          "observe": true,
+          "record": false,
+          "trace_capacity": 0,
+          "fluorescence": true
+        },
+        "launch": {
+          "blocks": "ceil(n/128)",
+          "threads": 128,
+          "capacity": null
+        },
+        "scene_file_sha256": "e708cb5906cf9b8b53a0d6c1e1ef8943a3189042bd0a67596c6ab2292181ea86",
+        "scene_model_sha256": "1fea20b9dbc8a562e5e331f2732bd30f926d4c86d7f28b9e0f2d92dd98eae8e5"
+      },
+      "n": 100000,
+      "native": [
+        {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        },
+        {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4",
+            "expanded_cuda": "6538c35588994c160c87b28df4e139951f9b0c9e450db274335ec4ce386aaf94"
+          },
+          "flags": [
+            "-DP5_GPU",
+            "-DP5_RNG_PHILOX",
+            "--fmad=false",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL"
+          ],
+          "flags_sha256": "4c99fabb92ba9754d0feb751afb456431879f2c4294cc20432be94957d122fd3"
+        }
+      ],
+      "source_sha256": [
+        "78de799074a34229bcb5dadf67bd89eaa9445a3d402548d7f4a84618f396704d",
+        "41e0fdbe3d7388c4a560c674b831014a25d156f74c89f860b80a3af848b1deab",
+        "73607bf57ab752e8b152e1462c722ef8afb10ee1ef7d0445beef604fc287efda"
+      ]
+    },
+    "g4": {
+      "status": "pass",
+      "exact": {
+        "i": true,
+        "endings": true,
+        "escaped_spectrum": true,
+        "completed": true,
+        "created": true,
+        "scatter_sum": true,
+        "n_fluorescence": true,
+        "category_count": true,
+        "image_counts": true,
+        "terminal_keys_and_multiplicity": true
+      },
+      "relative_energy": {
+        "d": 0.0,
+        "images": 4.288383662583552e-16,
+        "terminals": 0.0
+      },
+      "grid": {},
+      "config": {
+        "id": "g4",
+        "kind": "diagnostic",
+        "bundle": "g4",
+        "production_n": 100000,
+        "sizes": [
+          100000
+        ],
+        "seed": 2040,
+        "source_seed": 3712336832425968660,
+        "start": 0,
+        "scene": "docs/validation/gpu/g4/scene_portrait_detector.yaml",
+        "grid": null,
+        "detector": {
+          "center_cm": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "u_axis": [
+            1,
+            0,
+            0
+          ],
+          "size_cm": [
+            15,
+            18
+          ],
+          "shape": [
+            100,
+            120
+          ]
+        },
+        "flags": {
+          "observe": true,
+          "record": false,
+          "trace_capacity": 0,
+          "fluorescence": true
+        },
+        "launch": {
+          "blocks": "ceil(n/128)",
+          "threads": 128,
+          "capacity": null
+        },
+        "scene_file_sha256": "1dba953e6c52df5cafa8fef42326f0d9a5c4ec708047f47f8e643a792f267d7b",
+        "scene_model_sha256": "127c53035f2bbccfa43187952599a7a1898d80239c33b688e68acc5fb139c4cf"
+      },
+      "n": 100000,
+      "native": [
+        {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4"
+          },
+          "flags": [
+            "-O2",
+            "-ffp-contract=off",
+            "-std=c++11",
+            "-shared",
+            "-fPIC",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL",
+            "-DP5_RNG_PHILOX",
+            "-DP5_FAULT=0"
+          ],
+          "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+        },
+        {
+          "sources": {
+            "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+            "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+            "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+            "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+            "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+            "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+            "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+            "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+            "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+            "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4",
+            "expanded_cuda": "6538c35588994c160c87b28df4e139951f9b0c9e450db274335ec4ce386aaf94"
+          },
+          "flags": [
+            "-DP5_GPU",
+            "-DP5_RNG_PHILOX",
+            "--fmad=false",
+            "-DG5_PHOTON_STACK_CAP=32",
+            "-DG5_PHOTON_FAULT=0",
+            "-DG5_TEST_TWO_PHOTONS=0",
+            "-DG5_TEST_LEGACY_LOCAL=0",
+            "-DG5_SET_ID=1",
+            "-DG5_SET_TAG=17852070779063545495ULL"
+          ],
+          "flags_sha256": "4c99fabb92ba9754d0feb751afb456431879f2c4294cc20432be94957d122fd3"
+        }
+      ],
+      "source_sha256": [
+        "c6716ab7c6eae83b7545abf569e0b7c4f79ab359d9ff31a1e278236c5356fd9c",
+        "4550963d26a9728d5ea87ffca1cd140e68046e926064eef31f5aef3b1fd80021",
+        "52c18d46661f42e631f3400a7be5f43d3577d69f894c5de53a4a60045830b76d"
+      ]
+    }
+  },
+  "native": {
+    "sources": {
+      "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+      "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+      "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+      "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+      "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+      "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+      "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+      "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+      "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4",
+      "expanded_cuda": "6538c35588994c160c87b28df4e139951f9b0c9e450db274335ec4ce386aaf94"
+    },
+    "flags": [
+      "-DP5_GPU",
+      "-DP5_RNG_PHILOX",
+      "--fmad=false",
+      "-DG5_PHOTON_STACK_CAP=32",
+      "-DG5_PHOTON_FAULT=0",
+      "-DG5_TEST_TWO_PHOTONS=0",
+      "-DG5_TEST_LEGACY_LOCAL=0",
+      "-DG5_SET_ID=1",
+      "-DG5_SET_TAG=17852070779063545495ULL"
+    ],
+    "flags_sha256": "4c99fabb92ba9754d0feb751afb456431879f2c4294cc20432be94957d122fd3"
+  }
+}

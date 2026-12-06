@@ -59,8 +59,10 @@ def run(ref,summary=SUMMARY/'faults_cpu.json',device='cpu',n=50000):
     from scipy.stats import ks_2samp
     from chatcarlo import kernel
     from chatcarlo.gpu import core
+    from chatcarlo.gpu.photon_totals import photon_totals_table
     t=kernel.bake_scene_materials(['air','water','lead']);a=core.pack(t)
     a.update(centers=np.zeros((2,3)),halves=np.array([[10.]*3,[5.]*3]),materials=np.array([1,2],np.int64),background=np.array(0),world=np.array([0.,0.,0.,60.,60.,60.]),detector=np.array([]))
+    a['c3_totals'], a['c3_offsets'], _ = photon_totals_table(a).values()
     rows=[]
     good=core.Core(a,device)
     with np.load(ref) as z:

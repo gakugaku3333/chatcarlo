@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import numpy as np
+from chatcarlo.gpu.photon_totals import photon_totals_table
 from chatcarlo.gpu import core
 
 ROOT=Path(__file__).resolve().parents[4]
@@ -59,6 +60,7 @@ def read_reference(path):
 def make_arrays():
     from chatcarlo.kernel import bake_scene_materials
     a=core.pack(bake_scene_materials(['air','lead']))
+    a['c3_totals'], a['c3_offsets'], _ = photon_totals_table(a).values()
     # Vacuum outside the foil, exactly as tests/test_gpu_g5_a4u_s2.py does.
     # Air would attenuate the 10 keV L lines by ~26% over the 50 cm flight to
     # the world edge (EGS5's geometry has no medium outside the slab).

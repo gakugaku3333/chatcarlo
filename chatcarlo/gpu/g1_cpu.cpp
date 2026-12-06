@@ -1,5 +1,6 @@
 #define G5_PHOTON_LOCAL
 #include "photon_physics.h"
+#include "photon_table.h"
 // Verification-only entry: one sequential MT stream, including the complete state.
 extern "C" void g1_direction_probe(int which,const double *x,int n,uint64_t seed,double *out,uint64_t *state,double *next) {
     RngState rng;rng_init(&rng,seed,0);
@@ -113,3 +114,20 @@ extern "C" void g2_box_history_probe(int nm,const double *table,const double *cf
 }
 
 extern "C" void g5_physics_set(uint64_t *out) {out[0]=G5_SET_ID;out[1]=G5_SET_TAG;}
+
+extern "C" void c3_reference_probe(const double *data,const long long *offsets,int m,
+                                    const double *energy,int n,double *out){
+    G1Tables t={data,offsets,0,0,0};const double *p=g1_photons(&t,m);
+    int width=3+3*int(p[0]);
+    for(int i=0;i<n;++i)c3_reference_row(p,energy[i],out+i*width);
+}
+extern "C" void c3_table_probe(const double *data,const long long *offsets,int m,
+                               const double *energy,int n,double *out){
+    G1Tables t={data,offsets,0,0,0};int width=8+6*int(g1_photons(&t,m)[0]);
+    for(int i=0;i<n;++i)c3_probe_row(&t,m,energy[i],out+i*width);
+}
+extern "C" void c3_selection_probe(const double *data,const long long *offsets,int m,
+                                   const double *inputs,int n,double *out){
+    G1Tables t={data,offsets,0,0,0};
+    for(int i=0;i<n;++i)c3_selection_row(&t,m,inputs+4*i,out+14*i);
+}

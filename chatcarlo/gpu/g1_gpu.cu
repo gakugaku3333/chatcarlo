@@ -34,3 +34,16 @@ extern "C" __global__ void g2_histories_kernel(const double *data,const long lon
 }
 
 extern "C" __global__ void g5_physics_set_kernel(uint64_t *out) {if(blockIdx.x || threadIdx.x)return;out[0]=G5_SET_ID;out[1]=G5_SET_TAG;}
+
+extern "C" __global__ void c3_table_probe_kernel(const double *data,const long long *offsets,
+                                                 int m,const double *energy,int n,double *out){
+    int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=n)return;
+    G1Tables t={data,offsets,0,0,0};int width=8+6*int(g1_photons(&t,m)[0]);
+    c3_probe_row(&t,m,energy[i],out+i*width);
+}
+extern "C" __global__ void c3_selection_probe_kernel(const double *data,const long long *offsets,
+                                                     int m,const double *inputs,int n,double *out){
+    int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=n)return;
+    G1Tables t={data,offsets,0,0,0};
+    c3_selection_row(&t,m,inputs+4*i,out+14*i);
+}

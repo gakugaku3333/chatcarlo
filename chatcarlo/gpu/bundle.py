@@ -8,7 +8,7 @@ import numpy as np
 from . import core, catalog, physics_sets
 
 HERE=Path(__file__).resolve().parent
-RUNTIME=(*core.SOURCES,'__init__.py','catalog.py','physics_sets.py','core.py','source_host.py','bundle.py','colab_driver.py','validation.py','g2_core.py','g2_tables.py','run_gates.py','run_egs5_60kev.py')
+RUNTIME=(*core.SOURCES,'__init__.py','catalog.py','physics_sets.py','core.py','photon_totals.py','source_host.py','bundle.py','colab_driver.py','validation.py','g2_core.py','g2_tables.py','run_gates.py','run_egs5_60kev.py')
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -18,7 +18,7 @@ def verify(path):
     for name,digest in manifest['files'].items():
         if Path(name).name!=name or not isinstance(digest,str):raise ValueError('invalid bundle member')
         if sha(path/name)!=digest:raise ValueError('bundle SHA256 mismatch: '+name)
-    required={'catalog.json','tables.npz','geometry.npz','spectrum.npz','source.json','settings.json',*RUNTIME}
+    required={'catalog.json','tables.npz','c3_totals.npz','geometry.npz','spectrum.npz','source.json','settings.json',*RUNTIME}
     if 'g2_tables.npz' in manifest['files']:required.add('g2_tables.npz')
     if set(manifest['files'])!=required:raise ValueError('incomplete/unexpected bundle members')
     settings=json.loads((path/'settings.json').read_text())
@@ -44,12 +44,14 @@ def create(scene,plane,path,*,bbox_margin_cm=50.0,g2_tally=False):
     from ..geometry import Geometry
     from ..spectrum import _default_spectrum
     from .engine import gpu_engine_compatible
+    from .photon_totals import photon_totals_table
     ok,reason=gpu_engine_compatible(scene,1,False)
     if not ok:raise ValueError(reason)
     path=Path(path);path.mkdir(parents=True,exist_ok=True)
     raw=scene.raw;src=raw['source'];geoms=raw['geometry'];background='air'
     names=list(dict.fromkeys([background]+[g['material'] for g in geoms]));t=bake_scene_materials(names)
     arrays=core.pack(t);np.savez(path/'tables.npz',**arrays)
+    np.savez(path/'c3_totals.npz',**photon_totals_table(arrays))
     geom=Geometry(geoms,detector_plane=plane,bbox_margin_cm=bbox_margin_cm)
     det=np.array([]) if plane is None else np.r_[plane.center_cm,plane.normal,plane.u_axis,plane.v_axis,plane.size_cm,plane.shape]
     np.savez(path/'geometry.npz',centers=np.array([g['center'] for g in geoms],float).reshape(-1,3),halves=np.array([g['size_cm'] for g in geoms],float).reshape(-1,3)/2,materials=np.array([names.index(g['material']) for g in geoms],np.int64),background=np.array(names.index(background)),bbox_min=geom.bbox_min,bbox_max=geom.bbox_max,world=np.r_[(geom.bbox_min+geom.bbox_max)/2,(geom.bbox_max-geom.bbox_min)/2],detector=det)
@@ -74,7 +76,7 @@ def create(scene,plane,path,*,bbox_margin_cm=50.0,g2_tally=False):
         if name in ('run_gates.py','run_egs5_60kev.py'):
             source = HERE.parents[1]/'docs/validation/gpu/g2'/name
         shutil.copyfile(source,path/name)
-    manifest=dict(format='chatcarlo-g5-v1',files={name:sha(path/name) for name in sorted({'catalog.json','tables.npz','geometry.npz','spectrum.npz','source.json','settings.json',*RUNTIME})})
+    manifest=dict(format='chatcarlo-g5-v1',files={name:sha(path/name) for name in sorted({'catalog.json','tables.npz','c3_totals.npz','geometry.npz','spectrum.npz','source.json','settings.json',*RUNTIME})})
     if g2_tally:manifest['files']['g2_tables.npz']=sha(path/'g2_tables.npz')
     (path/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n');return manifest
 
@@ -82,5 +84,9 @@ def load(path):
     path=Path(path);manifest=verify(path);a={}
     for f in ('tables.npz','geometry.npz', *(['g2_tables.npz'] if 'g2_tables.npz' in manifest['files'] else [])):
         with np.load(path/f,allow_pickle=False) as z:a.update({k:z[k] for k in z.files if f != 'g2_tables.npz' or k.startswith('g2_')})
+    from .photon_totals import VERSION
+    with np.load(path/'c3_totals.npz',allow_pickle=False) as z:
+        if z['version'].item()!=VERSION:raise ValueError('unknown C3 table version')
+        a.update(c3_totals=z['table'],c3_offsets=z['offsets'])
     with np.load(path/'spectrum.npz',allow_pickle=False) as z:spectrum=(z['energy'],z['weight'])
     return a,json.loads((path/'source.json').read_text()),spectrum,json.loads((path/'settings.json').read_text()),manifest

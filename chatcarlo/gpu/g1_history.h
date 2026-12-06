@@ -2,6 +2,7 @@
 #define G1_HISTORY_H
 #define G5_PHOTON_LOCAL
 #include "photon_physics.h"
+#include "photon_table.h"
 #include "g1_geometry.h"
 #include "g2_tally.h"
 #ifndef P5_GPU
@@ -152,15 +153,22 @@ P5_FN void g1_history(const G1Tables *t,const G1Geometry *g,RngState *rng,
     stack[0].fluorescent=stack[1].fluorescent=1;
 #endif
     double hit_energy[128];bool failed=false;
+#ifdef C3_TEST_TRACE
+    int c3_trace_size=0;
+#endif
     while(top>=0 && !failed){
         G5Photon photon=stack[top--];double e=photon.energy,x=photon.xyz[0],y=photon.xyz[1],z=photon.xyz[2];
         double dx=photon.dir[0],dy=photon.dir[1],dz=photon.dir[2],tau=-log(rng_uniform(rng));
         long long rec[9]={};rec[4]=rec[5]=rec[6]=-1;rec[8]=1;double final[34]={};
         for(int step=0;step<1000000;++step){
             int m=g1_material(x,y,z,g);const double *pt=g1_photons(t,m);
+#ifndef C3_TEST_TRACE
             if(trace && step<trace_capacity){double *a=trace+8*step;a[0]=step;a[1]=x;a[2]=y;a[3]=z;a[4]=m;a[5]=rng->calls;a[6]=e;a[7]=tau;}
+#endif
             if(e<5){out[1]+=e;out[2+m]+=e;rec[3]=0;rec[8]=0;break;}
-            double pp=g5_total(pt,e,0),pc=g5_total(pt,e,1),pr=g5_total(pt,e,2),total=pp+pc+pr;
+            const C3Interval interval=c3_interval(t,m,e);double parts[3];
+            c3_totals(pt,e,&interval,parts);
+            double pp=parts[0],pc=parts[1],pr=parts[2],total=pp+pc+pr;
             double mu=total*g1_row(t,DENS)[m],boundary[2];g1_boundary(x,y,z,dx,dy,dz,g,boundary);
             double tb=mu*boundary[0];bool interact=tau<tb;double ds=interact?tau/(mu>0?mu:1e-30):boundary[0];
             double o[3]={x,y,z},dir[3]={dx,dy,dz},hit[4];g1_detector(o,dir,ds,g->det,hit);
@@ -169,8 +177,17 @@ P5_FN void g1_history(const G1Tables *t,const G1Geometry *g,RngState *rng,
             x+=dx*ds;y+=dy*ds;z+=dz*ds;
             if(!interact){tau-=tb;x+=dx*1e-6;y+=dy*1e-6;z+=dz*1e-6;if(boundary[1]){rec[3]=1;rec[8]=0;break;}continue;}
             ++ints[0];double rt=rng_uniform(rng)*total,newdir[3];
-            if(rt<pp){
-                int el=g5_choose_element(pt,e,1,rng),sh=g5_shell(pt,el,e,rng);double emitted[36],local;long long tr[27];int events;
+            int field=rt<pp?1:rt<pp+pc?2:3;
+#ifdef C3_TEST_TRACE
+            if(trace && c3_trace_size<trace_capacity){
+                double *a=trace+8*c3_trace_size++;
+                a[0]=step;a[1]=m;a[2]=e;a[3]=interval.k;a[4]=interval.k>=0;
+                a[5]=field;a[6]=photon.fluorescent;a[7]=x;
+            }
+#endif
+            int el=c3_element(pt,e,field,&interval,rng);
+            if(field==1){
+                int sh=g5_shell(pt,el,e,rng);double emitted[36],local;long long tr[27];int events;
                 int used=g5_relax(pt,el,sh,rng,fluor,emitted,&local,tr,&events);
                 if(used<0 || top+used>=G5_PHOTON_STACK_CAP || G5_PHOTON_FAULT==3){failed=true;break;}
                 double carried=0.;for(int j=0;j<used;++j)carried+=emitted[4*j];
@@ -181,11 +198,11 @@ P5_FN void g1_history(const G1Tables *t,const G1Geometry *g,RngState *rng,
                     child.scatter=photon.scatter;if(G5_PHOTON_FAULT!=5)child.fluorescent=1;
                     if(child.fluorescent!=1)failed=true;}
                 rec[3]=0;rec[8]=0;break;
-            }else if(rt<pp+pc){
-                double sample[2];g5_local_compton(pt,e,rng,sample);
+            }else if(field==2){
+                double sample[2];g5_local_compton_el(pt,el,e,rng,sample);
                 double enew=e*sample[0];out[1]+=e-enew;out[2+m]+=e-enew;e=enew;
                 g1_scatter(dx,dy,dz,sample[1],rng,newdir);
-            }else g1_scatter(dx,dy,dz,g5_rayleigh(pt,e,rng),rng,newdir);
+            }else g1_scatter(dx,dy,dz,g5_rayleigh_el(pt,el,e,rng),rng,newdir);
             ++photon.scatter;++ints[1];dx=newdir[0];dy=newdir[1];dz=newdir[2];tau=-log(rng_uniform(rng));
         }
         if(rec[8]){failed=true;break;}++ended;final[0]=e;

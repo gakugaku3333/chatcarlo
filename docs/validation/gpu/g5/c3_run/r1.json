@@ -1,0 +1,296 @@
+{
+  "status": "pass",
+  "materials": {
+    "air": {
+      "points": 432460,
+      "used_table": 432457,
+      "max_total_relative": [
+        5.771173559836998e-08,
+        1.0063577310133466e-08,
+        1.4864565135360391e-08,
+        5.6793607638920713e-08,
+        1.6286386416876733e-08,
+        2.7824602261893286e-09
+      ],
+      "max_weight_relative": 5.314273520803367e-15,
+      "max_probability_difference": 7.216449660063518e-16,
+      "status": "pass"
+    },
+    "aluminum": {
+      "points": 422155,
+      "used_table": 422152,
+      "max_total_relative": [
+        1.1000992021917644e-15,
+        6.658434583173186e-16,
+        1.1009191237021107e-15,
+        1.1624420529799825e-15,
+        1.529914083722008e-15,
+        2.5437273051424642e-16
+      ],
+      "max_weight_relative": 1.1009191237021107e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass"
+    },
+    "bone": {
+      "points": 432513,
+      "used_table": 432496,
+      "max_total_relative": [
+        8.308692508299192e-08,
+        7.405059560477809e-08,
+        9.134233671741426e-08,
+        8.309777986233122e-08,
+        3.556322832935215e-09,
+        8.879136120055349e-10
+      ],
+      "max_weight_relative": 4.779780585035449e-15,
+      "max_probability_difference": 5.551115123125783e-16,
+      "status": "pass"
+    },
+    "concrete": {
+      "points": 432512,
+      "used_table": 432496,
+      "max_total_relative": [
+        8.586382409011563e-08,
+        3.958748519944823e-08,
+        1.1286366475523994e-07,
+        8.557144860297796e-08,
+        9.891783914481207e-09,
+        1.7993630373634683e-09
+      ],
+      "max_weight_relative": 5.026064097302483e-15,
+      "max_probability_difference": 6.661338147750939e-16,
+      "status": "pass"
+    },
+    "copper": {
+      "points": 422183,
+      "used_table": 422167,
+      "max_total_relative": [
+        1.1026261023471293e-15,
+        6.660436634495161e-16,
+        6.600852854613919e-16,
+        1.2783369566602502e-15,
+        7.166885420790267e-16,
+        2.467021533567947e-16
+      ],
+      "max_weight_relative": 1.1026261023471293e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass",
+      "edge_regression": {
+        "energy": 8.978965911108844,
+        "used_fallback": true
+      }
+    },
+    "iron": {
+      "points": 422183,
+      "used_table": 422167,
+      "max_total_relative": [
+        1.0975060279690298e-15,
+        6.644939665564543e-16,
+        9.735004297199929e-16,
+        1.2167385700943028e-15,
+        8.216230080782038e-16,
+        2.4719155706193424e-16
+      ],
+      "max_weight_relative": 1.0975060279690298e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass",
+      "edge_regression": {
+        "energy": 7.112008696606988,
+        "used_fallback": true
+      }
+    },
+    "lead": {
+      "points": 422275,
+      "used_table": 422242,
+      "max_total_relative": [
+        1.1047773578076684e-15,
+        6.646953667300996e-16,
+        6.601482078294533e-16,
+        1.2504169816367145e-15,
+        4.0704096394070547e-16,
+        3.4796514555413475e-16
+      ],
+      "max_weight_relative": 1.1047773578076684e-15,
+      "max_probability_difference": 0.0,
+      "status": "pass",
+      "edge_regression": {
+        "energy": 15.861023079305392,
+        "used_fallback": true
+      }
+    },
+    "lead_glass": {
+      "points": 432621,
+      "used_table": 429719,
+      "max_total_relative": [
+        3.218764281919167e-08,
+        9.37434147065754e-08,
+        1.6703022130352846e-08,
+        3.1969214185284787e-08,
+        1.0071586452151692e-09,
+        7.216979147633387e-10
+      ],
+      "max_weight_relative": 2.7012615324500104e-15,
+      "max_probability_difference": 4.440892098500626e-16,
+      "status": "pass"
+    },
+    "soft_tissue": {
+      "points": 432544,
+      "used_table": 432514,
+      "max_total_relative": [
+        3.1873111505519344e-08,
+        1.1309648477229153e-07,
+        2.8433455248113963e-08,
+        3.192233644896117e-08,
+        8.38778928891667e-09,
+        1.3790789047037779e-09
+      ],
+      "max_weight_relative": 4.924295875033448e-15,
+      "max_probability_difference": 7.771561172376096e-16,
+      "status": "pass"
+    },
+    "water": {
+      "points": 422626,
+      "used_table": 422623,
+      "max_total_relative": [
+        3.8377276101937686e-11,
+        1.335226538324254e-07,
+        9.39937192192647e-09,
+        5.97686782952895e-09,
+        5.970836592523357e-09,
+        4.686455788609923e-10
+      ],
+      "max_weight_relative": 3.0558934689320663e-15,
+      "max_probability_difference": 3.3306690738754696e-16,
+      "status": "pass"
+    },
+    "water_reversed": {
+      "points": 422626,
+      "used_table": 422623,
+      "max_total_relative": [
+        3.8377276101937686e-11,
+        1.335226538324254e-07,
+        9.39937192192647e-09,
+        5.97686782952895e-09,
+        5.970836592523357e-09,
+        4.686455788609923e-10
+      ],
+      "max_weight_relative": 3.0558934689320663e-15,
+      "max_probability_difference": 3.3306690738754696e-16,
+      "status": "pass"
+    }
+  },
+  "flags": {
+    "air": {
+      "intervals": 1345,
+      "curvature": 0,
+      "flagged": 0,
+      "log_width": 0.0,
+      "fraction": 0.0
+    },
+    "aluminum": {
+      "intervals": 658,
+      "curvature": 0,
+      "flagged": 0,
+      "log_width": 0.0,
+      "fraction": 0.0
+    },
+    "bone": {
+      "intervals": 1348,
+      "curvature": 1,
+      "flagged": 1,
+      "log_width": 1.000532989792191e-12,
+      "fraction": 2.9417081031128915e-13
+    },
+    "concrete": {
+      "intervals": 1348,
+      "curvature": 1,
+      "flagged": 1,
+      "log_width": 1.000310945187266e-12,
+      "fraction": 2.9410552606576955e-13
+    },
+    "copper": {
+      "intervals": 660,
+      "curvature": 0,
+      "flagged": 1,
+      "log_width": 1.000532989792191e-12,
+      "fraction": 2.9417081031128915e-13
+    },
+    "iron": {
+      "intervals": 660,
+      "curvature": 0,
+      "flagged": 1,
+      "log_width": 1.000310945187266e-12,
+      "fraction": 2.9410552606576955e-13
+    },
+    "lead": {
+      "intervals": 666,
+      "curvature": 0,
+      "flagged": 2,
+      "log_width": 7.068363698792268e-07,
+      "fraction": 2.0781986181989768e-07
+    },
+    "lead_glass": {
+      "intervals": 1355,
+      "curvature": 10,
+      "flagged": 10,
+      "log_width": 0.02266517770764076,
+      "fraction": 0.006663881911071081
+    },
+    "soft_tissue": {
+      "intervals": 1350,
+      "curvature": 2,
+      "flagged": 2,
+      "log_width": 2.000843934979457e-12,
+      "fraction": 5.882763363770587e-13
+    },
+    "water": {
+      "intervals": 689,
+      "curvature": 0,
+      "flagged": 0,
+      "log_width": 0.0,
+      "fraction": 0.0
+    },
+    "water_reversed": {
+      "intervals": 689,
+      "curvature": 0,
+      "flagged": 0,
+      "log_width": 0.0,
+      "fraction": 0.0
+    }
+  },
+  "bad_flags": {},
+  "table_build_s": 0.6026694589963881,
+  "inputs_sha256": "41fc096690b14fccafdbe702bca4fb3df0a6dd411d4144e123a92efd01a90099",
+  "c3_table_sha256": "c303177557ca4cd37fc19814c7055023e84b9926229013bfc27edef050ed18d0",
+  "c3_offsets_sha256": "5e81b1b54d512af9e38d8185b1b1e618134510964e9ddd8c64b1222a030de471",
+  "native": {
+    "sources": {
+      "g5_base.h": "f29f8534f2e813821323291bac37c44927fb100ee2cb6a1baa68118c7d59266a",
+      "physics_set.h": "ecec3373d2ea0cd3d6f6b0d573e7c57f27f46042d7526cc448c4cfaed2d0ac4e",
+      "g2_tally.h": "afc921606193bf8b6b5a94408eb1a1b4c268ca4d44b07ce07f3242dd9c3cddf4",
+      "g1_common.h": "80d4a9af8305f21d11e572f96d2af2c45b9fb155b150d2f49b8cfc8a916e1314",
+      "photon_physics.h": "161bdd9b5eaaddea62aea30af783eca9ec124d2f86efe13bd0e36c30e5ce31a1",
+      "photon_table.h": "5d3aa3f8910f7d84fea2ea94a5a2483faa227eae820d1b5bf5c92658b9ceb1aa",
+      "g1_geometry.h": "52fdd6531a71ad32d20d0f049b5521173687e489b2e7949d0bdbdf850e0fee74",
+      "g1_history.h": "ed6acf03558d8eb5a7dff85c36eedd40e21be7c336a2bdce58f81697b3879021",
+      "g1_cpu.cpp": "7b8e56afdd6942e3ecfc1e15b6b90c04d2c7dafd802ce761f47fa325baf57e16",
+      "g1_gpu.cu": "9312f0b213c38b4a4f73e3614f3a07f4fd0c4e85cc19ce32868759dab5f9ede4"
+    },
+    "flags": [
+      "-O2",
+      "-ffp-contract=off",
+      "-std=c++11",
+      "-shared",
+      "-fPIC",
+      "-DG5_PHOTON_STACK_CAP=32",
+      "-DG5_PHOTON_FAULT=0",
+      "-DG5_TEST_TWO_PHOTONS=0",
+      "-DG5_TEST_LEGACY_LOCAL=0",
+      "-DG5_SET_ID=1",
+      "-DG5_SET_TAG=17852070779063545495ULL",
+      "-DP5_RNG_PHILOX",
+      "-DP5_FAULT=0"
+    ],
+    "flags_sha256": "c060ae3d3276ebc0c1e3f3fc97ea8da9a748031cf256c6040b6dd4eeb36a4289"
+  }
+}

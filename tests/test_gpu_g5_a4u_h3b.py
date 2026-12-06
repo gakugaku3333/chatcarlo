@@ -137,6 +137,8 @@ def test_geometry_matches_existing_slab_without_transport(monkeypatch):
     monkeypatch.setattr(kernel,'bake_scene_materials',lambda names:None)
     # make_arrays zeroes the background density (vacuum); give it that slot.
     monkeypatch.setattr(h3.core,'pack',lambda tables:dict(data=np.zeros(200000),offsets=np.full(22,155346,np.int64)))
+    # Geometry only: the C3 table (2026-12-06) needs real photon tables, so stub it.
+    monkeypatch.setattr(h3,'photon_totals_table',lambda a:dict(table=np.zeros(1),offsets=np.zeros(1),version=np.array(0)))
     a=h3.make_arrays()
     size=[.05,100.,100.]
     geom=Geometry([dict(name='slab',shape='box',material='lead',center=[0.,0.,0.],size_cm=size)])
