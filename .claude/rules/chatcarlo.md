@@ -96,6 +96,15 @@ Tests: [tests/test_transport.py](../../tests/test_transport.py) (Beer-Lambert `e
 [tests/test_fluorescence.py](../../tests/test_fluorescence.py) (K-edge data vs xraylib, energy conservation on/off,
 emission rate vs K-shell fraction × ω_K).
 
+### GPU precision (G5, 2026-12-06)
+
+Diagnostic CUDA runs default to `'mixed'` (coordinates and arithmetic in float32; tables, interpolation
+weights and accumulators in double; boundaries by the t method). The CPU twin stays `'double'`; `--gpu-precision double`
+restores the old kernel. `core.mixed_precision_check` warns (does not stop) on faces closer than ~16 float32 steps
+or on boxes that collapse to zero width (they are then ignored); it rejects only a collapsed world and invalid source
+directions. Gates, the lead-slab measurement and a small unexplained −0.08% in-beam air kerma:
+[plan](../../docs/ai/plans/2026-12-06-chatcarlo-gpu-g5-mixed-precision.md).
+
 ### GPU physics vs `transport.py` (A4u, D13 — models differ on purpose)
 
 The GPU engine registers one set, `chatcarlo-photon-electron-v1`, with two compile-time specializations

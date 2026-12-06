@@ -154,7 +154,7 @@ def test_mixed_energy_limit_uses_unrounded_source(inputs,native,monkeypatch):
         driver.run(o,d,np.array([above]),seed=7)
 
 
-@pytest.mark.parametrize('failure',('width','gap','collapsed','direction','distant'))
+@pytest.mark.parametrize('failure',('width','gap','collapsed','direction','distant','zero_width'))
 def test_m6_rejects_at_every_entry(failure,inputs,native,monkeypatch,tmp_path):
     _,probe,_=native
     loaded,_=inputs['g2b']
@@ -164,6 +164,8 @@ def test_m6_rejects_at_every_entry(failure,inputs,native,monkeypatch,tmp_path):
     a['world']=np.array([0.,0.,0.,65.,65.,65.])
     if failure=='direction':
         src['direction']=[0.,0.,1.01]
+    elif failure=='zero_width':
+        a['centers']=np.array([[30.,30.,30.]]);a['halves']=np.array([[15.,15.,1e-8]])
     elif failure=='width':
         a['halves']=np.array([[15.,15.,2e-5]])
     elif failure=='distant':
@@ -177,7 +179,12 @@ def test_m6_rejects_at_every_entry(failure,inputs,native,monkeypatch,tmp_path):
     job=dict(mode='batches',device='cuda',precision='mixed',compilation=core.compilation('mixed'))
     source=np.array([src['position']],float),np.array([src['direction']],float),np.array([60.])
     monkeypatch.setitem(sys.modules,'cupy',fake_cupy(probe))
-    match={'direction':'unit source','gap':'face separation','collapsed':'collapse','width':'width','distant':'width'}[failure]
+    match={'direction':'unit source','gap':'face separation','collapsed':'collapse','width':'width','distant':'width','zero_width':'collapses to 0'}[failure]
+    if failure!='direction':
+        # User decision 2026-12-07: spacing problems warn and run; only invalid directions reject.
+        with pytest.warns(RuntimeWarning,match=match):
+            colab_driver.validate_job(job,a,src)
+        return
     with pytest.raises(ValueError,match=match):
         colab_driver.validate_job(job,a,src)
     driver=core.Core(a,'cuda',precision='mixed')

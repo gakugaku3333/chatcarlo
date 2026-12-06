@@ -1,0 +1,8 @@
+{
+ "session": "trial-719dc17048",
+ "gpu": "T4",
+ "status": "done",
+ "exit": "0",
+ "tail": "17048/chatcarlo/gpu/core.py:388: RuntimeWarning: mixed precision face separation below 0.000190735 cm (min 7.64e-07 cm, axis 2); running anyway, results may differ from double near these faces\n  surface = mixed_precision_check(self.a, getattr(self, 'grid', None), self.a['detector'],\n{\"kerma\": 2.9057437117394, \"h10\": 2.67245619884849, \"deposits\": 1.4487110198700721, \"endings\": 0.09476703187214895}\n",
+ "elapsed_s": 62.51293897628784
+}

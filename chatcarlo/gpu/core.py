@@ -171,6 +171,11 @@ def _merge_faces(faces):
     return canonical
 
 
+def _spacing_warning(message):
+    import warnings
+    warnings.warn(message + '; running anyway, results may differ from double near these faces', RuntimeWarning, stacklevel=3)
+
+
 def mixed_precision_check(arrays, grid, detector, source, boxes=()):
     """Return the exact float32 transport faces used by the CUDA ABI."""
     from .source_host import beam_basis
@@ -196,26 +201,36 @@ def mixed_precision_check(arrays, grid, detector, source, boxes=()):
     transport = _merge_faces(np.vstack((centers-halves, centers+halves)))
     faces = transport.astype(np.float32)
     s = 16 * np.finfo(np.float32).eps * max(np.max(np.abs(transport[[n-1, 2*n-1]])), np.max(np.abs(origins)))
-    if np.any(faces[n:] - faces[:n] < s) or np.any(faces[n:] <= faces[:n]):
-        raise ValueError(f'mixed precision box or world width below {s:g} cm')
+    # User decision 2026-12-07: spacing below s is a warning, not a rejection (measure the
+    # effect instead). Only geometry that float32 turns empty or non-finite is rejected.
+    # Rounding is monotonic, so a width can only collapse to 0, never turn negative. A collapsed
+    # box (thinner than ~1 float32 step at its coordinate) is skipped by the t method
+    # (zero-length intervals never count): warn and run (user decision 2026-12-07).
+    # A collapsed world would leave nothing to transport and stays an error.
+    if np.any(faces[[2*n-1]] <= faces[[n-1]]):
+        raise ValueError('mixed precision world width collapses in float32')
+    if np.any(faces[n:] <= faces[:n]):
+        _spacing_warning('mixed precision box width collapses to 0 in float32 (the box is ignored)')
+    if np.any(faces[n:] - faces[:n] < s):
+        _spacing_warning(f'mixed precision box or world width below {s:g} cm')
     scoring = []
     if not np.isfinite(faces).all() or not np.isfinite(origins.astype(np.float32)).all():
         raise ValueError('mixed precision requires representable geometry and source origins')
     for _, lo, hi in boxes:
         if np.any(np.asarray(hi, np.float32) - np.asarray(lo, np.float32) < s):
-            raise ValueError(f'mixed precision scoring box width below {s:g} cm')
+            _spacing_warning(f'mixed precision scoring box width below {s:g} cm')
         scoring.extend((lo, hi))
     grid_planes = []
     if grid is not None:
         origin = np.asarray(grid.origin_cm, np.float32)
         step = np.float32(grid.voxel_size_cm)
         if step < s:
-            raise ValueError(f'mixed precision grid cell width below {s:g} cm')
+            _spacing_warning(f'mixed precision grid cell width below {s:g} cm')
         # Check distinct planes axis by axis. Form them exactly as the kernel does.
         for axis, size in enumerate(grid.shape):
             planes = origin[axis] + np.arange(size+1, dtype=np.float32)*step
             if np.any(np.diff(planes) < s):
-                raise ValueError(f'mixed precision grid cell width below {s:g} cm')
+                _spacing_warning(f'mixed precision grid cell width below {s:g} cm')
             grid_planes.append(planes)
     raw = np.vstack((transport, *scoring)) if scoring else transport
     for axis in range(3):
@@ -234,9 +249,9 @@ def mixed_precision_check(arrays, grid, detector, source, boxes=()):
         else:
             gaps = np.diff(rounded)
         if np.any(gaps == 0):
-            raise ValueError('mixed precision distinct faces collapse in float32')
-        if np.any(gaps < s):
-            raise ValueError(f'mixed precision face separation below {s:g} cm')
+            _spacing_warning('mixed precision distinct faces collapse in float32')
+        elif np.any(gaps < s):
+            _spacing_warning(f'mixed precision face separation below {s:g} cm (min {gaps.min():.3g} cm, axis {axis})')
     return {'centers': faces[:n-1].copy(), 'halves': faces[n:-1].copy(),
             'world': faces[[n-1, 2*n-1]].ravel(), 'detector': np.asarray(detector, np.float32)}
 

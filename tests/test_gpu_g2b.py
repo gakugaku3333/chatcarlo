@@ -23,7 +23,7 @@ S2 = ROOT/'docs/validation/gpu/g2/scene_lead_slab.yaml'
 
 def opts(**kw):
     return dict(dict(engine='gpu', gpu_device='colab', n_histories=41, seed=2401,
-                     batch_size=20, dose_grid=True, resolution=2., no_uncertainty=False, gpu_precision='double'), **kw)  # CPU-twin replay; S2 fails the mixed applicability check
+                     batch_size=20, dose_grid=True, resolution=2., no_uncertainty=False, gpu_precision='double'), **kw)  # these tests replay CUDA jobs on the CPU twin, which runs double only
 
 
 def invoke(monkeypatch, *argv):
