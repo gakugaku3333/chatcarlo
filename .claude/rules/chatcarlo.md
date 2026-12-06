@@ -102,7 +102,7 @@ Diagnostic CUDA runs default to `'mixed'` (coordinates and arithmetic in float32
 weights and accumulators in double; boundaries by the t method). The CPU twin stays `'double'`; `--gpu-precision double`
 restores the old kernel. `core.mixed_precision_check` warns (does not stop) on faces closer than ~16 float32 steps
 or on boxes that collapse to zero width (they are then ignored); it rejects only a collapsed world and invalid source
-directions. Gates, the lead-slab measurement and a small unexplained −0.08% in-beam air kerma:
+directions. Gates and the lead-slab measurement (its −0.08% in-beam air kerma is the two arms' different source seeds, not precision):
 [plan](../../docs/ai/plans/2026-12-06-chatcarlo-gpu-g5-mixed-precision.md).
 
 ### GPU physics vs `transport.py` (A4u, D13 — models differ on purpose)
