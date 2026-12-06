@@ -112,7 +112,8 @@ def prepare(base, frozen):
         before.mkdir(parents=True)
         files = {}
         for name in am['files']:
-            if name in ('c3_totals.npz', 'photon_totals.py', 'photon_table.h'):  # C3-only files
+            if name in ('c3_totals.npz', 'photon_totals.py', 'photon_table.h',
+                        'g5_mixed.h', 'g5_mixed_gpu.cu', 'g5_mixed_cpu.cpp'):
                 continue
             source = before_source/name
             if name in ('run_gates.py', 'run_egs5_60kev.py'):

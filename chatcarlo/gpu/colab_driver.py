@@ -48,7 +48,7 @@ def read_result(folder,name,expected):
         with np.load(path,allow_pickle=False) as z:return {k:z[k] for k in z.files}
     return json.loads(path.read_text())
 
-def write_result(folder,name,value,key,*,observed=None,elapsed_s=None):
+def write_result(folder,name,value,key,*,observed=None,elapsed_s=None,compilation=None):
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True);path=folder/name;pending=folder/(name+'.pending')
     if name.endswith('.npz'):
         with pending.open('wb') as f:np.savez_compressed(f,**value)
@@ -58,6 +58,7 @@ def write_result(folder,name,value,key,*,observed=None,elapsed_s=None):
         receipt['observed']=observed
         receipt['physics_set']=observed.get('physics_set')
     if elapsed_s is not None:receipt['elapsed_s']=elapsed_s
+    if compilation is not None:receipt['compilation']=compilation
     pending.replace(path)
     rp=folder/(name+'.receipt.json.pending');rp.write_text(json.dumps(receipt,sort_keys=True)+'\n');rp.replace(folder/(name+'.receipt.json'))
 
@@ -93,19 +94,35 @@ def assemble(parts,target,files):
         if digest(pending)!=item['sha256']:raise ValueError('assembled SHA256 mismatch')
         pending.replace(target/name)
 
+def validate_job(job, arrays, source):
+    from .core import compilation, mixed_precision_check, precision_device
+    precision = job.get('precision', 'double')
+    precision_device(precision, job['device'])
+    if ('precision' in job or 'compilation' in job) and (
+            'precision' not in job or job.get('compilation') != compilation(precision)):
+        raise ValueError('job compilation mismatch; reapprove GPU job')
+    if precision == 'mixed':
+        from .g2_core import grid_from
+        grid = grid_from(job['grid']) if 'grid' in job else None
+        mixed_precision_check(arrays, grid, arrays['detector'], source)
+    return precision
+
+
 def source_reference(bundle_path,job_path,out):
     """Replay only approved source inputs, without Core or worker receipts."""
     from .bundle import load
     from .source_host import sample_source_photons
-    _,src,spec,_,manifest=load(bundle_path)
+    a,src,spec,_,manifest=load(bundle_path)
     job=json.loads(Path(job_path).read_text())
     if job['mode']!='batches':raise ValueError('source reference requires batches mode')
+    precision = validate_job(job, a, src)
+    dtype = np.float32 if precision == 'mixed' else None
     rng=np.random.default_rng(job['source_seed']);batches={}
     for batch,start in enumerate(range(0,job['n_histories'],job['batch_size'])):
         n=min(job['batch_size'],job['n_histories']-start)
         arrays=sample_source_photons(src,n,rng,spec)
         batches[f'batch_{batch:06d}.npz']={
-            name:hashlib.sha256(np.ascontiguousarray(array).tobytes()).hexdigest()
+            name:hashlib.sha256(np.ascontiguousarray(array, dtype).tobytes()).hexdigest()
             for name,array in zip(('origins','directions','energies'),arrays)}
     name='source_reference.json'
     write_result(out,name,batches,expected_identity(manifest,job,name))
@@ -126,22 +143,37 @@ def worker(bundle_path,job_path,out):
             fault=json.loads(fault_path.read_text()).get('fault')
             if fault not in ('seed','start','g2_cfg','g2_cfg_inplace','g2_table','g2_swap'):raise ValueError('invalid fault injection')
             os.environ['CHATCARLO_G4_FAULT']=fault
+        generation = Path(job_path).parent/'generation.json'
+        if generation.exists() and 'precision' not in job:
+            raise ValueError('GPU approval requires precision and compilation; reapprove')
+        precision = validate_job(job, a, src)
+        kwargs = {'precision': precision} if precision == 'mixed' else {}
         rng=np.random.default_rng(job['source_seed'])
         if 'grid' in job:
             from .g2_core import Core, grid_from
-            driver=Core(a,job['device'],grid=grid_from(job['grid']))
+            driver=Core(a,job['device'],grid=grid_from(job['grid']),**kwargs)
         else:
-            driver=Core(a,job['device'])
+            driver=Core(a,job['device'],**kwargs)
         physics_sets.check(settings['physics_set'],getattr(driver,'physics_set',physics_sets.declaration()))
+        approved = job.get('compilation') if job['device'] == 'cuda' else None
+        actual = getattr(driver, 'compilation', approved)
+        if approved != actual:
+            raise ValueError('device compilation mismatch')
         for batch,start in enumerate(range(0,job['n_histories'],job['batch_size'])):
             n=min(job['batch_size'],job['n_histories']-start)
             # Always advance source, including when a verified batch is reused.
             o,d,e=sample_source_photons(src,n,rng,spec);key=identity(manifest,job,batch,start,n);name=f'batch_{batch:06d}.npz'
-            if read_result(out,name,key) is not None:continue
+            if read_result(out,name,key) is not None:
+                receipt = json.loads((out/(name+'.receipt.json')).read_text())
+                if receipt.get('compilation') != approved:
+                    raise ValueError('reused batch compilation mismatch: '+name)
+                if precision == 'mixed' and (receipt.get('observed') or {}).get('compilation') != actual:
+                    raise ValueError('reused batch observation compilation mismatch: '+name)
+                continue
             t0=time.perf_counter()
             result,observed=driver.run(o,d,e,seed=job['seed'],start=start,fluorescence=settings['fluorescence'],observe=True)
             elapsed=time.perf_counter()-t0
-            write_result(out,name,result,key,observed=observed,elapsed_s=elapsed)
+            write_result(out,name,result,key,observed=observed,elapsed_s=elapsed,compilation=actual)
     if job['mode']=='batches' and job['device']=='cuda':
         # A fresh process replays from the bundle/job, even if every batch was reused.
         subprocess.run([sys.executable,'-m','chatcarlo.gpu.colab_driver','source-reference',
@@ -282,7 +314,11 @@ except (OSError,ValueError,IndexError): print('G1_ABSENT')
                     local_receipt=out/(name+'.receipt.json')
                     if local_receipt.exists() and name!='source_reference.json':
                         key=expected_identity(manifest,job,name)
-                        if read_result(out,name,key) is not None:continue
+                        if read_result(out,name,key) is not None:
+                            if name.startswith('batch_') and job.get('compilation') is not None:
+                                if json.loads(local_receipt.read_text()).get('compilation') != job['compilation']:
+                                    raise ValueError('reused batch compilation mismatch: '+name)
+                            continue
                     with tempfile.TemporaryDirectory(dir=tmp) as stage:
                         stage=Path(stage)
                         for part in (name,name+'.receipt.json'):cli(['download','-s',session,f'{REMOTE}/results/{part}',str(stage/part)])

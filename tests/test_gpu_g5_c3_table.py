@@ -231,5 +231,6 @@ def test_c3_cpu_cli_and_frozen_approval(tmp_path):
     plane = gate.detector_from_scene(scene)[0]
     manifest = bundle.create(scene, plane, tmp_path/'new')
     expected = condition.colab_condition(manifest, job, scene, True)
-    with pytest.raises(ValueError, match='incomplete/unexpected bundle members|condition mismatch'):
+    with pytest.raises(ValueError, match=('incomplete/unexpected bundle members|condition mismatch|'
+                                         'GPU approval requires precision and compilation; reapprove')):
         approval.require(run, expected)

@@ -28,6 +28,14 @@ def resolve(options):
             raise ValueError('--engine gpu cannot use --kernel-*')
     elif get('gpu_device') is not None:
         raise ValueError('--gpu-device requires --engine gpu')
+    precision = get('gpu_precision')
+    if engine == 'gpu':
+        from .core import precision_device
+        # Mixed precision is the CUDA default after the G5 gates (2026-12-06); the CPU twin stays double.
+        precision = precision or ('double' if device == 'cpu' else 'mixed')
+        precision_device(precision, device)
+    elif precision is not None:
+        raise ValueError('--gpu-precision requires --engine gpu')
     if n <= 0 or batch <= 0: raise ValueError('n_histories and batch_size must be positive')
     source_seed = get('source_seed')
     if engine == 'gpu' and source_seed is None:
@@ -35,6 +43,8 @@ def resolve(options):
     resolved = dict(engine=engine, device=device if engine == 'gpu' else 'cpu', n_histories=n,
                 batch_size=batch, seed=seed, source_seed=source_seed,
                 track_uncertainty=not get('no_uncertainty', False), workers=get('workers', 1))
+    if engine == 'gpu':
+        resolved['precision'] = precision
     if get('dose_grid', False):
         resolved.update(dose_grid=True, grid_resolution_cm=get('resolution', 5.))
     if engine == 'kernel':
@@ -43,7 +53,10 @@ def resolve(options):
 
 
 def job_for(options):
-    return dict(mode='batches', device='cuda', **{k: options[k] for k in ('n_histories', 'batch_size', 'seed', 'source_seed')})
+    from .core import compilation
+    precision = options.get('precision', 'double')
+    return dict(mode='batches', device='cuda', precision=precision, compilation=compilation(precision),
+                **{k: options[k] for k in ('n_histories', 'batch_size', 'seed', 'source_seed')})
 
 
 def colab_condition(manifest, job, scene, track_uncertainty):
@@ -55,7 +68,12 @@ def colab_condition(manifest, job, scene, track_uncertainty):
 
 
 def local_condition(scene, options):
-    return dict(format='chatcarlo-g5-entry-v1', physics_set=physics_sets.declaration(), scene_sha256=sha256(scene.raw), **options)
+    out = dict(format='chatcarlo-g5-entry-v1', physics_set=physics_sets.declaration(),
+               scene_sha256=sha256(scene.raw), **options)
+    if options['engine'] == 'gpu':
+        from .core import compilation
+        out['compilation'] = compilation(out.get('precision', 'double'))
+    return out
 
 
 def default_run_dir(condition):

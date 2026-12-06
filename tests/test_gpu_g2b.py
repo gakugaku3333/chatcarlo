@@ -23,7 +23,7 @@ S2 = ROOT/'docs/validation/gpu/g2/scene_lead_slab.yaml'
 
 def opts(**kw):
     return dict(dict(engine='gpu', gpu_device='colab', n_histories=41, seed=2401,
-                     batch_size=20, dose_grid=True, resolution=2., no_uncertainty=False), **kw)
+                     batch_size=20, dose_grid=True, resolution=2., no_uncertainty=False, gpu_precision='double'), **kw)  # CPU-twin replay; S2 fails the mixed applicability check
 
 
 def invoke(monkeypatch, *argv):
@@ -68,7 +68,8 @@ def test_t2_no_grid_legacy(tmp_path):
     job = condition.scene_job(scene, None, options)
     legacy = dict(mode='batches', device='cuda', **{k: options[k] for k in
                   ('n_histories', 'batch_size', 'seed', 'source_seed')})
-    assert condition.canonical(job) == condition.canonical(legacy)
+    assert condition.canonical(job) == condition.canonical(
+        dict(legacy, precision='double', compilation=core.compilation('double')))
     path = approval.prepare(scene, opts(dose_grid=False), tmp_path/'run')
     generation = json.loads((path/'generation.json').read_text())
     assert set(generation['condition']) == {'format', 'physics_set', 'bundle_sha256', 'job', 'detector', 'roi', 'track_uncertainty'}
@@ -241,7 +242,7 @@ def test_t7_worker_aggregate_api(prepared):
 
 def test_t9_preview(tmp_path, monkeypatch):
     path = tmp_path/'preview'
-    assert invoke(monkeypatch, 'preview', S2, '--engine', 'gpu', '--gpu-device', 'colab',
+    assert invoke(monkeypatch, 'preview', S2, '--engine', 'gpu', '--gpu-device', 'colab', '--gpu-precision', 'double',
                   '--seed', 2401, '--dose-grid', '--resolution', 2, '--run-dir', path) == 0
     job = json.loads((path/'job.json').read_text())
     text = (path/'preview.html').read_text()
@@ -505,3 +506,11 @@ def test_t6_cuda_absent_outputs():
     g2_core.check_outputs(args, outputs, 'cuda')
     with pytest.raises(ValueError, match='output mapping mismatch'):
         g2_core.check_outputs(g2_core.final_arguments(list(range(25)), [123, 456] + outputs, 'g2_swap'), outputs, 'cuda')
+
+
+def test_cuda_default_precision_is_mixed():
+    """G5 gates passed (2026-12-06): CUDA defaults to mixed, the CPU twin stays double."""
+    o = opts(); o.pop('gpu_precision')
+    assert condition.resolve(o)['precision'] == 'mixed'
+    o.pop('gpu_device')
+    assert condition.resolve(dict(o, engine='gpu'))['precision'] == 'double'

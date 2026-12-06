@@ -40,7 +40,8 @@ def modules():
                          '-DG5_SET_TAG=1ULL', '-DP8G_STACK_CAP=18')
     seed = common + ('-DT2_SEED=1', '-DP8G_STACK_CAP=18', '-DT2S_CHECK=0',
                      '-DT2_SEED_FAULT=0', '-DG5_SET_ID=2', '-DG5_SET_TAG=1ULL')
-    out = []
+    out = [('local-deposition(mixed)', core.cuda_source('mixed'),
+            tuple(core.compilation('mixed')['options']))]
     for legacy in (0, 1):
         out.append((f'local-deposition(legacy={legacy})', core.cuda_source(),
                     local + (f'-DG5_TEST_LEGACY_LOCAL={legacy}',)))
@@ -88,7 +89,7 @@ def test_check_detects_a_missing_guard():
     guard = ('#if defined(P5_GPU) && !defined(NAN)\n'
              '#define NAN (__longlong_as_double(0x7ff8000000000000ULL))\n'
              '#endif\n')
-    label, source, options = next(m for m in modules() if m[0].startswith('local-deposition'))
+    label, source, options = next(m for m in modules() if m[0] == 'local-deposition(legacy=0)')
     # g5_base.h is expanded once per including header, so the guard appears several
     # times; only the first takes effect. Remove every copy.
     assert source.count(guard) >= 1, 'g5_base.h NAN guard not found in the assembled source'

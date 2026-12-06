@@ -23,7 +23,7 @@ DET = dict(center_cm=[0,0,0], normal=[0,0,1], u_axis=[1,0,0], size_cm=[15,18], s
 
 
 def options(**kw):
-    return dict(engine='gpu', gpu_device='colab', n_histories=41, seed=2040, batch_size=20, no_uncertainty=False, **kw)
+    return dict(engine='gpu', gpu_device='colab', n_histories=41, seed=2040, batch_size=20, no_uncertainty=False, **{'gpu_precision': 'double', **kw})  # CPU-twin replay of CUDA jobs needs double
 
 
 def invoke(monkeypatch, *argv):

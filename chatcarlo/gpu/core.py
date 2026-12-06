@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 import json
+import re
 
 import numpy as np
 from . import physics_sets
@@ -29,7 +30,73 @@ def pack(tables):
     offsets=np.r_[0,np.cumsum([len(c) for c in chunks])[:-1]].astype(np.int64)
     return dict(data=np.concatenate(chunks),offsets=offsets,me=np.array(tables.zs.shape[1]),ng=np.array(tables.log_e.shape[2]),nm=np.array(len(tables.material_names)),photon_generator_sha256=np.frombuffer(hashlib.sha256((HERE/'generate_photon_tables.py').read_bytes()).digest(),dtype=np.uint8).copy())
 
-def cuda_source():
+# Apply these transformations to each physical file before expanding its includes.
+_FLOAT_LITERAL = re.compile(r'(?<![\w.])((?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)(?![\w.])')
+_TABLE_POINTER = ('const double *', 'const acc_t *')
+MIXED_REPLACEMENTS = {
+    'g5_base.h': (
+        ('((w[0]>>5)*67108864.0+(w[1]>>6))/9007199254740992.0',
+         '((w[0]>>9)+0.5)*1.1920928955078125e-07', 1),
+    ),
+    'photon_physics.h': (
+        (*_TABLE_POINTER, 47),
+        ('const acc_t *c,double total', 'const double *c,double total', 1),
+        ('const acc_t *r,double total', 'const double *r,double total', 1),
+        ('const acc_t *cs,double total', 'const double *cs,double total', 1),
+        ('double u=logarithmic?log(x/a[lo])/log(a[hi]/a[lo]):(x-a[lo])/(a[hi]-a[lo]);',
+         'acc_t u=logarithmic?log(x/a[lo])/log(a[hi]/a[lo]):(x-a[lo])/(a[hi]-a[lo]);', 1),
+        ('double l=v[lo*stride+column]', 'acc_t l=v[lo*stride+column]', 1),
+        ('double hi=tail[1+3*i+channel]', 'acc_t hi=tail[1+3*i+channel]', 1),
+        ('P5_FN int g5_shell(const acc_t *p,int el,double e,RngState *rng)',
+         'template<class Stream> P5_FN int g5_shell(const acc_t *p,int el,double e,Stream *rng)', 1),
+        ('int field,RngState *rng){\n    double total=0.',
+         'int field,Stream *rng){\n    double total=0.', 1),
+        ('P5_FN int g5_choose_element(', 'template<class Stream> P5_FN int g5_choose_element(', 1),
+        ('int used=0;double emitted=0.', 'int used=0;acc_t emitted=0.', 1),
+        ('double e=lines[4*selected+1]', 'acc_t e=lines[4*selected+1]', 1),
+    ),
+    'photon_table.h': (
+        (*_TABLE_POINTER, 15),
+        ('const acc_t *x,double *out', 'const double *x,double *out', 1),
+        ('int n,k;double u;', 'int n,k;acc_t u;', 1),
+        ('double u=log(energy/nodes[k])*inverse_width[k];',
+         'acc_t u=log(energy/nodes[k])*inverse_width[k];', 1),
+        ('double le=log(energy);', 'acc_t le=log(acc_t(energy));', 1),
+        ('const C3Interval *q,RngState *rng)', 'const C3Interval *q,Stream *rng)', 1),
+        ('P5_FN int c3_element(', 'template<class Stream> P5_FN int c3_element(', 1),
+    ),
+}
+
+MIXED_RUNTIME = ('g5_mixed.h', 'g5_mixed_gpu.cu')
+MIXED_LITERAL_COUNTS = {'g5_base.h': 2, 'g1_common.h': 1, 'photon_table.h': 13, 'photon_physics.h': 114}
+
+
+def mixed_file(name):
+    source = (HERE/name).read_text()
+    for before, after, count in MIXED_REPLACEMENTS.get(name, ()):
+        actual = source.count(before)
+        if actual != count:
+            raise ValueError(f'{name}: expected {count} replacements for {before!r}, found {actual}')
+        source = source.replace(before, after)
+    if name in MIXED_LITERAL_COUNTS:
+        source, count = _FLOAT_LITERAL.subn(r'\1f', source)
+        if count != MIXED_LITERAL_COUNTS[name]:
+            raise ValueError(f'{name}: unexpected floating literal replacement count {count}')
+    return source
+
+
+def mixed_source(entry='g5_mixed_gpu.cu'):
+    def expand(name):
+        return '\n'.join(expand(line.split('"')[1]) if line.startswith('#include "') else line
+                         for line in mixed_file(name).splitlines())
+    return expand(entry) + '\n'
+
+
+def cuda_source(precision='double'):
+    if precision == 'mixed':
+        return mixed_source()
+    if precision != 'double':
+        raise ValueError('precision must be double or mixed')
     def expand(name):
         lines=[]
         for line in (HERE/name).read_text().splitlines():
@@ -73,15 +140,121 @@ def execution_arrays(arrays):
     return dict(data=np.concatenate((arrays['data'], starts + len(starts), table)),
                 offsets=np.append(arrays['offsets'], len(arrays['data'])))
 
+def set_options(declaration, stack_capacity=32, photon_fault=0, two_photons=False, legacy_physics=False):
+    return (f'-DG5_PHOTON_STACK_CAP={int(stack_capacity)}',f'-DG5_PHOTON_FAULT={int(photon_fault)}',f'-DG5_TEST_TWO_PHOTONS={int(two_photons)}',f'-DG5_TEST_LEGACY_LOCAL={int(legacy_physics)}',f'-DG5_SET_ID={declaration["id"]}',f'-DG5_SET_TAG={declaration["tag"]}ULL')
+
+
+def compilation(precision, code=None, options=None, backend='nvrtc'):
+    code = cuda_source(precision) if code is None else code
+    options = CUDA_OPTIONS + set_options(physics_sets.declaration()) if options is None else options
+    return dict(precision=precision, source_sha256=hashlib.sha256(code.encode()).hexdigest(),
+                options=list(options), backend=backend)
+
+
+def precision_device(precision, device):
+    if precision not in ('double', 'mixed'):
+        raise ValueError('precision must be double or mixed')
+    if precision == 'mixed' and device not in ('cuda', 'colab'):
+        raise ValueError('mixed precision requires CUDA')
+
+
+def _merge_faces(faces):
+    canonical = np.empty_like(faces)
+    for axis in range(3):
+        order = np.argsort(faces[:, axis])
+        anchor = -np.inf
+        for i in order:
+            value = faces[i, axis]
+            if value - anchor > 1e-9:
+                anchor = value
+            canonical[i, axis] = anchor
+    return canonical
+
+
+def mixed_precision_check(arrays, grid, detector, source, boxes=()):
+    """Return the exact float32 transport faces used by the CUDA ABI."""
+    from .source_host import beam_basis
+    if isinstance(source, dict):
+        direction = np.asarray(source['direction'], dtype=np.float64)
+        origins = np.asarray(source['position'], dtype=np.float64)
+        if not np.isfinite(direction).all() or abs(np.linalg.norm(direction) - 1) > 1e-6:
+            raise ValueError('mixed precision requires finite unit source directions')
+        field = source['field']
+        if field.get('shape') == 'parallel':
+            u, v = beam_basis(direction)
+            w, h = field['size_cm']
+            origins = np.array([origins + i*w/2*u + j*h/2*v for i in (-1, 1) for j in (-1, 1)])
+    else:
+        origins, direction = source
+    if not np.isfinite(direction).all() or np.any(np.abs(np.linalg.norm(direction, axis=-1) - 1) > 1e-6):
+        raise ValueError('mixed precision requires finite unit source directions')
+    if not np.isfinite(origins).all() or not np.isfinite(detector).all():
+        raise ValueError('mixed precision requires finite source origins and detector')
+    centers = np.vstack((arrays['centers'], arrays['world'][:3]))
+    halves = np.vstack((arrays['halves'], arrays['world'][3:]))
+    n = len(centers)
+    transport = _merge_faces(np.vstack((centers-halves, centers+halves)))
+    faces = transport.astype(np.float32)
+    s = 16 * np.finfo(np.float32).eps * max(np.max(np.abs(transport[[n-1, 2*n-1]])), np.max(np.abs(origins)))
+    if np.any(faces[n:] - faces[:n] < s) or np.any(faces[n:] <= faces[:n]):
+        raise ValueError(f'mixed precision box or world width below {s:g} cm')
+    scoring = []
+    if not np.isfinite(faces).all() or not np.isfinite(origins.astype(np.float32)).all():
+        raise ValueError('mixed precision requires representable geometry and source origins')
+    for _, lo, hi in boxes:
+        if np.any(np.asarray(hi, np.float32) - np.asarray(lo, np.float32) < s):
+            raise ValueError(f'mixed precision scoring box width below {s:g} cm')
+        scoring.extend((lo, hi))
+    grid_planes = []
+    if grid is not None:
+        origin = np.asarray(grid.origin_cm, np.float32)
+        step = np.float32(grid.voxel_size_cm)
+        if step < s:
+            raise ValueError(f'mixed precision grid cell width below {s:g} cm')
+        # Check distinct planes axis by axis. Form them exactly as the kernel does.
+        for axis, size in enumerate(grid.shape):
+            planes = origin[axis] + np.arange(size+1, dtype=np.float32)*step
+            if np.any(np.diff(planes) < s):
+                raise ValueError(f'mixed precision grid cell width below {s:g} cm')
+            grid_planes.append(planes)
+    raw = np.vstack((transport, *scoring)) if scoring else transport
+    for axis in range(3):
+        distinct = np.unique(_merge_faces(raw)[:, axis])
+        rounded = distinct.astype(np.float32)
+        if grid_planes:
+            exact_grid = grid.origin_cm[axis] + np.arange(grid.shape[axis]+1)*grid.voxel_size_cm
+            # Combine actual float planes, keeping the double coordinates to
+            # distinguish a shared plane from a collapsed gap.
+            all_exact = np.r_[distinct, exact_grid]
+            all_rounded = np.r_[rounded, grid_planes[axis]]
+            order = np.argsort(all_exact)
+            exact_gaps = np.diff(all_exact[order])
+            rounded_gaps = np.diff(all_rounded[order])
+            gaps = rounded_gaps[(exact_gaps > 1e-9) | (rounded_gaps != 0)]
+        else:
+            gaps = np.diff(rounded)
+        if np.any(gaps == 0):
+            raise ValueError('mixed precision distinct faces collapse in float32')
+        if np.any(gaps < s):
+            raise ValueError(f'mixed precision face separation below {s:g} cm')
+    return {'centers': faces[:n-1].copy(), 'halves': faces[n:-1].copy(),
+            'world': faces[[n-1, 2*n-1]].ravel(), 'detector': np.asarray(detector, np.float32)}
+
+
 class Core:
-    def __init__(self,arrays,device='cpu',*,build_dir=None,rng='philox',fault=0,physics_set=physics_sets.DIAGNOSTIC,physics_declaration=None,_test_legacy_physics=False,_test_photon_fault=0,_test_two_photons=False,_test_stack_capacity=32,_test_c3_trace=False):
+    precision = 'double'
+
+    def __init__(self,arrays,device='cpu',*,build_dir=None,precision='double',rng='philox',fault=0,physics_set=physics_sets.DIAGNOSTIC,physics_declaration=None,_test_legacy_physics=False,_test_photon_fault=0,_test_two_photons=False,_test_stack_capacity=32,_test_c3_trace=False):
         if device not in ('cpu','cuda'):raise ValueError('device must be cpu or cuda')
+        precision_device(precision, device)
+        self.precision = precision
         if rng not in ('mt','philox') or (device=='cuda' and rng!='philox'):raise ValueError('MT is CPU verification only')
         if physics_set != physics_sets.DIAGNOSTIC:
             raise ValueError('physics_set not implemented by diagnostic core: '+str(physics_set))
         self.physics_set=physics_sets.declaration(physics_set, specialization=physics_sets.LOCAL)
         if physics_declaration is not None:physics_sets.check(physics_declaration,self.physics_set)
-        self.set_options=(f'-DG5_PHOTON_STACK_CAP={int(_test_stack_capacity)}',f'-DG5_PHOTON_FAULT={int(_test_photon_fault)}',f'-DG5_TEST_TWO_PHOTONS={int(_test_two_photons)}',f'-DG5_TEST_LEGACY_LOCAL={int(_test_legacy_physics)}',f'-DG5_SET_ID={self.physics_set["id"]}',f'-DG5_SET_TAG={self.physics_set["tag"]}ULL')
+        self.set_options = set_options(self.physics_set, _test_stack_capacity,
+                                       _test_photon_fault, _test_two_photons, _test_legacy_physics)
         if _test_c3_trace:
             if device != 'cpu':raise ValueError('C3 trace is CPU verification only')
             self.set_options += ('-DC3_TEST_TRACE',)
@@ -105,7 +278,13 @@ class Core:
         else:
             import cupy as cp
             self.cp=cp;self.gpu={k:cp.asarray(v) for k,v in self.a.items() if k not in ('c3_totals', 'c3_offsets')}
-            self.module=cp.RawModule(code=cuda_source(),backend='nvrtc',options=self.cuda_options)
+            code = cuda_source(precision)
+            self.module=cp.RawModule(code=code,backend='nvrtc',options=self.cuda_options)
+            self.compilation = compilation(precision, getattr(self.module, 'code', code),
+                                           getattr(self.module, 'options', self.cuda_options),
+                                           getattr(self.module, 'backend', 'nvrtc'))
+            if self.compilation != compilation(precision, code, self.cuda_options):
+                raise ValueError('RawModule compilation mismatch')
             self.fn=self.module.get_function('g1_histories_kernel')
             self.fn.compile()
             cp.cuda.Stream.null.synchronize()
@@ -116,6 +295,7 @@ class Core:
         layout = CPU_INPUTS if device == 'cpu' else CUDA_INPUTS
         for position, name in layout.items():
             if name not in {'data', 'offsets', *GEOMETRY_INPUTS}: continue
+            if precision == 'mixed' and name in MIXED_GEOMETRY: continue
             if device == 'cpu':
                 if name in ('data', 'offsets'):
                     self._hash_cache[(position, name, self.a[name].ctypes.data)] = array_sha(self.a[name])
@@ -151,8 +331,11 @@ class Core:
         return max(float(logs[m,j,int(counts[m,j])-1]) for m in range(self.nm) for j in range(int(elements[m])))
 
     def _observe(self, args, arrays):
-        layout = CPU_INPUTS if self.device == 'cpu' else CUDA_INPUTS
+        layout = CPU_INPUTS if self.device == 'cpu' else (MIXED_INPUTS if self.precision == 'mixed' else CUDA_INPUTS)
         observed = {'physics_set': self.check_physics_set()}
+        if self.precision == 'mixed':
+            observed['compilation'] = self.compilation
+            observed['abi'] = argument_abi(args)
         for position, name in layout.items():
             value = args[position]
             if name in ARRAY_INPUTS:
@@ -190,6 +373,14 @@ class Core:
         if o.shape!=(n,3) or d.shape!=(n,3) or e.shape!=(n,) or n<1:raise ValueError('source array shape')
         if not all(np.isfinite(v).all() for v in (o,d,e)) or np.any(e<=0):raise ValueError('invalid source values')
         if np.any(np.log(e)>self.max_log_energy+1e-12):raise ValueError('source energy exceeds table upper bound')
+        if self.precision == 'mixed':
+            if np.any(e > 150):
+                raise ValueError('source energy exceeds 150 keV')
+            surface = mixed_precision_check(self.a, getattr(self, 'grid', None), self.a['detector'],
+                                            (o, d), getattr(self, 'boxes', ()))
+            if not hasattr(self, '_mixed_geometry'):
+                self._mixed_geometry = {k:self.cp.asarray(v) for k,v in surface.items()}
+            o, d, e = (np.ascontiguousarray(v, np.float32) for v in (o, d, e))
         if trace_capacity and n!=1:raise ValueError('diagnostic replay requires exactly one history')
         a=self.a;agg=np.zeros(self.nm+6+11*self.npix+2+10001+1+(n*8*4 if record else 0));rd=np.zeros((n if record else 1,self.nm+2));ri=np.zeros((n if record else 1,9),np.int64);trace=np.full((trace_capacity,8),np.nan)
         fault = os.environ.get('CHATCARLO_G4_FAULT')
@@ -205,8 +396,19 @@ class Core:
             self.fn(*args)
         else:
             cp=self.cp;g=self.gpu
+            if self.precision == 'mixed':
+                g = dict(g, **self._mixed_geometry)
             go,gd,ge=map(cp.asarray,(o,d,e));ga=cp.zeros_like(cp.asarray(agg));grd=cp.zeros_like(cp.asarray(rd));gri=cp.zeros_like(cp.asarray(ri));gt=cp.asarray(trace)
             args=(g['data'],g['offsets'],np.int32(self.me),np.int32(self.ng),np.int32(self.nm),g['centers'],g['halves'],g['materials'],np.int32(len(a['materials'])),np.int32(a['background'].item()),g['world'],g['detector'] if self.npix else np.uint64(0),np.uint64(seed),np.uint64(start),np.int32(n),go,gd,ge,np.int32(fluorescence),np.int32(record),grd,gri,ga,gt if trace_capacity else np.uint64(0),np.int32(trace_capacity))
+            if self.precision == 'mixed':
+                host_inputs = {0:a['data'], 1:a['offsets'], 5:surface['centers'], 6:surface['halves'],
+                               7:a['materials'], 10:surface['world'],
+                               11:surface['detector'] if self.npix else None, 15:o, 16:d, 17:e}
+                device_inputs = {0:g['data'], 1:g['offsets'], 5:g['centers'], 6:g['halves'],
+                                 7:g['materials'], 10:g['world'], 11:g['detector'], 15:go, 16:gd, 17:ge}
+                check_cuda_arguments(args, host_inputs, device_inputs)
+                check_cuda_arguments(args, {20: rd, 21: ri, 22: agg, 23: trace if trace_capacity else None},
+                                   {20: grd, 21: gri, 22: ga, 23: gt if trace_capacity else None}, role='output')
             if observe:
                 observed = self._observe(args, dict(g, origins=go, directions=gd, energies=ge))
             self.fn(((n+127)//128,),(128,),args)
@@ -221,6 +423,8 @@ class Core:
             count=int(agg[self.nm+6+11*self.npix+10003]);result.update(d=rd,i=ri,terminals=agg[self.nm+6+11*self.npix+10004:].reshape(n*8,4)[:count])
         if trace_capacity:result['trace']=trace[np.isfinite(trace[:,0])]
         health(result,n,self.nm,a['detector'])
+        if self.precision == 'mixed' and record:
+            check_energy(result, e)
         return (result, observed) if observe else result
 
 def health(result,n,nm,plane):
@@ -237,25 +441,75 @@ def health(result,n,nm,plane):
         if hit.any() and (not len(plane) or np.any(i[hit,4:6]<0) or np.any(i[hit,4]>=plane[14]) or np.any(i[hit,5]>=plane[15]) or np.any((i[hit,6]<0)|(i[hit,6]>3))):raise ValueError('detector pixel out of bounds')
 
 
+def check_energy(result, incident):
+    terminals = result['terminals']
+    escaped_or_detected = terminals[terminals[:, 1] >= -1, 3].sum()
+    incident_total = np.sum(incident, dtype=np.float64)
+    if abs(result['deposits'].sum() + escaped_or_detected - incident_total) > 1e-9 * incident_total:
+        raise ValueError('energy conservation mismatch')
+
+
+def check_cuda_arguments(args, host, device, *, role='input'):
+    for position, expected in host.items():
+        actual = args[position]
+        if expected is None:
+            valid = isinstance(actual, np.integer) and int(actual) == 0
+        else:
+            valid = (getattr(actual, 'dtype', None) == expected.dtype
+                     and actual.shape == expected.shape
+                     and int(actual.data.ptr) == int(device[position].data.ptr))
+        if not valid:
+            raise ValueError(f'{role} ABI mismatch at position {position}')
+
+
+MIXED_GEOMETRY = ('centers', 'halves', 'world', 'detector')
 GEOMETRY_INPUTS = ('centers', 'halves', 'materials', 'world', 'detector')
-ARRAY_INPUTS = {'data', 'offsets', *GEOMETRY_INPUTS, 'origins', 'directions', 'energies'}
+ARRAY_INPUTS = {'data', 'offsets', *GEOMETRY_INPUTS, 'origins', 'directions', 'energies', 'lo', 'hi'}
 CPU_INPUTS = {0:'data', 1:'offsets', 2:'me', 3:'ng', 4:'nm', 6:'seed', 7:'start', 8:'n', 9:'origins', 10:'directions', 11:'energies', 12:'fluorescence', 13:'record', 18:'trace_capacity'}
 CUDA_INPUTS = {0:'data', 1:'offsets', 2:'me', 3:'ng', 4:'nm', 5:'centers', 6:'halves', 7:'materials', 8:'nb', 9:'bg', 10:'world', 11:'detector', 12:'seed', 13:'start', 14:'n', 15:'origins', 16:'directions', 17:'energies', 18:'fluorescence', 19:'record', 24:'trace_capacity'}
+
+MIXED_INPUTS = dict(CUDA_INPUTS)
+MIXED_INPUTS.update({5:'lo', 6:'hi'})
 
 
 def array_sha(array):
     return hashlib.sha256(np.ascontiguousarray(array).tobytes()).hexdigest()
 
 
-def expected_observation(a, o, d, e, seed, start, fluorescence, device):
+def argument_abi(args):
+    return {str(i): [str(v.dtype), list(v.shape)] for i, v in enumerate(args)}
+
+
+def expected_observation(a, o, d, e, seed, start, fluorescence, device, *, precision='double'):
+    if precision == 'mixed':
+        geometry = mixed_precision_check(a, None, a['detector'], (o, d))
+        a = dict(a, **geometry)
+        o, d, e = (np.ascontiguousarray(v, np.float32) for v in (o, d, e))
     values = {k:array_sha(v) for k,v in execution_arrays(a).items()}
     values.update({k:array_sha(a[k]) for k in GEOMETRY_INPUTS})
     values.update({k:int(a[k].item()) for k in ('me','ng','nm')})
     values.update(seed=int(seed), start=int(start), n=len(e), origins=array_sha(o), directions=array_sha(d), energies=array_sha(e), fluorescence=int(fluorescence), record=0, trace_capacity=0, nb=len(a['materials']), bg=int(a['background'].item()))
-    layout = CPU_INPUTS if device == 'cpu' else CUDA_INPUTS
+    if precision == 'mixed':
+        values.update(lo=values['centers'], hi=values['halves'])
+    layout = CPU_INPUTS if device == 'cpu' else (MIXED_INPUTS if precision == 'mixed' else CUDA_INPUTS)
     observed = {f'{i}:{name}':values[name] for i,name in layout.items()}
     if device == 'cpu':
         observed.update({'5:geometry.'+name:values[name] for name in GEOMETRY_INPUTS})
         observed.update({'5:geometry.nb':values['nb'], '5:geometry.bg':values['bg']})
     observed['physics_set'] = physics_sets.declaration()
+    if precision == 'mixed':
+        observed['compilation'] = compilation(precision)
+        nm = values['nm']
+        npix = int(np.prod(a['detector'][14:16])) if a['detector'].size else 0
+        packed = execution_arrays(a)
+        abi = {0: packed['data'], 1: packed['offsets'], 5: a['centers'], 6: a['halves'],
+               7: a['materials'], 10: a['world'], 15: o, 16: d, 17: e}
+        abi[11] = a['detector'] if npix else np.uint64(0)
+        for i in (2, 3, 4, 8, 9, 14, 18, 19, 24):
+            abi[i] = np.int32(0)
+        for i in (12, 13, 23):
+            abi[i] = np.uint64(0)
+        observed['abi'] = {str(i): [str(v.dtype), list(v.shape)] for i,v in abi.items()}
+        observed['abi'].update({'20': ['float64', [1,nm+2]], '21': ['int64', [1,9]],
+                                '22': ['float64', [nm+11*npix+10010]]})
     return observed

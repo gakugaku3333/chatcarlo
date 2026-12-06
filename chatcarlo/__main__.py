@@ -484,7 +484,7 @@ def _mv_dispatch(argv):
         value_options = {'--out', '-o', '--title', '--preview', '-n', '--n-histories', '--seed',
                          '--resolution', '--dose-out', '--batch-size', '--workers', '--engine',
                          '--kernel-chunks', '--kernel-max-segments-per-history',
-                         '--gpu-device', '--source-seed', '--detector-out', '--run-dir', '--dose', '--quantity'}
+                         '--gpu-device', '--gpu-precision', '--source-seed', '--detector-out', '--run-dir', '--dose', '--quantity'}
         tokens = iter(argv[1:])
         for token in tokens:
             if token == '--':
@@ -559,6 +559,7 @@ def main() -> int:
     pp.add_argument("--quantity", choices=["h10", "dose"], default="h10")
     pp.add_argument('--engine', choices=['numpy', 'kernel', 'gpu'], default='numpy')
     pp.add_argument('--gpu-device', choices=['cpu', 'colab'], default=None)
+    pp.add_argument('--gpu-precision', choices=['double', 'mixed'])
     pp.add_argument('-n', '--n-histories', type=float, default=1e5)
     pp.add_argument('--seed', type=int)
     pp.add_argument('--batch-size', type=int, default=200000)
@@ -621,6 +622,7 @@ def main() -> int:
     pr.add_argument("--kernel-max-segments-per-history", type=int, default=16,
                     help="kernel dose-grid用の履歴あたり区間バッファ上限（既定16）")
     pr.add_argument('--gpu-device', choices=['cpu', 'colab'], default=None)
+    pr.add_argument('--gpu-precision', choices=['double', 'mixed'])
     pr.add_argument('--source-seed', type=int)
     pr.add_argument('--detector-out')
     pr.add_argument('--run-dir')

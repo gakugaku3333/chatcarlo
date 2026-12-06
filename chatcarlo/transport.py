@@ -477,7 +477,8 @@ def run_transport(scene, n_histories: int = 100_000, seed: int | None = None,
                    track_uncertainty: bool = True, engine: str = "numpy",
                    kernel_chunks: int = 0, kernel_max_segments_per_history: int = 16,
                    detector: DetectorPlane | None = None, detector_roi: tuple | None = None, *,
-                   gpu_device: str = "cpu", source_seed: int | None = None) -> TransportResult:
+                   gpu_device: str = "cpu", source_seed: int | None = None,
+                   gpu_precision: str = "double") -> TransportResult:
     """n_workers=1（既定）は直列実行で、並列化前と完全にビット一致するコードパスを通る。
 
     n_workers>=2 は `np.random.SeedSequence.spawn` でワーカー別乱数ストリームを
@@ -502,9 +503,11 @@ def run_transport(scene, n_histories: int = 100_000, seed: int | None = None,
     if engine == "gpu":
         from .gpu.engine import run as run_gpu
         return run_gpu(scene, n_histories, seed, batch_size, dose_grid, n_workers,
-                       track_uncertainty, detector, detector_roi, gpu_device, source_seed, grid_resolution_cm)
+                       track_uncertainty, detector, detector_roi, gpu_device, source_seed, grid_resolution_cm, gpu_precision)
     if engine not in ("numpy", "kernel"):
         raise ValueError(f"unknown engine: {engine}")
+    if gpu_precision != 'double':
+        raise ValueError('gpu_precision requires the GPU engine')
     if detector is None and detector_roi is not None:
         raise ValueError("detector_roiにはdetectorの指定が必要です")
     if engine == "kernel" and detector is not None:

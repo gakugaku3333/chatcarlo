@@ -1,0 +1,8 @@
+22:01:21 new
+22:01:31 uploaded
+22:01:33 launched
+22:02:46 poll alive=True exit=None
+22:03:47 poll alive=True exit=None
+22:04:51 poll alive=True exit=None
+22:05:53 poll alive=False exit=0
+22:05:56 stopped

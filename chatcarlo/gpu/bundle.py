@@ -8,11 +8,11 @@ import numpy as np
 from . import core, catalog, physics_sets
 
 HERE=Path(__file__).resolve().parent
-RUNTIME=(*core.SOURCES,'__init__.py','catalog.py','physics_sets.py','core.py','photon_totals.py','source_host.py','bundle.py','colab_driver.py','validation.py','g2_core.py','g2_tables.py','run_gates.py','run_egs5_60kev.py')
+RUNTIME=(*core.SOURCES,*core.MIXED_RUNTIME,'__init__.py','catalog.py','physics_sets.py','core.py','photon_totals.py','source_host.py','bundle.py','colab_driver.py','validation.py','g2_core.py','g2_tables.py','run_gates.py','run_egs5_60kev.py')
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
-def verify(path):
+def verify(path, *, legacy=False):
     path=Path(path);manifest=json.loads((path/'manifest.json').read_text())
     if manifest.get('format')!='chatcarlo-g5-v1':raise ValueError('unknown bundle format')
     for name,digest in manifest['files'].items():
@@ -20,6 +20,8 @@ def verify(path):
         if sha(path/name)!=digest:raise ValueError('bundle SHA256 mismatch: '+name)
     required={'catalog.json','tables.npz','c3_totals.npz','geometry.npz','spectrum.npz','source.json','settings.json',*RUNTIME}
     if 'g2_tables.npz' in manifest['files']:required.add('g2_tables.npz')
+    if legacy and not (set(core.MIXED_RUNTIME) & manifest['files'].keys()):
+        required.difference_update(core.MIXED_RUNTIME)
     if set(manifest['files'])!=required:raise ValueError('incomplete/unexpected bundle members')
     settings=json.loads((path/'settings.json').read_text())
     physics_sets.check(settings['physics_set'],physics_sets.declaration())

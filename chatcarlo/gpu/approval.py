@@ -25,7 +25,9 @@ def prepare(scene, options, run_dir=None):
         target = Path(run_dir) if run_dir else condition.default_run_dir(cond)
         if (target/'approval.json').exists(): raise ValueError('approved run directory cannot be overwritten')
         # Check that the rendered scene and native bundle describe the same geometry.
-        a, _, _, settings, _ = bundle.load(Path(temp)/'bundle')
+        a, source, _, settings, _ = bundle.load(Path(temp)/'bundle')
+        from .colab_driver import validate_job
+        validate_job(job, a, source)
         if not np.array_equal(a['centers'], np.array([g['center'] for g in scene.raw['geometry']])) or not np.array_equal(a['halves'], np.array([g['size_cm'] for g in scene.raw['geometry']])/2):
             raise ValueError('preview geometry mismatch')
         names = settings['material_names']
@@ -50,7 +52,7 @@ def prepare(scene, options, run_dir=None):
 def _verify(run_dir):
     path = Path(run_dir)
     generation = contracts.verify(path, ('bundle/manifest.json','job.json','preview_snapshot.json','preview.html'))
-    manifest = bundle.verify(path/'bundle')
+    manifest = bundle.verify(path/'bundle', legacy=True)
     job = json.loads((path/'job.json').read_text())
     if job != generation['condition']['job'] or condition.colab_condition(manifest, job, type('Scene', (), {'raw': {'detector': generation['condition']['detector']}})(), generation['condition']['track_uncertainty']) != generation['condition']:
         raise ValueError('condition mismatch: generated bundle/job')
@@ -62,7 +64,12 @@ def approve(run_dir):
 
 
 def require(run_dir, expected_condition):
-    return contracts.require(run_dir, expected_condition, _verify)
+    path = Path(run_dir)
+    if (path/'approval.json').exists():
+        job = json.loads((path/'job.json').read_text())
+        if 'precision' not in job or 'compilation' not in job:
+            raise ValueError('GPU approval requires precision and compilation; reapprove')
+    return contracts.require(path, expected_condition, _verify)
 
 
 check_observation = contracts.check_observation
@@ -71,8 +78,9 @@ check_observation = contracts.check_observation
 def verify_batches(bundle_path, job, results, reused=()):
     from .core import expected_observation, health
     from .source_host import sample_source_photons
-    from .colab_driver import read_result, expected_identity
+    from .colab_driver import read_result, expected_identity, validate_job
     a, src, spec, settings, manifest = bundle.load(bundle_path)
+    precision = validate_job(job, a, src)
     reference = None
     if job['device'] == 'cuda':
         name = 'source_reference.json'
@@ -95,10 +103,10 @@ def verify_batches(bundle_path, job, results, reused=()):
             from .g2_core import expected_observation as g2_expected, grid_from, health as g2_health
             from .g2_tables import config
             descriptor = grid_from(job['grid'])
-            expected = g2_expected(a, config(a, descriptor, [], -1), o, d, e, job['seed'], start, settings['fluorescence'], job['device'])
+            expected = g2_expected(a, config(a, descriptor, [], -1), o, d, e, job['seed'], start, settings['fluorescence'], job['device'], precision=precision)
             g2_health(r, descriptor)
         else:
-            expected = expected_observation(a, o, d, e, job['seed'], start, settings['fluorescence'], job['device'])
+            expected = expected_observation(a, o, d, e, job['seed'], start, settings['fluorescence'], job['device'], precision=precision)
         if reference is not None:
             hashes = reference[name]
             if not isinstance(hashes, dict) or set(hashes) != {'origins', 'directions', 'energies'} or any(
@@ -113,6 +121,8 @@ def verify_batches(bundle_path, job, results, reused=()):
                               'source_reference.json '+name)
             expected['16:directions'] = hashes['directions']
         check_observation(receipt.get('observed'), expected, name)
+        if job['device'] == 'cuda' and 'compilation' in job and receipt.get('compilation') != job['compilation']:
+            raise ValueError('receipt compilation mismatch: '+name)
         from . import physics_sets
         physics_sets.check(receipt.get('physics_set'), expected['physics_set'])
         health(r, n, len(settings['material_names']), a['detector'])
