@@ -6,12 +6,13 @@ import numpy as np
 HERE=Path(__file__).resolve().parent;sys.path[:0]=[str(HERE.parents[3]),str(HERE)]
 import a2_judge as J
 import a2_common as common
+from g5_cold import need
 from prototypes.mv_electron import run_p8e as e
 COL=Path.home()/'.cache/chatcarlo/g5/a2/gates/collected/production';OUT=HERE/'a2_run/production'
 
 
 def load(c,retry):
-    d=COL/f'{c}_{J.SEEDS[c][int(retry)]}';paths=sorted(d.glob('batch_*.npz'))
+    d=need(COL,'g5_a2_gates')/f'{c}_{J.SEEDS[c][int(retry)]}';paths=sorted(d.glob('batch_*.npz'))
     return paths,[json.loads(p.with_suffix('.json').read_text()) for p in paths]
 
 

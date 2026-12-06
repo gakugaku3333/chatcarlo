@@ -67,7 +67,8 @@ def regions_for(scene,grid,name):
 def run(ref=Path.home()/'.cache/chatcarlo/g5/a0/g2_ref',out=CACHE/'g2vox',summary=SUMMARY/'g2vox_cpu.json',device='cpu',remote=None):
     from chatcarlo.scene import load_scene
     from chatcarlo.tally import VoxelGrid
-    verify_reference(ref);attempts=[];code=code_identity()
+    from g5_cold import need
+    verify_reference(need(ref,'g5_a0'));attempts=[];code=code_identity()
     for retry in (False,True):
         reports={}
         for name,base in [('water',221100),('lead',221200)]:
