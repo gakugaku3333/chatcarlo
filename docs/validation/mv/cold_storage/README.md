@@ -41,3 +41,25 @@
   標準入力に Enter を送るまで待つので、FIFO をつないで背景で動かし、URL を使用者に渡す。
 - 承認した直後の 1 回目は `mount failed` になった。同じセッションでもう一度 `drivemount` すると通った（n=1）。
 - Drive for desktop のアップロードには時間がかかる（2.29 GB で約 25 分）。Colab から見えるファイル数がそろってから SHA256 を取る。
+
+## 追加: `runs/` の 2 件（2026-12-07）
+
+使用者の指示（容量削減）。どちらもフォルダをまるごと圧縮した（損失なし）。バッチの表は既にあり（`stats4mv/batch_tables.*`、
+`docs/validation/gpu/water60_100M/raw_compaction.json`）、どのテストもこの 2 件を読まない。
+
+| 対象（リポジトリからの相対パス、gitignore） | ファイル数 | 圧縮前 → 圧縮後 | Drive（gmail 側）`マイドライブ/chatcarlo_archive/archive/` |
+|---|---|---|---|
+| `runs/mv_water_4mv_20261024/entry`（4 MV の入口の計算、`bundle`・`results`） | 322 | 742 MB → 257 MB | `runs_mv_water_4mv_20261024_entry.tar.zst` |
+| `runs/diag_water_60kev_gpu/add50M_20261026`（60 keV の追加 5,000 万、`dose.npz`・`dose_100M.npz`） | 150 | 265 MB → 241 MB | `runs_diag_water_60kev_gpu_add50M_20261026.tar.zst` |
+
+- 各アーカイブに `.sha256`（全ファイル、親フォルダからの相対パス）と `.origin`（展開先の親フォルダ）を添えた。圧縮の後に展開して全件の
+  SHA256 が一致した。Drive の同期フォルダから読み出した MD5 も退避前の一覧
+  （`~/.cache/chatcarlo/archive/removed_exports_20261207/runs_drive_md5.txt`）と 6 件とも一致した。
+  Drive のサーバー側の大きさ（コネクタの `fileSize`）も 6 件とも手元とバイト単位で一致してから、元を `~/.Trash/runs_cold_originals_20261207/` へ移した
+  （展開して照合した写しは `~/.Trash/runs_pack_verify_20261207/`）。手元の写しは `~/.cache/chatcarlo/archive/runs_*`。
+- 戻し方: `zstd -dc <label>.tar.zst | tar -xf - -C "$(cat <label>.origin)"`、その親フォルダで `shasum -a 256 -c <label>.sha256`。
+
+| 戻す対象 | 戻すと動くもの |
+|---|---|
+| `runs_mv_water_4mv_20261024_entry` | `stats4mv/pool.py`（表を使わない元の集計。`mv_entry/96782f068a81` も要る）、4 MV の入口の結果の再解析 |
+| `runs_diag_water_60kev_gpu_add50M_20261026` | `docs/validation/gpu/water60_100M/` の `analyze.py`・`merge.py`、`docs/jsmp133/` の図を作るスクリプト（`60kev_100M`・`ocr60_full_range`・`supporting_data`・`ocr60_out_of_field_100M`。`dose_100M.npz` を読む） |
