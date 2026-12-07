@@ -53,7 +53,8 @@ cd "$(cat g5_a4.origin)" && shasum -a 256 -c <Drive のパス>/g5_a4.sha256
     単独では合格し、G5 だけの 2 回の通しでも合格。退避とは関係ない。
   - `prototypes/mv_electron/tests` は 1808 passed・17 skipped（skip は 12-05 と同じ既知のもの）。
 - **CLI の経路**: 移したフォルダを読む `a2_verdict.py`・`a2_oldnew.py`・`a1_g2vox.py` は、無いときに Drive の名前を出して止まるようにした
-  （`g5_cold.py`）。どのスクリプトも走らせてはいない。
+  （`g5_cold.py`）。フォルダが無い状態で走らせ、`a2_verdict.py`・`a2_oldnew.py` はすぐに Drive の名前を出して止まることを確かめた（12-07）。
+  `a1_g2vox.py` は参照を読む実行を走らせていない（`--help` だけ）。
 - 元は `~/.Trash/g5_cold_originals_20261207/` と `~/.Trash/g5_removed_exports_20261207/` にある。展開して照合した一時の写しは
   `~/.Trash/g5_pack_verify_*`。ゴミ箱を空にするのは使用者。手元の `~/.cache/chatcarlo/archive/g5_*` は Drive と同じものなので、
   空にした後で同じくゴミ箱へ移してよい。

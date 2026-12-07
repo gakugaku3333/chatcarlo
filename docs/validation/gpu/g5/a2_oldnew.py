@@ -8,6 +8,8 @@ import a2_judge as J
 from prototypes.mv_electron import analysis_p7 as p7
 from prototypes.mv_electron.gpu import p7_core
 ROOT=HERE.parents[3];ARCH=J.archive_dir();RUN=HERE/'a2_run';out={}
+from g5_cold import need
+col=need(Path.home()/'.cache/chatcarlo/g5/a2/gates/collected','g5_a2_gates')
 keep=[f'results/production_{c}/result.npz' for c in 'ABC'];tables={}
 with subprocess.Popen(['zstd','-dc',str(ARCH/'p7_results.tar.zst')],stdout=subprocess.PIPE) as z,tarfile.open(fileobj=z.stdout,mode='r|') as t:
     for m in t:
@@ -19,8 +21,6 @@ for c,old in tables.items():
     st=p7.compare(p7.dose(J.p7_expand(new,J.NS[c]),s),p7.dose(old,s),lock['Dref'],s)
     rows=[(j,x['delta'],x['SEM']) for j in ('J1','J2','J3') for x in st[j]]
     out[c]=dict(rows=rows,max_abs_z=max(abs(d/e) for _,d,e in rows),max_J12_percent=max(abs(d) for j,d,_ in rows if j!='J3'),max_J3_cm=max(abs(d) for j,d,_ in rows if j=='J3'))
-from g5_cold import need
-col=need(Path.home()/'.cache/chatcarlo/g5/a2/gates/collected','g5_a2_gates')
 for k in ('A','stack'):
     a=np.load(RUN/f'smoke_{k}.npz');b=np.load(col/f'smoke_{k}_t4.npz');s={}
     for f in ('field','bins'):
