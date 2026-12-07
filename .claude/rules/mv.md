@@ -17,6 +17,7 @@ are pending. Runtime reads the sealed external therapy bundle; no prototype impo
 `scoring: seed_ratio` routes to `chatcarlo/gpu/seed_entry.py` (G5 A2b, switched 2026-11-03; needs `--bundle`;
 scene `examples/therapy/prostate_seed_7field_g5_a2b.yaml`, 50 batches × 71429). The frozen P9c prototype entry
 and `examples/therapy/prostate_seed_7field.yaml` stay only as the comparison baseline.
+**Purpose of `seed_ratio` (user decision 2026-12-07, stated repeatedly):** it shows that ChatCarlo can run the seed case end to end (entry → result), not physics correctness. Do not propose a near-seed EGS5 comparison or a reference retake; just add "not compared with EGS5" when citing its numbers.
 Both entries require user approval of the 3D preview before run. G5's generation seal and receipt checks
 share `chatcarlo/gpu/contracts.py` with diagnostics; G4 approvals need regeneration.
 Do not copy private spectrum values into the repository. Export is validation-side only
