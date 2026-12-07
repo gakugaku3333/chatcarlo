@@ -63,3 +63,23 @@
 |---|---|
 | `runs_mv_water_4mv_20261024_entry` | `stats4mv/pool.py`（表を使わない元の集計。`mv_entry/96782f068a81` も要る）、4 MV の入口の結果の再解析 |
 | `runs_diag_water_60kev_gpu_add50M_20261026` | `docs/validation/gpu/water60_100M/` の `analyze.py`・`merge.py`、`docs/jsmp133/` の図を作るスクリプト（`60kev_100M`・`ocr60_full_range`・`supporting_data`・`ocr60_out_of_field_100M`。`dose_100M.npz` を読む） |
+
+## 追加: `p9c2/prod_prostate*`（2026-12-07）
+
+使用者の指示（容量削減）。保留の理由だった `seed_ratio` の参照の取り直しは 12-07 に不要と決まった。凍結の一覧（`p9a_data.protected_paths()`、
+`~/.cache/chatcarlo/p9a`・`p8e/materials`・`docs/validation/mv/p8*`）に `p9c2` は無い。退避したのは 6 本のチェックポイントだけで、
+`p9c2/export`（348 MB、旧 P9c の入口 `entry/seed_condition.py` の既定の束）・`build`・`local` は手元に残した。
+
+| 対象（`~/.cache/chatcarlo` からの相対パス） | ファイル数 | 圧縮前 → 圧縮後 | Drive（gmail 側）`マイドライブ/chatcarlo_archive/archive/` |
+|---|---|---|---|
+| `p9c2/prod_prostate{,2..6}`（P9c の 600 バッチ、`prostate.npz` など） | 58 | 4.1 GB → 3.8 GB | `p9c2_prod_prostate.tar.zst` |
+
+- `.sha256`（`~/.cache/chatcarlo` からの相対パス）と `.origin` を添えた。圧縮したものを流して読み、58 件の SHA256 が一致した
+  （macOS の属性ファイル `._*` 58 件も入っているが中身ではない）。同期フォルダの MD5 は `~/.cache/chatcarlo/archive/removed_exports_20261207_p9c2_md5.txt` と一致。
+- Drive のサーバー側の大きさ（コネクタの `fileSize`）が 3,800,240,930 バイトで一致してから、元の 6 本と手元の写しの `.tar.zst` を
+  `~/.Trash/p9c2_cold_originals_20261207/` へ移した。写しは Drive にだけある（`.sha256`・`.origin` は `~/.cache/chatcarlo/archive/` にも残した）。
+- 戻し方: `zstd -dc p9c2_prod_prostate.tar.zst | tar -xf - -C ~/.cache/chatcarlo`、そこで `shasum -a 256 -c p9c2_prod_prostate.sha256`。
+
+| 戻す対象 | 戻すと動くもの |
+|---|---|
+| `p9c2_prod_prostate` | `prototypes/mv_electron/p9c_figures/`（P9c の図）、G5 A2b の旧値（`a2b_run/reference.json`、`A2B_RUNBOOK.md`）、`docs/jsmp133` 抄録の距離の再計算 |
