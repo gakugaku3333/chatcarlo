@@ -28,6 +28,8 @@ exportはP9aの凍結済みファイルのSHA256を照合する。`seed_agti`の
 
 ## 2. 比較相手を固定する（計算前、Claudeが独立レビュー）
 
+`p9c2/prod_prostate*` は 2026-12-07 に Drive へ退避し手元には無い。使う前に [cold_storage/README.md](../../mv/cold_storage/README.md) の「追加: `p9c2/prod_prostate*`」の手順で戻す。
+
 ```bash
 .venv/bin/python docs/validation/gpu/g5/a2b_judge.py freeze \
   "$A2B_WORK/reference.json" \

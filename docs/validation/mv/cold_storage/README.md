@@ -78,6 +78,7 @@
   （macOS の属性ファイル `._*` 58 件も入っているが中身ではない）。同期フォルダの MD5 は `~/.cache/chatcarlo/archive/removed_exports_20261207_p9c2_md5.txt` と一致。
 - Drive のサーバー側の大きさ（コネクタの `fileSize`）が 3,800,240,930 バイトで一致してから、元の 6 本と手元の写しの `.tar.zst` を
   `~/.Trash/p9c2_cold_originals_20261207/` へ移した。写しは Drive にだけある（`.sha256`・`.origin` は `~/.cache/chatcarlo/archive/` にも残した）。
+- 注意（Mac で退避用の tar を作るとき）: macOS の `tar` は属性ファイル `._*` を一緒に入れる。今回は照合で 116 件になり手戻りが 1 回出た。次からは `COPYFILE_DISABLE=1 tar ...` で作る（n=1）。
 - 戻し方: `zstd -dc p9c2_prod_prostate.tar.zst | tar -xf - -C ~/.cache/chatcarlo`、そこで `shasum -a 256 -c p9c2_prod_prostate.sha256`。
 
 | 戻す対象 | 戻すと動くもの |

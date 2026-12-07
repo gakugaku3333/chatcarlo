@@ -44,7 +44,7 @@
 
 距離ごとの値は 58 本の平均（シードの長さの範囲）。距離ごとと 0.5 mm セルの SEM は、セルを独立とみなした値（セル間の相関は保存していないので小さめの可能性）。あり・なしの相関 0.99。
 図（git の外、`runs/prostate_seed_7field/`）: 最終 `*_600.png`（資料用は `p9c_seed_slab_top3_600.png`）、暫定 `*_400.png`、形状 `p9c_geometry.png`。シードなしの図にはシードを描かない（その計算ではシードの場所も水）。
-図と数値を作るスクリプト: [prototypes/mv_electron/p9c_figures/](../../../../prototypes/mv_electron/p9c_figures/README.md)（チェックポイントは `~/.cache/chatcarlo/p9c2/prod_prostate*/`）。
+図と数値を作るスクリプト: [prototypes/mv_electron/p9c_figures/](../../../../prototypes/mv_electron/p9c_figures/README.md)（チェックポイントは `~/.cache/chatcarlo/p9c2/prod_prostate*/`）（12-07 に Drive へ退避し手元には無い。戻し方は [cold_storage/README.md](../cold_storage/README.md) の「追加: `p9c2/prod_prostate*`」）。
 
 考察（判定とは別）: シードの表面から 1 mm 以内で線量が数 % 増え、2〜3 mm でほぼ戻る。銀を含むシードからの二次電子・後方散乱によると考えられる（未検証）。影は 7 門に分かれるので 1 本あたり 1〜2 門しか真後ろにならず、600 バッチでも 3 本中 1 本で 0.974 ± 0.010（2.5σ）が見える程度。
 

@@ -1,6 +1,6 @@
 # P9c の図と数値（前立腺の形の照射野、シード 58 本のあり／なし）
 
-チェックポイント（`~/.cache/chatcarlo/p9c2/prod_prostate*/prostate.npz`、git の外）から図と数値を作る。
+チェックポイント（`~/.cache/chatcarlo/p9c2/prod_prostate*/prostate.npz`、git の外）（12-07 に Drive へ退避し手元には無い。戻し方は [cold_storage/README.md](../../../docs/validation/mv/cold_storage/README.md) の「追加: `p9c2/prod_prostate*`」）から図と数値を作る。
 `combined.py` が選んだ計算のモーメントを足し合わせる（バッチの大きさが同じなので和で合算できる。各計算は 99 バッチ以上・0 から連番・種がすべて違うことを検査）。
 
 ```bash
