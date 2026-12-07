@@ -56,7 +56,7 @@
   SHA256 が一致した。Drive の同期フォルダから読み出した MD5 も退避前の一覧
   （`~/.cache/chatcarlo/archive/removed_exports_20261207/runs_drive_md5.txt`）と 6 件とも一致した。
   Drive のサーバー側の大きさ（コネクタの `fileSize`）も 6 件とも手元とバイト単位で一致してから、元を `~/.Trash/runs_cold_originals_20261207/` へ移した
-  （展開して照合した写しは `~/.Trash/runs_pack_verify_20261207/`）。手元の写しは `~/.cache/chatcarlo/archive/runs_*`。
+  （展開して照合した写しは `~/.Trash/runs_pack_verify_20261207/`）。手元の写し（`~/.cache/chatcarlo/archive/runs_*`）も 12-07 に消したので、写しは Drive にだけある。
 - 戻し方: `zstd -dc <label>.tar.zst | tar -xf - -C "$(cat <label>.origin)"`、その親フォルダで `shasum -a 256 -c <label>.sha256`。
 
 | 戻す対象 | 戻すと動くもの |

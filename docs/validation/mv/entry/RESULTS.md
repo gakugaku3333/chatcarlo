@@ -107,3 +107,5 @@
 - 乱数の変換 `Generator.uniform` の最後の桁の丸めが、Mac の NumPy 2.4 と Colab の NumPy で違い、平行ビーム・矩形・円錐の線源でソース位置の照合（診断領域の GPU の Colab 経路）が止まった。
   `chatcarlo/source.py` と `chatcarlo/gpu/source_host.py` を `下限 + (上限 − 下限) × 乱数` の明示の式に揃えた。本体の全エンジンの乱数が最後の桁で変わる（統計的には同じ）。全テスト合格。
 - 承認用 3D 表示にテンプレートの目印が残って描画が壊れていた（`entry/preview.py`）。修正と回帰テストを追加済み。
+
+- 2026-12-07: `runs/mv_water_4mv_20261024/entry` は圧縮して Drive へ移した（`requirements.md`・`scene.yaml` は手元）。戻し方は [cold_storage/README.md](../cold_storage/README.md) の「追加」。

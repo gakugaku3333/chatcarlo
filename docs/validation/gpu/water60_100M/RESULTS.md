@@ -113,3 +113,5 @@ PYTHONPATH=. .venv/bin/python docs/validation/gpu/water60_100M/compact_batches.p
 
 `build`は生データがあるときだけの抽出工程で、削除後は再実行できない。`verify`は保存表だけで実行できる。
 承認済みの当日runへGPUのrun/resumeを再投入すると原本を再計算して監査済みNPZを上書きし得るため、追加計算が必要な場合は別runフォルダを使う。
+
+- 2026-12-07: このフォルダ（`runs/diag_water_60kev_gpu/add50M_20261026`、`dose_100M.npz` を含む）は圧縮して Drive へ移した。戻し方は [cold_storage/README.md](../../mv/cold_storage/README.md) の「追加」。
