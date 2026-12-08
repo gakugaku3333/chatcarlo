@@ -22,7 +22,7 @@ CUDA の実ビルドと T4 の数値・時間は検証側（Claude）が実施�
 
 ## テストコマンドの結果
 
-すべて指定の `/Users/oishifamily/Projects/viveMonte/.venv/bin/python` を使用。
+すべてリポジトリの `.venv/bin/python` を使用。
 
 - `-m pytest tests/test_gpu_free_geometry.py -q` は 17 件合格。
 - `-m pytest tests/ -q` は、B0-8 で未配置の `docs/validation/mv/p1/data/estar_water.html` のため収集時に停止。同じ基準の一時コピーに既存の検証入力を揃えて再実行した。525 件合格後、`test_saved_gpu_regression` で展開が進まなくなった。必要な `p7_results.tar.zst` と `p8f.tar.zst` は Drive に実体のないプレースホルダーで、ローカルキャッシュにもなかった。この 1 件を `--deselect=tests/test_gpu_g5_a2_judge.py::test_saved_gpu_regression` で除外して再実行し、1,255 件合格。
