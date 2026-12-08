@@ -45,7 +45,7 @@
 ## 追加: `runs/` の 2 件（2026-12-07）
 
 使用者の指示（容量削減）。どちらもフォルダをまるごと圧縮した（損失なし）。バッチの表は既にあり（`stats4mv/batch_tables.*`、
-`docs/validation/gpu/water60_100M/raw_compaction.json`）、~~どのテストもこの 2 件を読まない。~~ **誤り（2026-12-08 に判明）**: `prototypes/mv_electron/tests/test_batch_tables.py` の `stats4mv` の 7 件が `runs/mv_water_4mv_20261024/entry/bundle/condition.json` を読み、退避の後はエラーになる。このテストは丸ごと退避したフォルダを `RETIRED` に登録すれば飛ばす作りだが、登録していなかった（テストのファイルは P9a の凍結の一覧に入るので未修正）。 **2026-12-08 に使用者の指示でこの 1 件だけ Drive から戻した**（Drive の MD5 3 件が上の記録と一致、展開後 322 件の SHA256 が一致）。`runs/mv_water_4mv_20261024/entry` は手元にもある。`test_batch_tables.py` はエラー 0（stats4mv は 4 件合格、`mv_entry/96782f068a81` 待ちの 7 件は従来どおり skip）。
+`docs/validation/gpu/water60_100M/raw_compaction.json`）、~~どのテストもこの 2 件を読まない。~~ **誤り（2026-12-08 に判明）**: `prototypes/mv_electron/tests/test_batch_tables.py` の `stats4mv` の 7 件が `runs/mv_water_4mv_20261024/entry/bundle/condition.json` を読み、退避の後はエラーになる。このテストは丸ごと退避したフォルダを `RETIRED` に登録すれば飛ばす作りだが、登録していなかった。12-08 にいったん Drive から戻した（MD5 3 件・展開後 322 件の SHA256 が一致）が、もう 1 本の GPU の計算 `mv_entry/96782f068a81` も退避済みで再計算に使えないため、使用者の指示で同日 `RETIRED` に `runs/mv_water_4mv_20261024/entry` を登録し、手元の写しは `~/.Trash/runs_mv_water_4mv_entry_restored_20261208/` へ移した（Drive の写しはそのまま）。`test_batch_tables.py` は 17 件合格・14 件 skip・エラー 0。当初「テストのファイルは P9a の凍結の一覧に入る」と書いたのも誤り：このファイルは 10-26 の作成で、P9a の凍結記録 `p9a/protected_start.json`（10-24）には無い。なお P9a の凍結照合（`p9a_data.verify_protected()`）は 12-08 時点で既に止まる。食い違いは `entry/cli.py`・`entry/scene.py`（10-26、P9c の入口）と、テストが一時パスで書き換える `p8g1/faults_gate0.json`・`p8g3/fault_observations.json`（11-06 に書き換え後の内容で commit）の 4 件で、今回の変更とは関係しない。
 
 | 対象（リポジトリからの相対パス、gitignore） | ファイル数 | 圧縮前 → 圧縮後 | Drive（gmail 側）`マイドライブ/chatcarlo_archive/archive/` |
 |---|---|---|---|

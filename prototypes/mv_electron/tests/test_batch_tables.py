@@ -22,7 +22,7 @@ STAGES = ('statsstack', 'stats4mv')
 MODES = [('statsstack', 'plain'), ('statsstack', 'orig'), ('statsstack', 'detail'),
          ('stats4mv', 'plain'), ('stats4mv', 'orig')]
 RETIRED = {'statsstack': [CACHE / 'statsstack/p8f', CACHE / 'p8g3/colab'],
-           'stats4mv': [CACHE / 'mv_entry/96782f068a81']}
+           'stats4mv': [CACHE / 'mv_entry/96782f068a81', ROOT / 'runs/mv_water_4mv_20261024/entry']}
 # These are stable identities/order, independent of the generated JSON.
 EXPECTED = {
     'statsstack': [('egs_0', 'egs_production', 60000000, 820001),
