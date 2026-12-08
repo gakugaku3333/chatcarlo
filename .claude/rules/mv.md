@@ -142,7 +142,7 @@ overwritten by later diagnostics.
 - `docs/validation/mv/p1,p1b,p1c,p1d/` are frozen by P1e/P1f (`p1e_common.targets()` hashes every file there): do not
   edit or add files in them. Put later notes in STATUS.md.
 - Finished-stage cache data: archive large run directories under `~/.cache/chatcarlo` with `scripts/archive_run.sh <dir>`
-  (lossless tar + zstd, every SHA256 checked after extraction, original moved to the Trash). What is archived and which
+  (lossless tar + zstd, every SHA256 checked after extraction, original moved to the Trash; since 2026-12-08 it refuses when any repository `.py`/`.sh`/`.json`/`.ipynb` names the directory -- check each reader, then rerun with `ARCHIVE_REFS_CHECKED=1`; use it for `runs/` too, never a hand-written tar). What is archived and which
   commands need extraction first (P2 input loads, `p6 analyse`, `run_p7 analyse`, pilot-lock checks) is listed in
   STATUS.md. Do not change `np.savez` in the shared saving helpers instead: P5-era frozen code uses them. A Drive-copied
   export bundle may be moved to the Trash after its manifest hashes are checked against the Drive copy.
@@ -187,4 +187,4 @@ overwritten by later diagnostics.
 - Colab launchers: before writing one, copy the rules in `docs/lessons_learned.md` "Colab の起動役の決まり" (time limits on every
   call, retries on CLI errors, a separate stall watcher, completion marker files, one tar for results, retryable measurement units).
 - After `pytest prototypes/mv_electron/tests`, run `git status --short docs/validation/mv`: the suite rewrites
-  `p8g1/faults_gate0.json` and `p8g3/fault_observations.json` with temp paths. Restore them before committing or checking freezes.
+  `p8g1/faults_gate0.json` and `p8g3/fault_observations.json` with temp paths. Restore them with `git checkout --` before committing (the committed copy matches the P9a freeze record `p9a/protected_start.json` again since 2026-12-08; commit 689a8af had committed a rewritten copy).

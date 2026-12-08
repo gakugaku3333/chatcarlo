@@ -1490,6 +1490,9 @@ Codexの詳細レビューの指摘を、計画の末尾の「詳細レビュー
 
 **再発（2026-11-03、A4u のディスク整理、n=2。前半だけ実行して後半を省略した形）**: 凍結の一覧の `grep` は実行し、`p8a/fluorescence/` の `gsdist.dat`・`pgs5job.GSlst` 12 件（1.32 GiB）が `docs/validation/mv/p9a/protected_start.json` に載っているのを見つけて残した（ここは効いた）。しかし**移した状態で全テストを通す手順を省き**、G5 指定群（224 件）だけで「参照の切れたものはない」と報告した。実際には `p8g2/export` を `tests/test_gpu_g5_a2_bundle.py::test_real_roundtrip` が読んでいて（A4u の fixture 経由）落ち、戻して復旧した。さらに `p7/work/export` は `run_p7.py:269,328`（`analyse`・`check_bundle_import`）が読むのに、pytest では踏まないので気づかず、ゴミ箱が空になって不可逆に消えた（SHA 一覧を `archive/removed_exports_20261103/` に残していたので `run_p7 export` で作り直した）。**追加の How to apply**: 「消してよい分類」に入っていることを根拠にしない。移した状態で (1) `tests/` 全体、(2) `prototypes/mv_electron/tests`、(3) **pytest が踏まない CLI の経路**（`run_p7 analyse`・`p8f analyse`・`p6 analyse`・pilot lock の照合）まで通してから、ユーザーにゴミ箱を空にしてもらう。この順序は `.claude/rules/mv.md` の Stage-close data review に書いた。
 
+**再発（2026-12-07、容量削減で `runs/mv_water_4mv_20261024/entry` を Drive へ退避、n=3）**: 12-05 の教訓「移す前にパスを grep する」も、移した状態で試作のテストを全部流す手順も省き、記録に「どのテストも読まない」と書いた。実際は `prototypes/mv_electron/tests/test_batch_tables.py` の 7 件がエラーになり、12-08 に見つかった（`RETIRED` に登録して解消）。**文章の決まりでは 3 回とも守られなかったので、12-08 に `scripts/archive_run.sh` へ強制を入れた**: リポジトリの `.py`・`.sh`・`.json`・`.ipynb` がフォルダーのパスを含むと止まり、読み手を確かめた後に `ARCHIVE_REFS_CHECKED=1` で通す（12-07 の条件で 3 件を挙げて止まることを確認）。退避は手で `tar` を書かず、このスクリプトを通す。
+同じ日のもう 1 つの誤り（n=1）: 「このテストは P9a の凍結の一覧に入る」と説明したが、凍結の照合が使うのは 10-24 に保存した `docs/validation/mv/p9a/protected_start.json` で、10-26 に作られたこのテストは入っていなかった。`p9a_data.protected_paths()` は今あるファイルから一覧を作り直す関数で、照合の対象ではない。**凍結されているかは、保存された記録の JSON を開いて確かめる。**
+
 ## 2026-12-06: Codex の sandbox は Drive の保存アーカイブを読めず、通るテストが失敗に見える（n=1）
 
 <!-- impact: 軽微 / seen: 2026-12-06 / scene: Codex の実装報告に、Drive に移したデータを読むテストの失敗が含まれていたとき / enforced: なし -->
@@ -1749,7 +1752,7 @@ P8e の試作の本計算（約 3 時間の見込み）を夜に流したとこ�
   報告では Drive のキャッシュが原因と**測らずに**書いていた。
 - **How to apply（5 回目で足した分）**: 全テストの後は `pytest-of-*` をゴミ箱へ移してから空きを測る。空きの変化の原因は、`du` で測ってから書く。
 
-## 2026-12-05: フォルダーを Drive へ移す前に、そのパスを読むコードを grep する（n=1）
+## 2026-12-05: フォルダーを Drive へ移す前に、そのパスを読むコードを grep する（n=2、12-07 に再発。12-08 から `scripts/archive_run.sh` が強制）
 
 - **結論**: 11-23 に `~/.cache/chatcarlo/archive/` を Drive へ移したとき、「残す」一覧とは照合したが、パスを直接読むコードは調べなかった。
   `tests/test_gpu_g5_a2_judge.py::test_saved_gpu_regression` が 12-05 まで黙って落ちる状態になっていた（`a2_judge.saved_regression()` の既定の場所）。
