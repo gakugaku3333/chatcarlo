@@ -81,3 +81,4 @@ docs/jsmp133/supporting_data/*
 
 # Git管理領域を肥大化させる計算出力はローカルで保全する
 /data/
+docs/ai/plans/*/logs/
