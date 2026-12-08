@@ -45,7 +45,7 @@
 ## 追加: `runs/` の 2 件（2026-12-07）
 
 使用者の指示（容量削減）。どちらもフォルダをまるごと圧縮した（損失なし）。バッチの表は既にあり（`stats4mv/batch_tables.*`、
-`docs/validation/gpu/water60_100M/raw_compaction.json`）、~~どのテストもこの 2 件を読まない。~~ **誤り（2026-12-08 に判明）**: `prototypes/mv_electron/tests/test_batch_tables.py` の `stats4mv` の 7 件が `runs/mv_water_4mv_20261024/entry/bundle/condition.json` を読み、退避の後はエラーになる。このテストは丸ごと退避したフォルダを `RETIRED` に登録すれば飛ばす作りだが、登録していなかった（テストのファイルは P9a の凍結の一覧に入るので未修正）。
+`docs/validation/gpu/water60_100M/raw_compaction.json`）、~~どのテストもこの 2 件を読まない。~~ **誤り（2026-12-08 に判明）**: `prototypes/mv_electron/tests/test_batch_tables.py` の `stats4mv` の 7 件が `runs/mv_water_4mv_20261024/entry/bundle/condition.json` を読み、退避の後はエラーになる。このテストは丸ごと退避したフォルダを `RETIRED` に登録すれば飛ばす作りだが、登録していなかった（テストのファイルは P9a の凍結の一覧に入るので未修正）。 **2026-12-08 に使用者の指示でこの 1 件だけ Drive から戻した**（Drive の MD5 3 件が上の記録と一致、展開後 322 件の SHA256 が一致）。`runs/mv_water_4mv_20261024/entry` は手元にもある。`test_batch_tables.py` はエラー 0（stats4mv は 4 件合格、`mv_entry/96782f068a81` 待ちの 7 件は従来どおり skip）。
 
 | 対象（リポジトリからの相対パス、gitignore） | ファイル数 | 圧縮前 → 圧縮後 | Drive（gmail 側）`マイドライブ/chatcarlo_archive/archive/` |
 |---|---|---|---|
