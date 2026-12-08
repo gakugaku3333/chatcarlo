@@ -1,0 +1,12 @@
+{
+  "stage_sha256": "fbf8004e09391af2bafb6466a891700d29fc1fe08de42dbaaa166111dbe0775a",
+  "status": 0,
+  "job": "p7",
+  "phase": "main",
+  "seconds": 738.193391153,
+  "outputs": {
+    "batches.json": "eaed0c93dfa0e0aed17fa867d65547f5c61788149427b87ca0333573c6614bd4",
+    "scores.npz": "51770cddcd3c950924ca2166e72351d57dcbf262edc78c99ec1fdbf8600244db",
+    "worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 phase: 開発中
-next: 入口の統一 B0 完了（12-09、自由な形の幾何で電子を運ぶ核 chatcarlo/gpu/free/、安全距離の方式）。次は B1（P7 との線量分布の統計の照合、1 cm bin を結果を見る前に登録）の計画
+next: 入口の統一 B1 完了（12-09、自由な形の幾何の核が P7 C・60 keV PDD で EGS5 と、混合の幾何で CPU 双子と T4 が一致）。次は B2（CLI・YAML の受け付けと dose.npz・Gy の換算）の計画
 blocker:
 updated: 2026-12-09
 ---

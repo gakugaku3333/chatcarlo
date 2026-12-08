@@ -1,0 +1,12 @@
+{
+  "stage_sha256": "fbf8004e09391af2bafb6466a891700d29fc1fe08de42dbaaa166111dbe0775a",
+  "status": 0,
+  "job": "axis_60",
+  "phase": "main",
+  "seconds": 143.95860496099976,
+  "outputs": {
+    "batches.json": "67d597c1c64515cbc97a9b1df1982c0d9c966a1a9980f5e0f8008754651ee786",
+    "scores.npz": "573fa678cc059b6868809ab8e073cc426f7c276b852accf1f07fd95e163b43af",
+    "worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

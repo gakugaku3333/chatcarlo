@@ -1,0 +1,2232 @@
+{
+  "condition": {
+    "job": "mixed_60_cpu",
+    "phase": "main",
+    "backend": "cpu",
+    "N": 10000000,
+    "batches": 100,
+    "seed": 2026120905,
+    "method": 2,
+    "geometry": {
+      "grid": [
+        -15.0,
+        -15.0,
+        0.0,
+        0.5,
+        60.0,
+        60.0,
+        80.0
+      ],
+      "solids": [
+        [
+          0.0,
+          0.0,
+          20.0,
+          30.0,
+          30.0,
+          20.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0,
+          20.0,
+          3.0,
+          3.0,
+          10.0,
+          1.0,
+          2.0,
+          2.0
+        ],
+        [
+          -4.0,
+          0.0,
+          22.0,
+          5.0,
+          5.0,
+          5.0,
+          2.0,
+          2.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.0,
+          5.0,
+          5.0,
+          2.0,
+          0.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "source": [
+        0.0,
+        0.0,
+        140.0,
+        -1.0,
+        5.0,
+        5.0,
+        100.0
+      ],
+      "density": [
+        1.0,
+        0.26,
+        1.85,
+        0.0
+      ],
+      "background": 0
+    },
+    "native_source_sha256": "15e183dec5b1797388f0e230093c339c7a12d4356ef674806bf15425561842df",
+    "spectrum_sha256": "9040f6f268d76a0f3c5ae3f6ba6e94a7407a3728c5d3441a8e6575993f84818d",
+    "bundle_manifest_sha256": "20f3e7620125085f3bf54e67a22b4a390556851c81af74d761280d961ccb9e55",
+    "physics_set": {
+      "name": "chatcarlo-photon-electron-v1",
+      "specialization": "electron-transport",
+      "id": 2,
+      "tag": 6882153074982124678
+    },
+    "mask_registration": {
+      "R3": {
+        "cells": 4408,
+        "sha256": "b11e48a0c2302c9ae6290689451c80ebacf2a6dd9ebe812654e0cfb06a280889"
+      },
+      "R4": {
+        "cells": 4152,
+        "sha256": "22a14e343f52275b1a0b141ec3c3ae37d6f467e5edc343363ac68581b2dc8216"
+      },
+      "R5": {
+        "cells": 72,
+        "sha256": "7acb376ed5c5d7a958ce46b2fb41ff9bcc3f51fbd0106e1ad4ceaabadaa31021"
+      },
+      "R6": {
+        "cells": 38914,
+        "sha256": "2faea26776d78780e9522ad245f21cc53295cf637410fb4793adfe9c78c1d07d"
+      },
+      "R7": {
+        "cells": 240454,
+        "sha256": "54950cc1fd14635f780851a35be4eb18a69b83715e5eb7c7f597149a9d9cfba3"
+      },
+      "R8": {
+        "cells": 2560,
+        "sha256": "df37e64c281a5102a79873c9d7a39194d410ff99570f6019b4e18011b47d84f5"
+      },
+      "R9": {
+        "cells": 2268,
+        "sha256": "1156993c96388b54b989307345c251867c72efc1b3a8d625949a4ccf72c5a1ce"
+      }
+    }
+  },
+  "batches": [
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 0,
+        "start": 0,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 701,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4150.849425009286,
+        "outside_MeV": 341.4435808173595,
+        "deposited_MeV": 4492.293005826646
+      },
+      "arrays": {
+        "regions": "6407548e6a2adf03c36466e6751704b4ef6c7b5683157128064333850e4d222f"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 1,
+        "start": 100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 712,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4169.509578526038,
+        "outside_MeV": 336.66435563441235,
+        "deposited_MeV": 4506.17393416045
+      },
+      "arrays": {
+        "regions": "aa5155fbae4fdbe0b31cf2e28def0bb114e243697f425bca7227de721312b6e1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 2,
+        "start": 200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 645,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4151.485820034364,
+        "outside_MeV": 335.59384928630675,
+        "deposited_MeV": 4487.07966932067
+      },
+      "arrays": {
+        "regions": "48605448f24227d800e6dc383a1db1ba1397f42077f33706fc4cb36107ae0ffb"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 3,
+        "start": 300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 688,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4167.203273632985,
+        "outside_MeV": 325.1911289520584,
+        "deposited_MeV": 4492.394402585043
+      },
+      "arrays": {
+        "regions": "18b52261c9f30f562bb4c8dbe1cf2a672a763fbc6d849056b479bfab00df0ea6"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 4,
+        "start": 400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 666,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4176.256022314803,
+        "outside_MeV": 332.77884466371916,
+        "deposited_MeV": 4509.034866978523
+      },
+      "arrays": {
+        "regions": "c08432ba38ec8b7fce4abae56c79b75d30b08ee5684c85e86913c3bab14d4f08"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 5,
+        "start": 500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 684,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4171.080731247033,
+        "outside_MeV": 333.46123383081607,
+        "deposited_MeV": 4504.54196507785
+      },
+      "arrays": {
+        "regions": "d3cc1addaff29692e50f6e72b4ee1bb2e87a2d57d8cb6c0412d26894d8923d57"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 6,
+        "start": 600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 673,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4172.513184076082,
+        "outside_MeV": 336.7482385062445,
+        "deposited_MeV": 4509.261422582327
+      },
+      "arrays": {
+        "regions": "7d2a6ed7983e29d627bda6f4496a8de2cd3f77b191f085f45f7fcdcaafe29b52"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 7,
+        "start": 700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 667,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4160.4193736071375,
+        "outside_MeV": 338.11261887636,
+        "deposited_MeV": 4498.531992483497
+      },
+      "arrays": {
+        "regions": "2c9e5fdddff6e9e1e00c3a6d9a8283ded05262642f3615c6af7fdbf74d4917f1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 8,
+        "start": 800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 665,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4170.117685783159,
+        "outside_MeV": 336.0344573473413,
+        "deposited_MeV": 4506.152143130501
+      },
+      "arrays": {
+        "regions": "43bb74e3be31362e6e917c6d6a9ed422fff2fe688efb12c32ba7b74b32a0bd9f"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 9,
+        "start": 900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 672,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4157.149407694764,
+        "outside_MeV": 329.0312200951743,
+        "deposited_MeV": 4486.180627789938
+      },
+      "arrays": {
+        "regions": "8feb3d11e64c67ee0c714bf45d62785e0e13e5ca6e48832a707246787a80afc0"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 10,
+        "start": 1000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 729,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4164.4267185535955,
+        "outside_MeV": 332.57476429360395,
+        "deposited_MeV": 4497.0014828472
+      },
+      "arrays": {
+        "regions": "da8397772c715fc7c31fd7d028aeb436fe153e16ebdc4f5a2f7122f6b25eb964"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 11,
+        "start": 1100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 715,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4165.359882046907,
+        "outside_MeV": 331.9972698071544,
+        "deposited_MeV": 4497.357151854061
+      },
+      "arrays": {
+        "regions": "24a2057c0b7e42110bbb114713a0c01f65d3e08f59693a97e4831a09fd4fb414"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 12,
+        "start": 1200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 655,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4168.127638195476,
+        "outside_MeV": 336.9447414178022,
+        "deposited_MeV": 4505.072379613278
+      },
+      "arrays": {
+        "regions": "b8a10678bb1ca1f7a7c58c317e26988e9beef577b1be92d02532792171b0d2e2"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 13,
+        "start": 1300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 718,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4157.836704149032,
+        "outside_MeV": 338.71138732427227,
+        "deposited_MeV": 4496.548091473303
+      },
+      "arrays": {
+        "regions": "2dd30e0809533d76f7bff4d8cc302095b9a97fc4376131dc700038a08de85855"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 14,
+        "start": 1400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 666,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4160.505412593912,
+        "outside_MeV": 333.53004681875893,
+        "deposited_MeV": 4494.035459412671
+      },
+      "arrays": {
+        "regions": "3bcd3e82e1f6f4bb98df3b953288f2f383e367766fe95b9c8cce05391e60b7a1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 15,
+        "start": 1500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 664,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4165.94592291374,
+        "outside_MeV": 331.591637427233,
+        "deposited_MeV": 4497.537560340973
+      },
+      "arrays": {
+        "regions": "9e5c5ccb5ea3365b0134e50cd7963f778a4c03d81a82da66e7274fbc49273183"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 16,
+        "start": 1600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 634,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4169.490541304276,
+        "outside_MeV": 338.1349689013659,
+        "deposited_MeV": 4507.625510205642
+      },
+      "arrays": {
+        "regions": "9b3024409dbfadf444786960d091d1f73ed1204dcc3f2470a85548f593007507"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 17,
+        "start": 1700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 681,
+        "max_residual_MeV": 1.1796119636642288e-16,
+        "grid_MeV": 4171.993305783445,
+        "outside_MeV": 329.5455375540288,
+        "deposited_MeV": 4501.538843337474
+      },
+      "arrays": {
+        "regions": "6f1f8559b9f8bb6f80e4300879b8c341342815d270c5e9b795c54fa37a6decb5"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 18,
+        "start": 1800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 702,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4167.249008828614,
+        "outside_MeV": 336.5590876964619,
+        "deposited_MeV": 4503.808096525076
+      },
+      "arrays": {
+        "regions": "649cdf8a6d9b1bfc4cc9b606054b1746a8ac4665f4b5a3fe4c3e0a5fd3210cc0"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 19,
+        "start": 1900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 664,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4156.9625838654865,
+        "outside_MeV": 340.3304270822802,
+        "deposited_MeV": 4497.293010947767
+      },
+      "arrays": {
+        "regions": "aa22c0bd17dec49df21dc64bc05a4b310e353282fa606b219edead922be58e16"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 20,
+        "start": 2000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 652,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4158.611273049213,
+        "outside_MeV": 342.15589693132137,
+        "deposited_MeV": 4500.767169980534
+      },
+      "arrays": {
+        "regions": "b9ab5b7bc42eee6250ebaf417716584c9b6c01c62c7eec1b593231421f46e2b9"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 21,
+        "start": 2100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 682,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4170.263137290101,
+        "outside_MeV": 333.16942359520624,
+        "deposited_MeV": 4503.432560885308
+      },
+      "arrays": {
+        "regions": "3c5a23717d1609280b5490aa441835b33156ea257f5207be9c394a6622bc4014"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 22,
+        "start": 2200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 687,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4171.437207968292,
+        "outside_MeV": 328.81805337014407,
+        "deposited_MeV": 4500.255261338435
+      },
+      "arrays": {
+        "regions": "61ab5cf1d50d8ab6378e16f92072066707fd5df50b08cb41d2f4467159455768"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 23,
+        "start": 2300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 683,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4180.9577411721775,
+        "outside_MeV": 336.6515688809406,
+        "deposited_MeV": 4517.609310053118
+      },
+      "arrays": {
+        "regions": "a915614a899eca4bcbcc0f6fac174d7ab62e53a29f1039fec98db81a96a15aea"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 24,
+        "start": 2400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 690,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4174.5644369610345,
+        "outside_MeV": 335.62345542244657,
+        "deposited_MeV": 4510.18789238348
+      },
+      "arrays": {
+        "regions": "8546d1345aa477dd8eae7c26dc56a17fbb856cef8713d0b572fd244da4e5c569"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 25,
+        "start": 2500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 680,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4173.982888369861,
+        "outside_MeV": 329.3422633390793,
+        "deposited_MeV": 4503.32515170894
+      },
+      "arrays": {
+        "regions": "6799a24aa0d9f9a4dfd80ec653b7049a4d48a6b7937767e04ef4b316d7d494e8"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 26,
+        "start": 2600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 703,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4174.115448137385,
+        "outside_MeV": 335.8013405153006,
+        "deposited_MeV": 4509.916788652687
+      },
+      "arrays": {
+        "regions": "d0c52d3558c71e5dac2b5ba47a449277f8dd4c5a939a3a93c05aac22c0e552d0"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 27,
+        "start": 2700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 673,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4170.210600184324,
+        "outside_MeV": 336.3983558470029,
+        "deposited_MeV": 4506.608956031327
+      },
+      "arrays": {
+        "regions": "691f1618dbe72d3363d3de7d82645c85a775e55144beb80c9d91a1df94249c17"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 28,
+        "start": 2800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 661,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4173.296024296791,
+        "outside_MeV": 336.5501315603672,
+        "deposited_MeV": 4509.846155857158
+      },
+      "arrays": {
+        "regions": "4882483eb816273ac057058ac5f831be75453abab93006320c50b21d401ad487"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 29,
+        "start": 2900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 680,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4185.673965392962,
+        "outside_MeV": 329.3417158386347,
+        "deposited_MeV": 4515.015681231596
+      },
+      "arrays": {
+        "regions": "e5b37d3ed8db9d0ceee60c762c380b471e2013286ebfefb8bfcb29bc0b60b7c5"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 30,
+        "start": 3000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 668,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4173.387300505328,
+        "outside_MeV": 335.54666201648416,
+        "deposited_MeV": 4508.933962521813
+      },
+      "arrays": {
+        "regions": "48fd29c381705f204f758b5be44151a61f8902346f04043ce0413a0e750aa90d"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 31,
+        "start": 3100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 692,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4180.387839753987,
+        "outside_MeV": 336.39882837576477,
+        "deposited_MeV": 4516.786668129751
+      },
+      "arrays": {
+        "regions": "af14ed1749566514e91eccaee66a538a14cbc7cde0c5786047a95bbda3a07024"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 32,
+        "start": 3200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 718,
+        "max_residual_MeV": 1.1102230246251565e-16,
+        "grid_MeV": 4158.922766278829,
+        "outside_MeV": 335.2031616744378,
+        "deposited_MeV": 4494.125927953268
+      },
+      "arrays": {
+        "regions": "09323906f7f3a9fe7b34e491b968291f1f43d5627eb0d3a8876a313edc33b6ac"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 33,
+        "start": 3300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 698,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4157.34952933859,
+        "outside_MeV": 332.4159878468057,
+        "deposited_MeV": 4489.765517185397
+      },
+      "arrays": {
+        "regions": "94edeaf1f5b64c0dc97ce98502697634fbba5fc0f74bf5ff39e59ca511dd6672"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 34,
+        "start": 3400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 625,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4170.31131951239,
+        "outside_MeV": 336.4192874708056,
+        "deposited_MeV": 4506.730606983195
+      },
+      "arrays": {
+        "regions": "349c570489f33dfe7d2f4b0a839fa30c6f5ef96fd8dfd145e9396a4e7ddfa993"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 35,
+        "start": 3500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 691,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4155.035648319979,
+        "outside_MeV": 331.4275464820246,
+        "deposited_MeV": 4486.463194802003
+      },
+      "arrays": {
+        "regions": "710dc6b36bbfeffd76b712eb0892b4972534630214828fbb453734c2901e679d"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 36,
+        "start": 3600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 685,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4171.339946137026,
+        "outside_MeV": 339.4665517423483,
+        "deposited_MeV": 4510.806497879375
+      },
+      "arrays": {
+        "regions": "2e8534b1f195c8a2a163b9aeef26b9dbb95ed53276d164a2570eb5ad02af6a42"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 37,
+        "start": 3700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 674,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4158.237284008745,
+        "outside_MeV": 337.96429443572015,
+        "deposited_MeV": 4496.201578444466
+      },
+      "arrays": {
+        "regions": "40d7988cf0d7e62e905f8abf438b9b1b39698ce1e8fb1ea970849afd3c1384a6"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 38,
+        "start": 3800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 702,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4178.193144646577,
+        "outside_MeV": 335.0865568824728,
+        "deposited_MeV": 4513.27970152905
+      },
+      "arrays": {
+        "regions": "0fbea13671ff1370e9380a3cabc5a5b6e684565982062d1ec4e414f5fce5eb93"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 39,
+        "start": 3900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 694,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4170.136904495535,
+        "outside_MeV": 332.91463100512243,
+        "deposited_MeV": 4503.051535500657
+      },
+      "arrays": {
+        "regions": "b4b7a443198e60e58e7fca7c03d7901e35748c8352ceb2f9013e8f87c9adb679"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 40,
+        "start": 4000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 665,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4166.8081468232085,
+        "outside_MeV": 340.1356653552484,
+        "deposited_MeV": 4506.943812178457
+      },
+      "arrays": {
+        "regions": "e3397ebca1d7301c2ffef3eaa1186ea1f061431c66375a3217729145980fdfeb"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 41,
+        "start": 4100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 682,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4177.558306580192,
+        "outside_MeV": 329.55584889896807,
+        "deposited_MeV": 4507.114155479159
+      },
+      "arrays": {
+        "regions": "8b96d4ffaec7deb45acdc4e01317b7b2d51cb86a8ebc7b19bba51b246ebb9776"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 42,
+        "start": 4200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 658,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4167.241901424692,
+        "outside_MeV": 327.76902108690024,
+        "deposited_MeV": 4495.010922511592
+      },
+      "arrays": {
+        "regions": "c6009ccaa9a730bc14a814794683f1e2f61175f176484996365f405ea505955e"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 43,
+        "start": 4300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 686,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4171.323340602248,
+        "outside_MeV": 329.3741071930271,
+        "deposited_MeV": 4500.697447795275
+      },
+      "arrays": {
+        "regions": "956ef40c99ba6f0584503a23b93cd8d1022a541a539f8de74d72d5ce352b81db"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 44,
+        "start": 4400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 663,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4172.609392796027,
+        "outside_MeV": 332.3750063505292,
+        "deposited_MeV": 4504.984399146557
+      },
+      "arrays": {
+        "regions": "22aa8ec54a372dd9fc79cbae8380186d456fa7a519f0af914c9a1d601c1444a8"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 45,
+        "start": 4500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 652,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4165.030569759048,
+        "outside_MeV": 330.1522531339257,
+        "deposited_MeV": 4495.1828228929735
+      },
+      "arrays": {
+        "regions": "e3f43dc9c84b2ad08ba1858938f2b74c7f12dfce4e66d64e5d62239a6f414ab3"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 46,
+        "start": 4600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 689,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4166.797779978577,
+        "outside_MeV": 332.35224035732375,
+        "deposited_MeV": 4499.150020335901
+      },
+      "arrays": {
+        "regions": "08c4df338259d0cda47a341b55ab063abe56e74cc61b9fc50ddfc15ab5373a69"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 47,
+        "start": 4700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 690,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4168.912214863884,
+        "outside_MeV": 337.0884434047418,
+        "deposited_MeV": 4506.0006582686265
+      },
+      "arrays": {
+        "regions": "94a8839ea45572caa4a2d64aef00ab19a3ba728beb6c7300c967c45de4840fac"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 48,
+        "start": 4800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 733,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4168.238342035906,
+        "outside_MeV": 336.18115667037966,
+        "deposited_MeV": 4504.4194987062865
+      },
+      "arrays": {
+        "regions": "26351466df8ace77a4f01a69142a626c4365c365e95e55146712c282b5dbdab0"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 49,
+        "start": 4900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 669,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4178.160267568195,
+        "outside_MeV": 334.7261608262819,
+        "deposited_MeV": 4512.886428394478
+      },
+      "arrays": {
+        "regions": "631c5f718b33edfe04af44c04371cc05a90a8d218810bb11bb720dd8f6656552"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 50,
+        "start": 5000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 693,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4153.850726736614,
+        "outside_MeV": 336.81409389719613,
+        "deposited_MeV": 4490.66482063381
+      },
+      "arrays": {
+        "regions": "e8c780e44aad8bf702e0501dd3babc3c55c1f7f9a48bbfa0dc1df5b4d1ac2eda"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 51,
+        "start": 5100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 711,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4165.0638912899085,
+        "outside_MeV": 330.8915892667835,
+        "deposited_MeV": 4495.955480556692
+      },
+      "arrays": {
+        "regions": "7a9b9085eaa6144ed24410094a32b665f430a9c0bc3cf9af896f9b3a2aeac1b4"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 52,
+        "start": 5200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 652,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4161.100637609704,
+        "outside_MeV": 336.62414589412816,
+        "deposited_MeV": 4497.724783503832
+      },
+      "arrays": {
+        "regions": "b1fcbd3b47c33758307dc9e9e73ca914f99ad88c598fc04ffc1a8f14355f2f4e"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 53,
+        "start": 5300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 628,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4176.383627980437,
+        "outside_MeV": 337.6097729804718,
+        "deposited_MeV": 4513.99340096091
+      },
+      "arrays": {
+        "regions": "2bd0a5207288250e87278f843391adde3c044ab849b6fe2e7076075a05cae1cb"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 54,
+        "start": 5400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 669,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4172.96298993896,
+        "outside_MeV": 335.60034321856324,
+        "deposited_MeV": 4508.563333157524
+      },
+      "arrays": {
+        "regions": "d630bc67cf69c4a98418b72d84cd4d79a535aaf11ef929a4d09651b1181c0dd2"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 55,
+        "start": 5500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 738,
+        "max_residual_MeV": 1.1102230246251565e-16,
+        "grid_MeV": 4157.320332470441,
+        "outside_MeV": 343.9690137531709,
+        "deposited_MeV": 4501.2893462236125
+      },
+      "arrays": {
+        "regions": "374eaaefe2609f2d26d67baf6370f6508e84b1a071f8349ed5edf85dd4cdcb94"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 56,
+        "start": 5600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 717,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4174.460048149282,
+        "outside_MeV": 337.7950915242927,
+        "deposited_MeV": 4512.255139673574
+      },
+      "arrays": {
+        "regions": "d67bc6276391e3af47f2ec26e4f2ab04384b8d3ad95a8d89be2c0e14afae7923"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 57,
+        "start": 5700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 666,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4158.109929300356,
+        "outside_MeV": 339.40106889594097,
+        "deposited_MeV": 4497.510998196296
+      },
+      "arrays": {
+        "regions": "20429795a00865c92ab303508030a1eb2a2881993456919801752daf91da3708"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 58,
+        "start": 5800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 655,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4169.7433503741195,
+        "outside_MeV": 330.7652981364666,
+        "deposited_MeV": 4500.508648510586
+      },
+      "arrays": {
+        "regions": "719dccda5f174cc55023440b9341f7f8841e3e83e54cd09cfb397f8053f94157"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 59,
+        "start": 5900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 654,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4176.5295106140675,
+        "outside_MeV": 332.17891091137017,
+        "deposited_MeV": 4508.708421525438
+      },
+      "arrays": {
+        "regions": "779b405cb0e3e1982084655b6cc7f5525815dc868b1372e8d6719de77f4708ec"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 60,
+        "start": 6000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 673,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4156.636084082874,
+        "outside_MeV": 334.93119047479485,
+        "deposited_MeV": 4491.5672745576685
+      },
+      "arrays": {
+        "regions": "ceb67202fc2fbdc0808c3740566f55e110e5d12a3a33370a38c341d109dfc4ce"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 61,
+        "start": 6100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 689,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4159.04618977043,
+        "outside_MeV": 340.04930102096523,
+        "deposited_MeV": 4499.095490791395
+      },
+      "arrays": {
+        "regions": "51c91edf6f7a0ca55aaff57ddaaf97959770832de19ef48a82a57f557d57e80a"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 62,
+        "start": 6200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 665,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4166.811160993561,
+        "outside_MeV": 332.2387084299843,
+        "deposited_MeV": 4499.049869423545
+      },
+      "arrays": {
+        "regions": "20a8f1b0ddf52eba22cd76913a0898c446ed66a3bce01045e55757d92e9bfe48"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 63,
+        "start": 6300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 724,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4168.330877791515,
+        "outside_MeV": 337.59606752848276,
+        "deposited_MeV": 4505.926945319998
+      },
+      "arrays": {
+        "regions": "e1c4b2793e5630bcbb53733b4dbeaf39dd40b24c7cdd2cd2d7ffc6ff766550d1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 64,
+        "start": 6400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 637,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4172.097269968996,
+        "outside_MeV": 335.1314691759747,
+        "deposited_MeV": 4507.228739144971
+      },
+      "arrays": {
+        "regions": "91f2cc99a3b7ab8ed0e00fad56f189026fd857c3c4ade8782256c90d66720a17"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 65,
+        "start": 6500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 710,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4174.745060322939,
+        "outside_MeV": 334.9037170897951,
+        "deposited_MeV": 4509.6487774127345
+      },
+      "arrays": {
+        "regions": "db155260443d977f84ae75b6adf4639c3f717f3ae7b9c3b5ffd4ee266aede9b4"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 66,
+        "start": 6600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 677,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4167.866127682888,
+        "outside_MeV": 336.581460071635,
+        "deposited_MeV": 4504.447587754523
+      },
+      "arrays": {
+        "regions": "2cc74866dbed627ca9b4c952d6771827283ed60f07a1ce9e8acfe91ed9d05f68"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 67,
+        "start": 6700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 713,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4156.573544533519,
+        "outside_MeV": 338.4357717201063,
+        "deposited_MeV": 4495.009316253625
+      },
+      "arrays": {
+        "regions": "a36e8da5acdf1ccbc9c5df81d2926f80b50656d34521d390834e8c46f6ad420c"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 68,
+        "start": 6800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 729,
+        "max_residual_MeV": 8.326672684688674e-17,
+        "grid_MeV": 4153.056052827651,
+        "outside_MeV": 332.7014977562877,
+        "deposited_MeV": 4485.7575505839395
+      },
+      "arrays": {
+        "regions": "1ebb2cd26bbbfb8fc83885f63ddcfd97130e25f47aca58a771d179308fd59f57"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 69,
+        "start": 6900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 686,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4174.192980963273,
+        "outside_MeV": 334.79485238589405,
+        "deposited_MeV": 4508.987833349167
+      },
+      "arrays": {
+        "regions": "25d7798522ece0134cd8b57b21416b3b7087c13e9bf940f9883824dee10f1f4c"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 70,
+        "start": 7000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 673,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4167.022771884816,
+        "outside_MeV": 331.4903729447402,
+        "deposited_MeV": 4498.513144829556
+      },
+      "arrays": {
+        "regions": "ff50c3f77b8a34504338e5aa5833d5933453f5c982dc23c0878065ca9ff5229a"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 71,
+        "start": 7100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 719,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4171.656427928981,
+        "outside_MeV": 334.38232337653164,
+        "deposited_MeV": 4506.038751305513
+      },
+      "arrays": {
+        "regions": "33f20959d203cfcf65595f5e3bcd01603aef5ae87141d9366e5641b3e1e55c5a"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 72,
+        "start": 7200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 709,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4164.507336056318,
+        "outside_MeV": 336.1900285681153,
+        "deposited_MeV": 4500.697364624433
+      },
+      "arrays": {
+        "regions": "8569373ce1578123f774b0a7bbb8f0918ab431aeddd940c5c6dd3cea6fa20c29"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 73,
+        "start": 7300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 702,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4167.417424276442,
+        "outside_MeV": 340.66119192823373,
+        "deposited_MeV": 4508.078616204675
+      },
+      "arrays": {
+        "regions": "dd1f9fa6963ff4e5e13ecb19ee95bbd3154ec556ca1bdfeaadf6c32f6472bef5"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 74,
+        "start": 7400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 686,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4172.226350223576,
+        "outside_MeV": 332.23763265465095,
+        "deposited_MeV": 4504.463982878227
+      },
+      "arrays": {
+        "regions": "6314a8e43a27ffa5a89963fee1d51c16d86d6e65631a764fcbaa596a3624662d"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 75,
+        "start": 7500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 664,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4176.743871999934,
+        "outside_MeV": 333.8118312860846,
+        "deposited_MeV": 4510.555703286019
+      },
+      "arrays": {
+        "regions": "eae8a7d3259776fbc5dd8b80d11f5e8fe49014a26a3c998ad083f909457124ec"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 76,
+        "start": 7600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 710,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4166.842915183216,
+        "outside_MeV": 331.08958410443176,
+        "deposited_MeV": 4497.932499287648
+      },
+      "arrays": {
+        "regions": "2e4addcc3688a9a16407b914650208075cd4576930b4048912867b5881c28e4f"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 77,
+        "start": 7700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 701,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4167.54183440256,
+        "outside_MeV": 338.2075759066264,
+        "deposited_MeV": 4505.749410309187
+      },
+      "arrays": {
+        "regions": "c0b52d37b46ce320284b1731c99be78fdfcdd027f58a2dc9fb121d8b5da8c718"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 78,
+        "start": 7800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 664,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4152.401707366564,
+        "outside_MeV": 338.2197896343058,
+        "deposited_MeV": 4490.62149700087
+      },
+      "arrays": {
+        "regions": "e29cd5ab2075a76ba3d39a897377dcd5fbef9fa0409522f6a7c2918378317df1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 79,
+        "start": 7900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 668,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4172.38119731984,
+        "outside_MeV": 332.5922866450357,
+        "deposited_MeV": 4504.973483964875
+      },
+      "arrays": {
+        "regions": "728464ec6863dc24e39c9d3750e3605b177bae54c4c8c9abecdea95f62427639"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 80,
+        "start": 8000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 663,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4169.845039145591,
+        "outside_MeV": 331.63278629995375,
+        "deposited_MeV": 4501.477825445544
+      },
+      "arrays": {
+        "regions": "83c674b761e2f0aca96386b527291092ad6eea984e3224a12c77616a63064c88"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 81,
+        "start": 8100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 681,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4173.012734592406,
+        "outside_MeV": 340.7823385546545,
+        "deposited_MeV": 4513.79507314706
+      },
+      "arrays": {
+        "regions": "1fa7569848b803d90729335f79ea9f0512662df673f7bdfebfee06ad0e945628"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 82,
+        "start": 8200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 645,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4176.417436505422,
+        "outside_MeV": 337.4127617736989,
+        "deposited_MeV": 4513.83019827912
+      },
+      "arrays": {
+        "regions": "2dcd801860e794a8941a1e4c3be7a7c122e5f43797d748cb0f19134502b941b2"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 83,
+        "start": 8300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 669,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4158.447036442796,
+        "outside_MeV": 334.1606880917898,
+        "deposited_MeV": 4492.607724534586
+      },
+      "arrays": {
+        "regions": "8f752b5b74617d503a3f531fed2162606e52651b28935efdb2f072e0c78fa91d"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 84,
+        "start": 8400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 664,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4162.327497466733,
+        "outside_MeV": 329.3738074741418,
+        "deposited_MeV": 4491.701304940876
+      },
+      "arrays": {
+        "regions": "1056918c6768dcd374e32be56896bac54ff0a023b350420e26bc4a6644d2e7a7"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 85,
+        "start": 8500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 658,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4163.960094361959,
+        "outside_MeV": 340.074836758385,
+        "deposited_MeV": 4504.0349311203445
+      },
+      "arrays": {
+        "regions": "ae9e0016283607872ab7ade60659ad00cae9e504a821471abda00e4bd421954f"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 86,
+        "start": 8600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 695,
+        "max_residual_MeV": 1.1102230246251565e-16,
+        "grid_MeV": 4165.267033862336,
+        "outside_MeV": 336.4502725879382,
+        "deposited_MeV": 4501.717306450273
+      },
+      "arrays": {
+        "regions": "6b47826518f12986d4589b6112e62275ce788260fc0ca9a72850cb72526e5dc1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 87,
+        "start": 8700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 714,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4164.944485950817,
+        "outside_MeV": 330.89543393126996,
+        "deposited_MeV": 4495.839919882088
+      },
+      "arrays": {
+        "regions": "10893e7eccf27acbf45a743a3414865e3d6e43a2d55d7d524f5b31ac553f88bf"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 88,
+        "start": 8800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 701,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4160.04041802057,
+        "outside_MeV": 338.85231898505543,
+        "deposited_MeV": 4498.892737005625
+      },
+      "arrays": {
+        "regions": "6c9b3daf8c1319c68a024ca95c53987532f96603b2d0fc614156fb3a9eb7bfce"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 89,
+        "start": 8900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 685,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4164.511277128365,
+        "outside_MeV": 334.9054475094264,
+        "deposited_MeV": 4499.416724637791
+      },
+      "arrays": {
+        "regions": "970c460eb7ca9034daeb05d557e87734dfd8571a04f561e7d98115b78f1c4b87"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 90,
+        "start": 9000000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 708,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4160.377634119169,
+        "outside_MeV": 337.4585473054634,
+        "deposited_MeV": 4497.836181424633
+      },
+      "arrays": {
+        "regions": "253b73531287418e6a03a4ef49d528b2825ce95a90acad959554b13cd1466125"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 91,
+        "start": 9100000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 632,
+        "max_residual_MeV": 1.0408340855860843e-16,
+        "grid_MeV": 4164.784069444178,
+        "outside_MeV": 332.2684200884238,
+        "deposited_MeV": 4497.052489532603
+      },
+      "arrays": {
+        "regions": "7c14ff1a21784176acb5cafde2f94b2a152314cff52dd8d3126556c572afbdf1"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 92,
+        "start": 9200000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 716,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4159.060017629626,
+        "outside_MeV": 329.6160269788067,
+        "deposited_MeV": 4488.676044608432
+      },
+      "arrays": {
+        "regions": "7c2d315328acf49007c4951c85258ee6c3f7276488d4fe5a5312b2d6cf68a724"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 93,
+        "start": 9300000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 702,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4176.337941158858,
+        "outside_MeV": 332.82375596838006,
+        "deposited_MeV": 4509.161697127238
+      },
+      "arrays": {
+        "regions": "c7a1337df8ccfb55348090114fc563e9b6da1c8423c02ca028725fb647944981"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 94,
+        "start": 9400000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 687,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4165.461882061874,
+        "outside_MeV": 330.18877000224813,
+        "deposited_MeV": 4495.6506520641215
+      },
+      "arrays": {
+        "regions": "871f1db3684ad9067f54a0dc4afe00be9817b2d1803ca4d80a2fc06456f8d889"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 95,
+        "start": 9500000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 682,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4168.785612351849,
+        "outside_MeV": 336.7320870747016,
+        "deposited_MeV": 4505.51769942655
+      },
+      "arrays": {
+        "regions": "a81b9bd6f3c30e590390384eb4f88374cd2605700db9db6e5301bcf4454f9762"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 96,
+        "start": 9600000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 671,
+        "max_residual_MeV": 9.020562075079397e-17,
+        "grid_MeV": 4174.302428271205,
+        "outside_MeV": 330.6752605387768,
+        "deposited_MeV": 4504.977688809982
+      },
+      "arrays": {
+        "regions": "8fc4cd4587699c48a3d5733cf7861f03ff817b89a32c1b0d13ae4e90c3af5a5e"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 97,
+        "start": 9700000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 727,
+        "max_residual_MeV": 1.249000902703301e-16,
+        "grid_MeV": 4161.7753956952,
+        "outside_MeV": 333.90633618296306,
+        "deposited_MeV": 4495.681731878163
+      },
+      "arrays": {
+        "regions": "a1676300fda3ad68e2081ef0364aeac5d82ed947379a2340bea1f521b91d1bae"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 98,
+        "start": 9800000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 656,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4171.4991548865455,
+        "outside_MeV": 336.9663315161982,
+        "deposited_MeV": 4508.465486402743
+      },
+      "arrays": {
+        "regions": "248271f57b63613c62fcb4fd3efbb40798122d11d582aab4858e8fa1876eaae0"
+      }
+    },
+    {
+      "identity": {
+        "condition_sha256": "fa1ef4d5ad15778235e3ad5373308016841c90e9db99c8dad40c504f570fc731",
+        "batch": 99,
+        "start": 9900000,
+        "count": 100000,
+        "seed": 2026120905
+      },
+      "health": {
+        "unresolved": 0,
+        "abnormal": 0,
+        "side_exits": 688,
+        "max_residual_MeV": 9.71445146547012e-17,
+        "grid_MeV": 4159.484254995234,
+        "outside_MeV": 340.5275460173232,
+        "deposited_MeV": 4500.011801012557
+      },
+      "arrays": {
+        "regions": "264ed91bc931d401844d91d867a2c070d00ce0273c84edfe5fdd245d388385f6"
+      }
+    }
+  ],
+  "arrays": {
+    "regions": "b9f096f4be303befb492f10d6e9bc26fd135b730ce734522151ef0c758730604",
+    "sum": "e41e2242a2d936e8a85a2f116c4c26d26f88d3261116aad162a3af32a48972ba",
+    "sum2": "12faf41c28cc0e0cd6bd26a4f5bc6e8dee95e462f34b28e49e9c7a15ddbd63cd",
+    "contributing": "8b65b58b0da1a106cde11938ea66bce8e6694e939300116e92174bb6fe29faff"
+  },
+  "seconds": 235.1189173749881
+}
