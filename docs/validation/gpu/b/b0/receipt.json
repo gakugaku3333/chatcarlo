@@ -1,0 +1,10 @@
+{
+  "job_sha256": "ff186a8dadafaf6ef92cf86237784be534af015d417522ca217433436d07a83d",
+  "status": 0,
+  "outputs": {
+    "compile.json": "1d161f5d27c05e75443666d247d82a2a7180dc89d263f39ea1a41528b67391c7",
+    "comparison.json": "c934e4a5c54f90d601aec2f0f39b5e4efd0544b1a8c43b104fdcd7748d67b58c",
+    "worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing.json": "894f009ed864660627614accd0c0835d23264aeced4ceec64de7f944e748b341"
+  }
+}

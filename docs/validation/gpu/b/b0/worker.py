@@ -60,45 +60,62 @@ def differences(reference, candidate, total, relative):
                 failed_voxels=int(np.count_nonzero(~np.isfinite(delta) | (delta>tol))))
 
 
-def compare_grids(cpu, gpu, scene, grid, arrays, method, n):
-    right = gpu.run(scene, grid, arrays, n, method=method)
+RAYLEIGH = 14  # FREE_TRACE_PHOTON+4, the first event that may differ (plan: B0-5 amendment 2026-12-09)
+
+
+def rounding(cpu, gpu):
+    """Same kind, RNG count, energy class; position and direction within 1e-9 (amendment 2, 2026-12-09)."""
+    c, g = np.asarray(cpu), np.asarray(gpu)
+    if c[0] != g[0] or c[1] != g[1] or c[2] != g[2]:
+        return False
+    return bool(np.all(np.abs(c[3:]-g[3:]) <= 1e-9*np.maximum(1., np.abs(c[3:]))))
+
+
+def compare_grids(cpu, gpu, scene, grid, arrays, method, n, chunk=25):
+    """Compare full event traces history by history, then the grids of the identical histories.
+
+    The Rayleigh call in the shared physics passes two random draws as arguments of one call,
+    so host and NVRTC may evaluate them in different orders. A history may therefore differ
+    only from a Rayleigh event on; any other first difference fails the check.
+    """
     a, total, outside = np.zeros(grid.shape), 0., 0.
     same, failed, over = (np.zeros(n, dtype=bool) for _ in range(3))
-    for start in range(0, n, 16):
-        stop = min(start+16, n)
-        rows = slice(start, stop)
-        left = cpu.run(scene, grid, arrays, stop-start, method=method, individual=True, start=start)
-        counts = right['counts'][rows]
-        select = np.all(left['counts'][:, :2] == counts[:, :2], axis=1)
-        same[rows] = select
-        failed[rows] = (left['counts'][:, 2] != 0) | (counts[:, 2] != 0)
-        over[rows] = (left['counts'][:, 1] > free.TRACE_CAPACITY) | (counts[:, 1] > free.TRACE_CAPACITY)
-        a += left['grid'][select].sum(axis=0)
-        total += float(left['ledger'][select, 1].sum())
-        outside += float(left['outside'][select].sum())
+    missing, other = {}, 0
+    for start in range(0, n, chunk):
+        stop = min(start+chunk, n)
+        left = cpu.run(scene, grid, arrays, stop-start, method=method, individual=True, start=start, trace=True)
+        right = gpu.run(scene, grid, arrays, stop-start, method=method, start=start, trace=True)
+        for k in range(stop-start):
+            j = start+k
+            over[j] = left['counts'][k, 1] > free.TRACE_CAPACITY or right['counts'][k, 1] > free.TRACE_CAPACITY
+            failed[j] = left['counts'][k, 2] != 0 or right['counts'][k, 2] != 0
+            if over[j]:
+                missing[j] = dict(trace_overflow=True)
+                other += 1
+                continue
+            d = first_difference(traces(left, k), traces(right, k))
+            if d is None:
+                same[j] = True
+                a += left['grid'][k]
+                total += float(left['ledger'][k, 1])
+                outside += float(left['outside'][k])
+                continue
+            missing[j] = d
+            if not (d['cpu'] and d['other'] and (int(d['cpu'][0]) == RAYLEIGH == int(d['other'][0])
+                                                or rounding(d['cpu'], d['other']))):
+                other += 1
     ids = np.flatnonzero(same)
-    missing = {}
-    for j in np.flatnonzero(~same):
-        hid = int(j)
-        if over[j]:
-            missing[hid] = dict(trace_overflow=True)
-            continue
-        args = (scene, grid, arrays, 1)
-        a = cpu.run(*args, method=method, start=hid, trace=True)
-        b = gpu.run(*args, method=method, start=hid, trace=True)
-        missing[hid] = first_difference(traces(a, 0), traces(b, 0))
-        if missing[hid] is None:
-            missing[hid] = dict(final_cpu_calls=int(a['counts'][0, 0]), final_gpu_calls=int(b['counts'][0, 0]))
     if len(ids):
-        chosen = right if len(ids) == n else gpu.run(scene, grid, arrays, len(ids), method=method, ids=ids)
+        chosen = gpu.run(scene, grid, arrays, len(ids), method=method, ids=ids)
         b, btotal, boutside = chosen['grid'], float(chosen['ledger'][:, 1].sum()), float(chosen['outside'].sum())
     else:
         b, btotal, boutside = np.zeros(grid.shape), 0., 0.
     diff = differences(a, b, total, 1e-6)
-    diff.update(matching=int(same.sum()), histories=n, first_differences=missing,
-                failures=int(failed.sum()), overflows=int(over.sum()), cpu_total_MeV=total,
-                gpu_total_MeV=btotal, cpu_outside_MeV=outside, gpu_outside_MeV=boutside)
-    diff['pass'] = bool(same.mean() >= .99 and not failed.any() and not over.any() and not diff['failed_voxels']
+    diff.update(identical=int(same.sum()), histories=n, first_differences={str(k): v for k, v in missing.items()},
+                first_difference_not_rayleigh=int(other), failures=int(failed.sum()), overflows=int(over.sum()),
+                cpu_total_MeV=total, gpu_total_MeV=btotal, cpu_outside_MeV=outside, gpu_outside_MeV=boutside)
+    diff['pass'] = bool(other == 0 and len(ids) > 0 and not failed.any() and not over.any()
+                        and not diff['failed_voxels']
                         and abs(total-btotal) <= 1e-9*abs(total)
                         and abs(outside-boutside) <= 1e-9*abs(outside))
     return diff
@@ -155,7 +172,7 @@ def run(bundle, out, device, compile_only=False):
                                       for e, a in spectra.items()},
                       comparison=dict(grid='abs(delta) <= 1e-6*abs(cpu voxel) + 1e-9*total MeV',
                                       grid_only='abs(delta) <= 1e-9*total MeV',
-                                      ledger='relative 1e-9', matching_fraction=.99),
+                                      ledger='relative 1e-9', identical='full event trace', first_difference='Rayleigh, or rounding: same kind/RNG count, |diff| <= 1e-9*max(1,|x|)'),
                       grid_spec=grid.pack().tolist(), objects=scene.solids.tolist(), source=scene.source.tolist(),
                       density=scene.rho.tolist())
         if device == 'cpu':

@@ -13,7 +13,6 @@ import tarfile
 import tempfile
 
 
-ROOT = Path(__file__).resolve().parents[5]
 MODULE = 'docs.validation.gpu.b.b0.worker'
 WORKER = Path('docs/validation/gpu/b/b0/worker.py')
 PART_BYTES = 140_000_000
@@ -29,11 +28,12 @@ def prepare(bundle, staging):
     from chatcarlo.gpu import colab_driver, therapy_bundle
 
     therapy_bundle.verify(bundle)
+    root = Path(__file__).resolve().parents[5]  # only on the host; the staged copy runs shallower on the VM
     with tempfile.TemporaryDirectory() as scratch:
         payload = Path(scratch)
         with tarfile.open(payload/'b0.tar.gz', 'w:gz', compresslevel=3) as archive:
             for rel in (Path('chatcarlo'), WORKER):
-                archive.add(ROOT/rel, arcname=str(rel), filter=lambda info:
+                archive.add(root/rel, arcname=str(rel), filter=lambda info:
                             None if '__pycache__' in Path(info.name).parts else info)
             for name in sorted(therapy_bundle.MEMBERS | {'manifest.json'}):
                 archive.add(bundle/name, arcname=f'therapy_bundle/{name}')
