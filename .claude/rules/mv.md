@@ -10,16 +10,17 @@ paths:
 # Therapy-energy (MV) extension — standing rules
 
 The frozen coupled photon/electron/positron prototypes remain unchanged for comparison.
-G5 A3 routes `domain: therapy_mv`, `scoring: pdd_ocr` to `chatcarlo/gpu/therapy_entry.py`:
-Mohan 10 MV/4 MV, water 30 cm, 10×10 cm² at SSD 100 cm, P7 scoring ±20 cm.
-Local implementation is separate from completion: T4, saved-entry crop regression, statistics and speed gates
-are pending. Runtime reads the sealed external therapy bundle; no prototype imports.
-`scoring: seed_ratio` routes to `chatcarlo/gpu/seed_entry.py` (G5 A2b, switched 2026-11-03; needs `--bundle`;
-scene `examples/therapy/prostate_seed_7field_g5_a2b.yaml`, 50 batches × 71429). The frozen P9c prototype entry
-and `examples/therapy/prostate_seed_7field.yaml` stay only as the comparison baseline.
+`tally: {kind: pdd_ocr}` routes to `chatcarlo/gpu/therapy_entry.py`. The [water scene](../../examples/therapy/water_pdd_ocr.yaml)
+uses `geometry` and `source` (water 30 cm, `lateral: infinite`, 10×10 cm² at SSD 100 cm, P7 scoring ±20 cm).
+Runtime reads the sealed external therapy bundle.
+`template: prostate_seed_7field` routes to `chatcarlo/gpu/seed_entry.py` (G5 A2b, needs `--bundle` for
+`preview`, `approve` and `run`; [seed scene](../../examples/therapy/prostate_seed_7field_template.yaml), 50 batches × 71429).
+Both read histories, seed and engine from YAML `run:`. Legacy `domain: therapy_mv` inputs emit a migration warning.
+The frozen P9c prototype entry and `examples/therapy/prostate_seed_7field.yaml` are comparison baselines.
 **Purpose of `seed_ratio` (user decision 2026-12-07, stated repeatedly):** it shows that ChatCarlo can run the seed case end to end (entry → result), not physics correctness. Do not propose a near-seed EGS5 comparison or a reference retake; just add "not compared with EGS5" when citing its numbers.
 Both entries require user approval of the 3D preview before run. G5's generation seal and receipt checks
-share `chatcarlo/gpu/contracts.py` with diagnostics; G4 approvals need regeneration.
+share `chatcarlo/gpu/contracts.py` with diagnostics. After a version change, use a new output directory and repeat
+`preview` → `approve` → `run`. Reproduce previous results using the original commit.
 Do not copy private spectrum values into the repository. Export is validation-side only
 (`docs/validation/gpu/g5/a3_export.py`); bundled contents are pinned to the A2 array hashes.
 Stage-by-stage status and links:

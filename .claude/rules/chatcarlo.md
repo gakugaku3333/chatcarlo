@@ -15,6 +15,18 @@ paths:
 Moved from CLAUDE.md's "Architecture" section on 2026-10-19 (headings kept). The data-provenance table, the R
 interpretation guide and "Known sharp edges" stay in CLAUDE.md because they apply to every run.
 
+## Public scene entry
+
+| Scene marker | CLI route |
+|---|---|
+| `tally: {kind: pdd_ocr}` | Electron transport in the fixed water slab. Use `geometry[0].lateral: infinite` and the fixed source and geometry in [the water example](../../examples/therapy/water_pdd_ocr.yaml). |
+| `template: prostate_seed_7field` | Seven-field seed case. Use [the seed example](../../examples/therapy/prostate_seed_7field_template.yaml) and supply `--bundle` for generation, approval and execution. |
+| `domain: therapy_mv` | Legacy water or seed input with a migration warning. |
+| No marker | Diagnostic route, up to 150 keV. |
+
+Water and seed read histories, seed and engine from YAML `run:`. When the code version changes, use a new output
+directory and regenerate approval with `preview` → `approve` → `run`.
+
 ## Transport
 
 **Transport is not voxelized.** Geometry stays as analytic primitives (box/cylinder/sphere in

@@ -110,6 +110,7 @@ description: どんなシミュレーションをしたいのかをヒアリン�
 | 評価量 | ボクセルの吸収線量（カーマ近似）、H*(10)、相対誤差R、材料別の吸収エネルギー | 臓器線量（臓器の形を持たない → 臓器の位置にある水・軟組織の吸収線量で代える）。電子の輸送（二次電子平衡が崩れる境界付近の吸収線量は近似になる） |
 | 絶対値 | `source.mas` または CTDIvol（`source.ctdi_vol_mGy`）での校正（`kvp` の線源のみ） | 単色・任意スペクトル、平行ビームでの絶対値（→ 1 historyあたりの相対値） |
 | 線量の格子 | シーン全体に均一な格子（`--resolution`）。断面図・Rマップ | 一部の領域だけ細かい格子（→ 全体の解像度を上げる。メモリと時間が増える） |
+| 治療の入口 | 水の板は `tally: {kind: pdd_ocr}` と `geometry[0].lateral: infinite`、前立腺シードは `template: prostate_seed_7field`（下の「治療領域（MV）の入口」） | 自由形状での電子輸送やシードの任意配置 |
 | 出力の形 | 段階3の表にあるもの。検出器面の画像（scene.yaml の `detector:` ＋ `run --engine gpu`。Colab は `preview` → 承認 → `approve` → `run`。2026-10-24 に依頼 2 で入口から通した: `docs/jsmp133/request_2_entry/RESULTS.md`） | 検出器画像の GPU 計算は箱だけ・`mas`/ヒール効果/回転なし（→ 箱で近似、相対値。円柱・球が要るなら NumPy 版で、時間がかかると伝える）。複数の実行を並べた図・動画を作るコマンドはない（→ 出てきた NPZ から作る後処理と明示する） |
 
 ## 段階3: 結果の出力形式の確認
@@ -126,6 +127,8 @@ description: どんなシミュレーションをしたいのかをヒアリン�
 
 | 出力の形 | 作り方 |
 |---|---|
+| 水の板の PDD・OCR（電子輸送） | `tally: {kind: pdd_ocr}` の `run` が `results/dose.npz` と受領書を出力する。吸収線量は Gy/history、沈着エネルギーは MeV の合計。 |
+| 前立腺シードあり／なしの線量比 | `template: prostate_seed_7field` を使い、束を指定して実行。 |
 | 材料ごとの吸収エネルギー、吸収・脱出の割合（校正時はその値） | `run` の標準出力 |
 | 線量・H*(10)の断面図（3断面、または指定した軸と位置） | `plot`（`--quantity dose/h10`、`--axis`、`--pos`） |
 | 相対誤差Rの断面図 | `plot --quantity relerr-dose/relerr-h10` |
@@ -243,18 +246,18 @@ examples/ のベーステンプレートから最も近いものを雛形に選�
 - 物理的に疑わしい要望（焦点が物体内部、濾過なし等）はvalidateの警告を待たず
   ヒアリング段階で指摘する
 
-## 治療領域（MV）の入口（2026-10-21 に接続、2026-10-24 に 4 MV を追加）
+## 治療領域（MV）の入口
 
-治療領域の計算は `scene.yaml`（`domain: therapy_mv`）と `chatcarlo validate / preview / approve / run` で行える（実装は
-`chatcarlo/gpu/therapy_entry.py`（G5 A3 手元実装、T4・統計・速さは未判定。`seed_ratio` は G5 A2b で `chatcarlo/gpu/seed_entry.py` へ移行済み・2026-11-03）、旧記録は [docs/validation/mv/entry/RESULTS.md](../../../docs/validation/mv/entry/RESULTS.md)）。
-入口に何が通るかは、この節より `chatcarlo validate` と実装（`chatcarlo/gpu/therapy_scene.py` の許可リスト）、
-[docs/validation/mv/STATUS.md](../../../docs/validation/mv/STATUS.md) を正とする。
+水の板は [水の板の例](../../../examples/therapy/water_pdd_ocr.yaml) に沿って、`tally: {kind: pdd_ocr}`、
+`geometry`（水の箱に `lateral: infinite`）、`source`（`position`・`direction`・`field` と、`spectrum` または `energy_keV`）を書く。
+前立腺シードは [シードの例](../../../examples/therapy/prostate_seed_7field_template.yaml) に沿って
+`template: prostate_seed_7field` を使う。履歴数・乱数の種・実行環境は YAML の `run:` で指定する。
+水の板の `physics: {set: chatcarlo-photon-electron-v1}` は省略できる。
+入口の検査は `chatcarlo validate`、検証状況は [STATUS.md](../../../docs/validation/mv/STATUS.md) で確認する。
 
-- scene.yaml のキー: `domain`、`source`（`spectrum`・`field_cm`・`ssd_cm`）、`phantom`（`material`・`thickness_cm`）、
-  任意の `physics: {set: chatcarlo-photon-electron-v1}`（蛍光の切替は拒否。旧名 `therapy-electron-v1` は A4u S1 以降拒否される）、`scoring`、`run`（`histories`・`seed`・`engine`）。許可リストの外の値は、検査が理由つきで止める（黙って近似しない）。
 - 手順: 診断領域と同じ聞き取り（段階 1〜6）→ `runs/<シーン名>/requirements.md` → `scene.yaml` → `validate` → `preview` →
   **使用者が 3D 表示を承認** → `approve` → `run`（Colab は約 10〜20 分。確認と結果の回収は 10 分おき）。
-  コードを変えて束が変わった場合は、条件のハッシュも変わるので、承認を取り直す。
+  版が変わったら、新しい出力先で `preview` → `approve` → `run` を行い、承認を取り直す。
 - 聞き取り項目（段階 4〜6で、診断領域の撮影条件の代わりに聞く）: スペクトル、照射野と距離、ファントム、評価量と比較の相手
   （EGS5 の比較を入口の出力に含めるか）、入射光子数と乱数の種、計算の場所。
 
@@ -265,7 +268,7 @@ examples/ のベーステンプレートから最も近いものを雛形に選�
 | `energy_keV` の端（2026-11-04） | ちょうど **20** または ちょうど **10000** を書くと bin が半分になり、中心が **±0.05 keV** ずれる（`therapy_scene.py:20` の切り落とし） | 20.1〜9999.9 keV は指定どおり ±0.1 keV。端の 2 値を使うときは、実際の線源が 20.05／9999.95 keV になることを前提に数値を読む |
 | 照射野 | 10×10 cm²、線源〜表面 100 cm（発散） | 他の大きさ・距離（P7 で 5×5・20×20 は計算したが入口は未対応） |
 | ファントム・材質 | 均質な水 30 cm | 積層（P8f は入口の外）、他の材質・厚さ |
-| 別の構成（2026-10-26） | 前立腺シード 58 本の 10 MV 7 門照射（`scoring: seed_ratio`、水の楕円柱・前立腺形の照射野・SAD 100 cm、あり／なしの比。例 `examples/therapy/prostate_seed_7field_g5_a2b.yaml`（50バッチ、`--bundle` が必要）、記録 `docs/validation/mv/entry_seed/RESULTS.md`） | 他の本数・配置・角度・材料・体の大きさ、矩形 7×7、EGS5 との比較、シード近傍の線量の照合（光子数が少ないと近傍の比は分解できない）。束と T0 は既存のものを使う（入口では作らない） |
+| 別の構成（2026-10-26） | 前立腺シード 58 本の 10 MV 7 門照射（`template: prostate_seed_7field`、水の楕円柱・前立腺形の照射野・SAD 100 cm、あり／なしの比。例 `examples/therapy/prostate_seed_7field_template.yaml`（50バッチ、`--bundle` が必要）、記録 `docs/validation/mv/entry_seed/RESULTS.md`） | 他の本数・配置・角度・材料・体の大きさ、矩形 7×7、EGS5 との比較、シード近傍の線量の照合（光子数が少ないと近傍の比は分解できない）。束と T0 は既存のものを使う（入口では作らない） |
 | 評価量 | PDD（軸上 2×2 cm）、OCR（深さ 5・10・20 cm、10 MV・4 MV とも ±20 cm）。光子 1 個あたりの相対値 | 絶対線量（Gy）、ビルドアップ・半影の判定 |
 | 比較 | G5 A3 の計画: 10 MV は P3b-3 の 11 量、4 MV は P7 C の 11 量。判定は検証側で行う | G5 A3 の T4・統計・速さの合格は未確認 |
 | 計算の場所 | Colab T4（`colab_t4`、上限 2.4×10⁸ 個）、手元 CPU（`cpu_local`、上限 2×10⁵ 個、試験用） | 手元の GPU |

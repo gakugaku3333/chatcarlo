@@ -42,11 +42,11 @@ warning is an unquantified reference uncertainty. Numbers:
 [RESULTS.md](docs/egs5_crosscheck/revalidation_2026_10_07/RESULTS.md); the old BSF/PDD JSON, figures and reports are
 historical records, not regenerated data.
 
-**Therapy-energy extension**: `domain: therapy_mv` with `scoring: pdd_ocr` dispatches to
-`chatcarlo/gpu/therapy_entry.py`.
-Mohan 10 MV/4 MV, water 30 cm, 10×10 cm² at SSD 100 cm, P7 lateral scoring ±20 cm only.
-Runtime reads an externally exported sealed `therapy_bundle`; it has no prototype import dependency.
-`scoring: seed_ratio` dispatches to `chatcarlo/gpu/seed_entry.py` (`chatcarlo {preview|approve|run} examples/therapy/prostate_seed_7field_g5_a2b.yaml --bundle B --out DIR`, approve takes `--preview DIR`). Diagnostic sources stay
+**Therapy-energy extension**: `tally: {kind: pdd_ocr}` with `geometry` and `source` selects
+`chatcarlo/gpu/therapy_entry.py` (water 30 cm, `lateral: infinite`, 10×10 cm² at SSD 100 cm, P7 scoring ±20 cm).
+Runtime reads an externally exported sealed `therapy_bundle`. `template: prostate_seed_7field` selects
+`chatcarlo/gpu/seed_entry.py` (`--bundle B` for `preview`, `approve`, `run`). Both read histories, seed and engine from
+YAML `run:`. Legacy `domain: therapy_mv` emits a migration warning. Diagnostic sources stay
 at maximum 150 keV; `physics.set` optionally names the single GPU physics set, `chatcarlo-photon-electron-v1` (the entry
 picks its specialization: local deposition for diagnostic, electron transport for therapy; retired names are rejected). Standing rules:
 [.claude/rules/mv.md](.claude/rules/mv.md), status: [docs/validation/mv/STATUS.md](docs/validation/mv/STATUS.md).

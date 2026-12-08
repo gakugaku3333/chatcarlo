@@ -45,7 +45,7 @@
 ## 追加: `runs/` の 2 件（2026-12-07）
 
 使用者の指示（容量削減）。どちらもフォルダをまるごと圧縮した（損失なし）。バッチの表は既にあり（`stats4mv/batch_tables.*`、
-`docs/validation/gpu/water60_100M/raw_compaction.json`）、どのテストもこの 2 件を読まない。
+`docs/validation/gpu/water60_100M/raw_compaction.json`）、~~どのテストもこの 2 件を読まない。~~ **誤り（2026-12-08 に判明）**: `prototypes/mv_electron/tests/test_batch_tables.py` の `stats4mv` の 7 件が `runs/mv_water_4mv_20261024/entry/bundle/condition.json` を読み、退避の後はエラーになる。このテストは丸ごと退避したフォルダを `RETIRED` に登録すれば飛ばす作りだが、登録していなかった（テストのファイルは P9a の凍結の一覧に入るので未修正）。
 
 | 対象（リポジトリからの相対パス、gitignore） | ファイル数 | 圧縮前 → 圧縮後 | Drive（gmail 側）`マイドライブ/chatcarlo_archive/archive/` |
 |---|---|---|---|

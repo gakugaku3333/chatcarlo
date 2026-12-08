@@ -8,8 +8,12 @@ from types import SimpleNamespace
 import numpy as np
 from . import contracts, therapy_scene, therapy_inputs, therapy_layout, therapy_run, physics_sets
 from .condition import sha256
+from .scene_route import check_condition_sha
 from .therapy_bundle import sha
 from .therapy import NAME, CPU
+
+
+WATER_MODE = '電子を運ぶ（electron-transport）／横は無限の板として計算'
 
 
 def source_hashes():
@@ -51,7 +55,7 @@ def prepare(out,cond,bundle_path):
     data=geometry_json(cond['spectrum']);contracts.write(out/'preview_snapshot.json',dict(condition=cond,geometry=data))
     text=_TEMPLATE.replace('__TITLE__','ChatCarlo G5 治療領域の承認').replace('__DATA__',json.dumps(data,ensure_ascii=False)).replace('__SHARED_CANVAS_JS__',_SHARED_CANVAS_JS)
     for marker in ('__DOSE_HEADER__','__DOSE_LEGEND__','__DOSE_JS__','__DOSE_DRAW__','__APPROVAL_PANEL__'):text=text.replace(marker,'')
-    label=f"{cond['spectrum']} / 水30 cm / 10×10 cm² / SSD100 cm / 採点±20 cm / {NAME}\n履歴数 {cond['histories']} / 種 {cond['seed']} / {cond['engine']}\n条件 SHA256: {sha256(cond)}"
+    label=f"{cond['spectrum']} / 水30 cm / 10×10 cm² / SSD100 cm / 採点±20 cm / {NAME}\n履歴数 {cond['histories']} / 種 {cond['seed']} / {cond['engine']}\n条件 SHA256: {sha256(cond)}\n{WATER_MODE}"
     (out/'preview.html').write_text(text.replace('<body>','<body><pre style="position:relative;z-index:10">'+html.escape(label)+'</pre>',1))
     contracts.seal(out,cond,('condition.json','preview_snapshot.json','preview.html','bundle/manifest.json'))
 
@@ -81,7 +85,7 @@ def execute(out,cond,inputs,client=None):
     return therapy_run.collect(out/'results',cond,arrays,fg)
 
 
-def main(argv=None):
+def main(argv=None, *, scene=None):
     p=argparse.ArgumentParser(prog='chatcarlo (therapy_mv, G5)');sub=p.add_subparsers(dest='command',required=True)
     for name in ('validate','preview','approve','run','trace','animate','plot'):
         q=sub.add_parser(name);q.add_argument('scene')
@@ -92,17 +96,22 @@ def main(argv=None):
         print('[エラー] 治療領域では未対応',file=sys.stderr);return 1
     args=p.parse_args(raw)
     try:
-        s=therapy_scene.load(args.scene)
+        s=therapy_scene.load(args.scene) if scene is None else therapy_scene.validate(scene)
         if args.command in ('trace','animate','plot'):raise ValueError('治療領域では未対応')
         if args.command=='validate':
             print(f'OK: {args.scene} は有効な治療領域シーンです（{therapy_scene.source_spec(s["source"])}、水30 cm、10×10 cm²、SSD 100 cm、採点±20 cm）');return 0
         inputs=therapy_inputs.load(therapy_inputs.DEFAULT_BUNDLE,therapy_scene.source_spec(s['source']))
         cond=condition(s,inputs[-1]);out=getattr(args,'out',None) or Path.home()/'.cache/chatcarlo/g5/a3/runs'/sha256(cond)[:12]
         if args.command=='approve':
+            check_condition_sha(args.preview,cond)
             g=verify(args.preview)
             if g['condition']!=cond:raise ValueError('condition mismatch')
             contracts.approve(args.preview,verify);print('承認記録: '+str(args.preview/'approval.json'));return 0
         if args.command=='preview':prepare(out,cond,therapy_inputs.DEFAULT_BUNDLE);print('3D表示: '+str(out/'preview.html'));return 0
-        execute(out,cond,inputs);print('結果: '+str(out/'results/dose.npz'));return 0
+        if (out/'approval.json').exists():
+            check_condition_sha(out,cond)
+        receipt=execute(out,cond,inputs)
+        contracts.write(out/'results/receipt.json',dict(receipt,transport_note=WATER_MODE))
+        print('結果: '+str(out/'results/dose.npz'));return 0
     except (OSError,ValueError,KeyError,RuntimeError) as exc:
         print('[エラー] '+str(exc),file=sys.stderr);return 1

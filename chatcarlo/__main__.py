@@ -475,13 +475,13 @@ def cmd_xs(args) -> int:
 
 
 def _mv_dispatch(argv):
-    """Peek only at scene domain; unreadable YAML retains the diagnostic error path."""
+    """Route public scene formats before entering their separate argument parsers."""
     if not argv:
         return None
     command = argv[0]
     path = None
     if command in ('validate', 'preview', 'approve', 'run', 'trace', 'animate'):
-        value_options = {'--out', '-o', '--title', '--preview', '-n', '--n-histories', '--seed',
+        value_options = {'--out', '-o', '--title', '--preview', '--bundle', '-n', '--n-histories', '--seed',
                          '--resolution', '--dose-out', '--batch-size', '--workers', '--engine',
                          '--kernel-chunks', '--kernel-max-segments-per-history',
                          '--gpu-device', '--gpu-precision', '--source-seed', '--detector-out', '--run-dir', '--dose', '--quantity'}
@@ -511,13 +511,38 @@ def _mv_dispatch(argv):
         raw = yaml.safe_load(Path(path).read_text())
     except (OSError, ValueError, yaml.YAMLError):
         return None
-    if isinstance(raw, dict) and raw.get('domain') == 'therapy_mv':
-        if raw.get('scoring') == 'seed_ratio':
-            from .gpu.seed_entry import main as mv_main
-        else:
-            from .gpu.therapy_entry import main as mv_main
-        return mv_main(argv)
-    return None
+    from .gpu import scene_route
+
+    try:
+        selected = scene_route.classify(raw)
+        if selected is None:
+            return None
+        route, scene, legacy = selected
+        if legacy:
+            example = scene_route.SEED_EXAMPLE if route == 'seed' else scene_route.WATER_EXAMPLE
+            print(f'[警告] domain: therapy_mv は旧書式です。新しい書式の例: {example}', file=sys.stderr)
+    except ValueError as exc:
+        print(f'[エラー] {exc}', file=sys.stderr)
+        return 1
+
+    try:
+        scene_route.reject_run_overrides(argv[1:], route)
+    except ValueError as exc:
+        print(f'[エラー] {exc}', file=sys.stderr)
+        return 2
+    if command in ('trace', 'animate', 'plot'):
+        print('[エラー] 治療領域では未対応', file=sys.stderr)
+        return 1
+
+    if route == 'seed':
+        from .gpu.seed_entry import main as mv_main
+    else:
+        from .gpu.therapy_entry import main as mv_main
+    try:
+        return mv_main(argv) if legacy else mv_main(argv, scene=scene)
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:
+        print(f'[エラー] {exc}', file=sys.stderr)
+        return 1
 
 
 def cmd_approve(args) -> int:

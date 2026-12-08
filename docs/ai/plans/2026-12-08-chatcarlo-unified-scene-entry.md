@@ -1,6 +1,7 @@
 # 計画: シーンの書式を 1 つにする（入口の統一の A：受付だけまとめる）
 
-- 状態: approved（ユーザー承認 2026-12-08）
+- 状態: **implemented**（2026-12-08。Codex 実装、Claude 独立検証）。ユーザー承認 2026-12-08
+- 結果: 禁止範囲の `git diff --exit-code caa2e3f` は 0。Claude の再実行で `tests/test_scene_route.py`＋`test_mv_dispatch.py` 106 passed（実計算の新旧一致 4 条件を含み skip なし）、`tests/` 1239 passed。実際の CLI で新書式・`pdd_orc`・診断の `lateral`・旧書式の `[警告]`・`-n` の拒否を確認。`prototypes/mv_electron/tests` の `test_batch_tables.py` stats4mv 7 件のエラーは本計画と無関係（12-07 の `runs/mv_water_4mv_20261024/entry` の退避で入力が欠けた。cold_storage/README.md に訂正）
 - 作成者: claude
 - 実装担当: codex
 - 日付: 2026-12-08

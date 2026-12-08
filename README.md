@@ -75,6 +75,32 @@ scene.yamlの`source.mas`（管電流時間積 [mAs]）を指定すると、Spek
 > 被ばく評価には、その位置に直接細かいグリッドを敷いて計算すること
 > （詳細は[docs/lessons_learned.md](docs/lessons_learned.md)）。
 
+## 治療の水の板と前立腺シード
+
+| YAML の指定 | 計算 |
+|---|---|
+| `tally: {kind: pdd_ocr}` | 水 30 cm の板で電子を輸送し、PDD と OCR を採点。横は `lateral: infinite` と指定する。[水の板の例](examples/therapy/water_pdd_ocr.yaml) |
+| `template: prostate_seed_7field` | 前立腺シードの 7 門照射。[シードの例](examples/therapy/prostate_seed_7field_template.yaml) |
+| 上の指定を省略 | 診断のシーン（上限 150 keV） |
+
+水の板は `geometry` と `source.position`・`direction`・`field` で記述します。
+照射野は水の入射面（焦点から 100 cm）で 10×10 cm² です。線源には Mohan 10 MV・4 MV、
+単色の `energy_keV`、または治療用の連続 bin を指定できます。水の板は既定の封印済みの束を使います。
+シードは `preview`・`approve`・`run` に `--bundle B` が必要です。履歴数・seed・engine は
+どちらも YAML の `run:` に指定します。
+
+```bash
+# ユーザーが preview.html を確認してから approve する
+.venv/bin/python -m chatcarlo validate examples/therapy/water_pdd_ocr.yaml
+.venv/bin/python -m chatcarlo preview examples/therapy/water_pdd_ocr.yaml --out /tmp/water-run
+.venv/bin/python -m chatcarlo approve examples/therapy/water_pdd_ocr.yaml --preview /tmp/water-run
+.venv/bin/python -m chatcarlo run examples/therapy/water_pdd_ocr.yaml --out /tmp/water-run
+```
+
+旧書式の `domain: therapy_mv` も読み込めます。CLI の警告は新書式の例を案内します。
+版が変わったら、**新しい出力先で `preview` → `approve` → `run`** を行い、承認を取り直してください。
+過去の結果の再現には生成時の commit を使います。
+
 ## 輸送カーネルの設計
 
 ボクセル化はしていない。box/cylinder/sphere の解析プリミティブのまま、

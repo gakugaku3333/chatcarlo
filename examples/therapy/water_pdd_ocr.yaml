@@ -1,0 +1,15 @@
+tally: {kind: pdd_ocr}
+source:
+  spectrum: mohan10
+  position: [0, 0, 130]
+  direction: [0, 0, -1]
+  field: {shape: rect, size_cm: [10, 10], sid_cm: 100}
+geometry:
+  - name: water
+    shape: box
+    material: water
+    center: [0, 0, 15]
+    size_cm: [60, 60, 30]
+    lateral: infinite
+run: {histories: 200000, seed: 20261208, engine: cpu_local}
+physics: {set: chatcarlo-photon-electron-v1}
