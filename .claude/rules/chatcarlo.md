@@ -117,6 +117,14 @@ or on boxes that collapse to zero width (they are then ignored); it rejects only
 directions. Gates and the lead-slab measurement (its −0.08% in-beam air kerma is the two arms' different source seeds, not precision):
 [plan](../../docs/ai/plans/2026-12-06-chatcarlo-gpu-g5-mixed-precision.md).
 
+### Free-geometry electron kernel (`chatcarlo/gpu/free/`, B0/B1, 2026-12-09)
+
+Box/cylinder/sphere (later wins) with electron transport, boundary method (ii) safety distance, one cubic `FreeGrid` in MeV.
+Validated: CPU event-for-event identity with `t2_kernel.h` on the water slab (B0), and statistically on T4 against sealed EGS5 for P7
+condition C and the 60 keV axis PDD at 1 cm, plus CPU twin vs T4 on the B0 mixed scene (B1, `docs/validation/gpu/b/b1/RESULTS.md`).
+Not validated: 10 MV, other mixed scenes, air/vacuum, rotation; not reachable from CLI/YAML and no Gy conversion yet (B2).
+Rayleigh's argument order differs between host and NVRTC, so CPU/GPU histories diverge after Rayleigh: compare statistically.
+
 ### GPU physics vs `transport.py` (A4u, D13 — models differ on purpose)
 
 The GPU engine registers one set, `chatcarlo-photon-electron-v1`, with two compile-time specializations
