@@ -340,3 +340,9 @@ git status --porcelain
 | 2 | 11 | 実質 | 採用。CLI の引数と束、拒否の場合を追加、A1 を測れる形に（D3、A1、A6） |
 | 2 | 12 | 軽微 | 採用。`free/` と B1 を丸ごと比較、`git status`、`--deselect` の明記 |
 | 2 | 登録候補 | 軽微 | `dose.npz` の大きさを訂正（§7） |
+
+## 実装後の追補（2026-12-10、ユーザー承認）
+
+- B0 の固定テスト `tests/test_gpu_free_geometry.py::test_b07_source_hashes_and_h4_pins` は、`chatcarlo/gpu/` の全ファイルが B0 時点とバイト一致することを求めていた。本計画で足した `free_entry.py`・`free_colab.py` と、変えた `scene_route.py` だけを名前で許す形に直した。他のファイルの一致は引き続き検査する。
+- A7 の 1 回目（2026-12-10）の出力は §7 に反して消えたため、A7 を T4 で回し直し、§7 のとおりに残した（記録は RESULTS）。
+- 全テストの前に空き容量を確かめる `tests/conftest.py` の `pytest_sessionstart` を足した（振り返りの対処、教訓「使い捨ての出力は積み上がる」の昇格）。
