@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "seed": 20261210,
+  "method": 2,
+  "density_g_cm3": 0.00120479,
+  "composition_response_sha256": "86d21abf56594c0ff5bc1b7ba1e303099c0860fa9f904d5f6fd6d47aaf0e2c08",
+  "build": {
+    "source_sha256": "b2c57ff450c847cc6e54a145cf241e9dc364526b65fadf5bc1184c2016c21152",
+    "flags": [
+      "-O2",
+      "-ffp-contract=off",
+      "-std=c++11",
+      "-shared",
+      "-fPIC",
+      "-DP5_RNG_PHILOX",
+      "-DP8G_STACK_CAP=18",
+      "-DT2_FIELD=1",
+      "-DG5_SET_ID=2",
+      "-DG5_SET_TAG=6882153074982124678ULL",
+      "-DFREE_OBSERVE=1",
+      "-DFREE_FAULT=0"
+    ]
+  },
+  "J3a": {
+    "60keV": {
+      "passed": true,
+      "histories": 1000,
+      "counts_equal": true,
+      "events_and_rng_equal": true,
+      "healthy": true,
+      "max_energy_relative": 3.742043850779575e-15,
+      "max_position_cm": 1.1105435460123658e-09,
+      "max_scaled_position_error": 1.1105435460123658e-09,
+      "worst_position": {
+        "history": 972,
+        "event_index": 3,
+        "event": 16,
+        "random_calls": 17,
+        "axis": 2,
+        "base_cm": 0.7627473959114663,
+        "scaled_cm": 0.7627473970220099
+      },
+      "grid_L1_relative": 3.10233182967057e-14
+    },
+    "4MeV": {
+      "passed": true,
+      "histories": 1000,
+      "counts_equal": true,
+      "events_and_rng_equal": true,
+      "healthy": true,
+      "max_energy_relative": 2.6244358404984174e-11,
+      "max_position_cm": 4.902762640313085e-10,
+      "max_scaled_position_error": 1.3294193901654862e-10,
+      "worst_position": {
+        "history": 232,
+        "event_index": 1373,
+        "event": 16,
+        "random_calls": 3909,
+        "axis": 2,
+        "base_cm": -1.4103752246989227,
+        "scaled_cm": -1.4103752245114247
+      },
+      "grid_L1_relative": 2.7419574223278107e-13
+    }
+  },
+  "J3b": {
+    "photon_0_to_4": {
+      "passed": true,
+      "count": 125,
+      "interface_z_cm": 0.0,
+      "max_interface_error_cm": 0.0,
+      "max_residual_MeV": 0.0,
+      "failures": 0,
+      "overflow": 0
+    },
+    "photon_4_to_0": {
+      "passed": true,
+      "count": 125,
+      "interface_z_cm": 0.0,
+      "max_interface_error_cm": 0.0,
+      "max_residual_MeV": 6.661338147750939e-16,
+      "failures": 0,
+      "overflow": 0
+    },
+    "electron_0_to_4": {
+      "passed": true,
+      "count": 125,
+      "interface_z_cm": 0.0,
+      "max_interface_error_cm": 0.0,
+      "max_residual_MeV": 0.0,
+      "failures": 0,
+      "overflow": 0
+    },
+    "electron_4_to_0": {
+      "passed": true,
+      "count": 125,
+      "interface_z_cm": 0.0,
+      "max_interface_error_cm": 0.0,
+      "max_residual_MeV": 0.0,
+      "failures": 0,
+      "overflow": 0
+    }
+  },
+  "J3c": {
+    "passed": true,
+    "step_limits": [
+      10000000,
+      1,
+      0
+    ],
+    "failure_codes": [
+      0,
+      1,
+      1
+    ],
+    "history": 0,
+    "FREE_STEP_LIMIT": 1
+  }
+}

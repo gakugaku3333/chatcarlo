@@ -115,8 +115,8 @@ python3 -m venv .venv
 # relative-error map (R) for the same run. Requires a .npz written without --no-uncertainty.
 .venv/bin/python -m chatcarlo plot dose.npz --scene examples/chest_room.yaml --quantity relerr-dose -o relerr.png
 
-# tests (spot-checked against published NIST reference values)
-.venv/bin/python -m pytest tests/ -q
+# tests: run only the files for what you changed; the full suite only when chatcarlo/ changed, once at the close
+CHATCARLO_FULL_SUITE=1 .venv/bin/python -m pytest tests/ -q
 ```
 
 Run a single test: `.venv/bin/python -m pytest tests/test_transport.py::test_name -q`. The MV prototype's tests run

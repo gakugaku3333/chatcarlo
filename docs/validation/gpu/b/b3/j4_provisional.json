@@ -1,0 +1,212 @@
+{
+  "provisional": true,
+  "seed": 20261210,
+  "method": 2,
+  "bundle_hashes": {
+    "therapy": "20f3e7620125085f3bf54e67a22b4a390556851c81af74d761280d961ccb9e55",
+    "composition": "86d21abf56594c0ff5bc1b7ba1e303099c0860fa9f904d5f6fd6d47aaf0e2c08"
+  },
+  "trace_build": {
+    "source_sha256": "b2c57ff450c847cc6e54a145cf241e9dc364526b65fadf5bc1184c2016c21152",
+    "flags": [
+      "-O2",
+      "-ffp-contract=off",
+      "-std=c++11",
+      "-shared",
+      "-fPIC",
+      "-DP5_RNG_PHILOX",
+      "-DP8G_STACK_CAP=18",
+      "-DT2_FIELD=1",
+      "-DG5_SET_ID=2",
+      "-DG5_SET_TAG=6882153074982124678ULL",
+      "-DFREE_OBSERVE=1",
+      "-DFREE_FAULT=0"
+    ]
+  },
+  "cases": {
+    "air_4MeV": {
+      "histories": 1000,
+      "events": {
+        "air_photon": 616,
+        "air_charged": 302718,
+        "water_to_air": 0,
+        "air_to_water": 0
+      },
+      "health": {
+        "failures": 0,
+        "overflow": 0,
+        "max_residual_MeV": 1.1102230246251565e-14
+      },
+      "T4_histories": 2450,
+      "seconds": 0.13536474999273196,
+      "solids": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          5000.0,
+          5000.0,
+          5000.0,
+          0.0,
+          2.0,
+          4.0
+        ]
+      ],
+      "source": [
+        0.0,
+        0.0,
+        -5100.0,
+        1.0,
+        1.0,
+        1.0,
+        100.0
+      ],
+      "rho": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00120479
+      ],
+      "grid": [
+        -5000.0,
+        -5000.0,
+        -5000.0,
+        2500.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    "interface_60keV": {
+      "histories": 250000,
+      "events": {
+        "air_photon": 1221,
+        "air_charged": 6438,
+        "water_to_air": 8,
+        "air_to_water": 13
+      },
+      "health": {
+        "failures": 0,
+        "overflow": 0,
+        "max_residual_MeV": 6.938893903907228e-17
+      },
+      "T4_histories": 4687500,
+      "seconds": 4.058656708977651,
+      "solids": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0,
+          2.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0015,
+          10.0,
+          10.0,
+          0.0015,
+          0.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "source": [
+        0.0,
+        0.0,
+        -100.0,
+        1.0,
+        1.0,
+        1.0,
+        100.0
+      ],
+      "rho": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00120479
+      ],
+      "grid": [
+        -10.0,
+        -10.0,
+        -10.0,
+        10.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "interface_4MV": {
+      "histories": 50000,
+      "events": {
+        "air_photon": 77,
+        "air_charged": 6006,
+        "water_to_air": 309,
+        "air_to_water": 41
+      },
+      "health": {
+        "failures": 0,
+        "overflow": 0,
+        "max_residual_MeV": 1.5543122344752192e-15
+      },
+      "T4_histories": 182950,
+      "seconds": 0.9192237919778563,
+      "solids": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0,
+          2.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.1,
+          10.0,
+          10.0,
+          0.1,
+          0.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "source": [
+        0.0,
+        0.0,
+        -100.0,
+        1.0,
+        1.0,
+        1.0,
+        100.0
+      ],
+      "rho": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00120479
+      ],
+      "grid": [
+        -10.0,
+        -10.0,
+        -10.0,
+        10.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "cases": {
+    "air_4MeV": true,
+    "interface_60keV": true,
+    "interface_4MV": true
+  },
+  "files": {
+    "j4_interface_60keV.json": "d4a13a9fadec76076d0950c911d09982befb8c9c4849efe3711ded9f01b9f2e1",
+    "j4_smoke.json": "99f663aa0be8eaa17fe29f44ef1f8f39f591ffedc10bfd9ea05553396298bc1e",
+    "j4_interface_4MV.json": "a0ce4b6d8ce2325392e169fee884ef681ea5e12b6ba520a620b0ca68e233f387",
+    "j4_air_4MeV.json": "8e1a583996dedd53e37683ace7afdbbdd90fa7eb370eba44a22dfa8bcc1638f5"
+  },
+  "bundle_hashes": {
+    "therapy": "20f3e7620125085f3bf54e67a22b4a390556851c81af74d761280d961ccb9e55",
+    "air": "b43b95db33983b809ff020fc788c608ff86dc8ce9065e0ff4a76facb55b110d9"
+  },
+  "device": "Tesla T4",
+  "seconds": 1917.9089989929998,
+  "job_sha256": "2cebcc0ccecc835453d639c3e8853e1da689babb99dc8a01c6e67e6cac5affa4",
+  "record_sha256": "58dea23fbbdde880a73e7b1d9cf64e83c3ad9d14413e752760a31b7d8b696612"
+}

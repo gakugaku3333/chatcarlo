@@ -1,0 +1,53 @@
+{
+  "boot_id": "9dc6a73a-61b7-4bc7-b030-dfdbad0a7432",
+  "limits": {
+    "air_photon": 1000,
+    "air_charged": 10000
+  },
+  "attempts": [
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "coverage_pass": true,
+      "histories": 2550,
+      "scored_histories": 2550,
+      "matches": {
+        "matched": 2517,
+        "rayleigh": 18,
+        "rounding": 15
+      },
+      "first_rejected": null,
+      "score_failures": 0,
+      "max_voxel_delta_MeV": 5.562217353372034e-14,
+      "events": {
+        "cpu": {
+          "air_photon": 1459,
+          "air_charged": 767273,
+          "water_to_air": 0,
+          "air_to_water": 0
+        },
+        "gpu": {
+          "air_photon": 1457,
+          "air_charged": 767599,
+          "water_to_air": 0,
+          "air_to_water": 0
+        }
+      },
+      "health": {
+        "cpu": {
+          "failures": 0,
+          "overflow": 0,
+          "max_residual_MeV": 1.3100631690576847e-14
+        },
+        "gpu": {
+          "failures": 0,
+          "overflow": 0,
+          "max_residual_MeV": 1.3933298959045715e-14
+        }
+      },
+      "seconds": 34.21399477200066
+    }
+  ],
+  "job_sha256": "2cebcc0ccecc835453d639c3e8853e1da689babb99dc8a01c6e67e6cac5affa4",
+  "record_sha256": "3f5feaff18bee610aede1c7b7f057c00294e13e7c67891eeffbb782f8950f4df"
+}

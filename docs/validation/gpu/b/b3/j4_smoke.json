@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "device": "Tesla T4",
+  "builds": {
+    "cpu": {
+      "source_sha256": "b2c57ff450c847cc6e54a145cf241e9dc364526b65fadf5bc1184c2016c21152",
+      "flags": [
+        "-O2",
+        "-ffp-contract=off",
+        "-std=c++11",
+        "-shared",
+        "-fPIC",
+        "-DP5_RNG_PHILOX",
+        "-DP8G_STACK_CAP=18",
+        "-DT2_FIELD=1",
+        "-DG5_SET_ID=2",
+        "-DG5_SET_TAG=6882153074982124678ULL",
+        "-DFREE_OBSERVE=1",
+        "-DFREE_FAULT=0"
+      ],
+      "passed": true
+    },
+    "cuda": {
+      "source_sha256": "1edc26159f5b35edf554f106acb75f24ccfed9099633bcb2479dd3dc130ab288",
+      "flags": [
+        "-DP5_RNG_PHILOX",
+        "-DP8G_STACK_CAP=18",
+        "-DT2_FIELD=1",
+        "-DG5_SET_ID=2",
+        "-DG5_SET_TAG=6882153074982124678ULL",
+        "-DFREE_OBSERVE=1",
+        "-DFREE_FAULT=0",
+        "-DP5_GPU",
+        "--fmad=false",
+        "--std=c++11"
+      ],
+      "passed": true
+    }
+  },
+  "seconds": 24.427622094999606,
+  "boot_id": "9dc6a73a-61b7-4bc7-b030-dfdbad0a7432",
+  "job_sha256": "2cebcc0ccecc835453d639c3e8853e1da689babb99dc8a01c6e67e6cac5affa4",
+  "record_sha256": "acfbb6b850cca6f16a6d420ac9cc2ec96179acc294d98b8cb0fc18d294c727e8"
+}
