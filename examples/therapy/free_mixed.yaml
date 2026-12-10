@@ -1,0 +1,14 @@
+physics: {set: chatcarlo-photon-electron-v1, specialization: electron-transport}
+background: water
+world: {center: [0, 0, 20], size_cm: [60, 60, 40]}
+geometry:
+  - {name: bone, shape: cylinder, material: bone, center: [3, 0, 20], radius_cm: 3, height_cm: 20, axis: z}
+  - {name: lung, shape: sphere, material: lung, center: [-4, 0, 22], radius_cm: 5}
+  - {name: block, shape: box, material: water, center: [0, 0, 8], size_cm: [10, 10, 4]}
+source:
+  spectrum: mohan4
+  position: [0, 0, 140]
+  direction: [0, 0, -1]
+  field: {shape: rect, size_cm: [10, 10], sid_cm: 100}
+dose_grid: {resolution_cm: 1.0}
+run: {histories: 1000000, seed: 2026120931, engine: colab}

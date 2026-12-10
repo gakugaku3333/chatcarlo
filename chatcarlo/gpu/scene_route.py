@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from .physics_sets import NAME
+from .physics_sets import ELECTRON, NAME
 from .condition import sha256
 
 
@@ -74,6 +74,13 @@ def classify(raw):
     """Return (route, translated scene, legacy) or None for diagnostics."""
     if not isinstance(raw, dict):
         return None
+    physics = raw.get('physics')
+    if isinstance(physics, dict) and 'specialization' in physics:
+        _fixed(physics['specialization'], ELECTRON, 'physics.specialization')
+        for key in ('template', 'tally', 'domain'):
+            if key in raw:
+                raise ValueError(f'physics.specialization / {key}: 混在させられません')
+        return 'free', raw, False
     legacy = raw.get('domain') == 'therapy_mv'
     markers = [name for name, present in (
         ('template', 'template' in raw), ('domain', legacy), ('tally', 'tally' in raw)

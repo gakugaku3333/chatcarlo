@@ -21,10 +21,11 @@ interpretation guide and "Known sharp edges" stay in CLAUDE.md because they appl
 |---|---|
 | `tally: {kind: pdd_ocr}` | Electron transport in the fixed water slab. Use `geometry[0].lateral: infinite` and the fixed source and geometry in [the water example](../../examples/therapy/water_pdd_ocr.yaml). |
 | `template: prostate_seed_7field` | Seven-field seed case. Use [the seed example](../../examples/therapy/prostate_seed_7field_template.yaml) and supply `--bundle` for generation, approval and execution. |
+| `physics.specialization: electron-transport` | Free geometry with a material-filled world box, rectangular axial beam and cubic dose grid. See [the mixed example](../../examples/therapy/free_mixed.yaml). |
 | `domain: therapy_mv` | Legacy water or seed input with a migration warning. |
 | No marker | Diagnostic route, up to 150 keV. |
 
-Water and seed read histories, seed and engine from YAML `run:`. When the code version changes, use a new output
+Water, seed and free geometry read histories, seed and engine from YAML `run:`. When the code version changes, use a new output
 directory and regenerate approval with `preview` → `approve` → `run`.
 
 ## Transport
@@ -122,7 +123,7 @@ directions. Gates and the lead-slab measurement (its −0.08% in-beam air kerma 
 Box/cylinder/sphere (later wins) with electron transport, boundary method (ii) safety distance, one cubic `FreeGrid` in MeV.
 Validated: CPU event-for-event identity with `t2_kernel.h` on the water slab (B0), and statistically on T4 against sealed EGS5 for P7
 condition C and the 60 keV axis PDD at 1 cm, plus CPU twin vs T4 on the B0 mixed scene (B1, `docs/validation/gpu/b/b1/RESULTS.md`).
-Not validated: 10 MV, other mixed scenes, air/vacuum, rotation; not reachable from CLI/YAML and no Gy conversion yet (B2).
+B2 exposes the kernel via `physics.specialization: electron-transport` and writes `dose.npz` in Gy/history using 64 sample points per voxel. See [B2 results](../../docs/validation/gpu/b/b2/RESULTS.md) for the CLI checks. Physics validation remains limited to the B0/B1 configurations above.
 Rayleigh's argument order differs between host and NVRTC, so CPU/GPU histories diverge after Rayleigh: compare statistically.
 
 ### GPU physics vs `transport.py` (A4u, D13 — models differ on purpose)

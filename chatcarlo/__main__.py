@@ -433,17 +433,43 @@ def cmd_run(args) -> int:
     return 0
 
 
-def cmd_plot(args) -> int:
+def cmd_plot(args, geometry=None) -> int:
     from .plotting import plot_dose_npz
 
     out = args.out or args.npz.rsplit(".", 1)[0] + "_maps.png"
     ok = plot_dose_npz(args.npz, out, quantity=args.quantity, axis=args.axis,
-                        pos_cm=args.pos, scene_path=args.scene)
+                        pos_cm=args.pos, scene_path=args.scene if geometry is None else None,
+                        geometry=geometry)
     if not ok:
         print("[エラー] 線量グリッドが全てゼロのため描画できません", file=sys.stderr)
         return 1
     print(f"線量マップを書き出しました: {out}")
     return 0
+
+
+def _plot_arguments(parser):
+    parser.add_argument("npz")
+    parser.add_argument("-o", "--out")
+    parser.add_argument("--scene", help="指定するとジオメトリー輪郭を断面に重ねる")
+    parser.add_argument("--quantity", choices=["dose", "h10", "relerr-dose", "relerr-h10"],
+                      default="dose",
+                      help="relerr-*は相対誤差Rマップ（統計未到達ボクセルは別色でマスク）。"
+                           "--no-uncertaintyで生成した.npzには無い")
+    parser.add_argument("--axis", choices=["x", "y", "z"], default=None,
+                      help="未指定なら最大値ボクセルを通る3断面（既定）")
+    parser.add_argument("--pos", type=float, default=None, help="--axis指定時の断面位置[cm]")
+    parser.set_defaults(func=cmd_plot)
+    return parser
+
+
+def _free_plot(argv, scene):
+    from .gpu.free_entry import display_geometry, translate
+    args = _plot_arguments(argparse.ArgumentParser(prog="chatcarlo plot")).parse_args(argv)
+    try:
+        return cmd_plot(args, geometry=display_geometry(translate(scene), args.npz))
+    except (OSError, ValueError, KeyError) as exc:
+        print(f'[エラー] {exc}', file=sys.stderr)
+        return 1
 
 
 def cmd_xs(args) -> int:
@@ -508,7 +534,8 @@ def _mv_dispatch(argv):
     try:
         from pathlib import Path
         import yaml
-        raw = yaml.safe_load(Path(path).read_text())
+        yaml_text = Path(path).read_text()
+        raw = yaml.safe_load(yaml_text)
     except (OSError, ValueError, yaml.YAMLError):
         return None
     from .gpu import scene_route
@@ -530,15 +557,21 @@ def _mv_dispatch(argv):
     except ValueError as exc:
         print(f'[エラー] {exc}', file=sys.stderr)
         return 2
+    if route == 'free' and command == 'plot':
+        return _free_plot(argv[1:], scene)
     if command in ('trace', 'animate', 'plot'):
         print('[エラー] 治療領域では未対応', file=sys.stderr)
         return 1
 
-    if route == 'seed':
+    if route == 'free':
+        from .gpu.free_entry import main as mv_main
+    elif route == 'seed':
         from .gpu.seed_entry import main as mv_main
     else:
         from .gpu.therapy_entry import main as mv_main
     try:
+        if route == 'free':
+            return mv_main(argv, scene=scene, yaml_text=yaml_text)
         return mv_main(argv) if legacy else mv_main(argv, scene=scene)
     except (OSError, ValueError, KeyError, RuntimeError) as exc:
         print(f'[エラー] {exc}', file=sys.stderr)
@@ -653,18 +686,7 @@ def main() -> int:
     pr.add_argument('--run-dir')
     pr.set_defaults(func=cmd_run)
 
-    ppl = sub.add_parser("plot", help="線量/H*(10)マップの断面図を生成")
-    ppl.add_argument("npz")
-    ppl.add_argument("-o", "--out")
-    ppl.add_argument("--scene", help="指定するとジオメトリー輪郭を断面に重ねる")
-    ppl.add_argument("--quantity", choices=["dose", "h10", "relerr-dose", "relerr-h10"],
-                      default="dose",
-                      help="relerr-*は相対誤差Rマップ（統計未到達ボクセルは別色でマスク）。"
-                           "--no-uncertaintyで生成した.npzには無い")
-    ppl.add_argument("--axis", choices=["x", "y", "z"], default=None,
-                      help="未指定なら最大値ボクセルを通る3断面（既定）")
-    ppl.add_argument("--pos", type=float, default=None, help="--axis指定時の断面位置[cm]")
-    ppl.set_defaults(func=cmd_plot)
+    _plot_arguments(sub.add_parser("plot", help="線量/H*(10)マップの断面図を生成"))
 
     px = sub.add_parser("xs", help="断面積カーブを描画")
     px.add_argument("materials", nargs="+")

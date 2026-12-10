@@ -75,19 +75,23 @@ scene.yamlの`source.mas`（管電流時間積 [mAs]）を指定すると、Spek
 > 被ばく評価には、その位置に直接細かいグリッドを敷いて計算すること
 > （詳細は[docs/lessons_learned.md](docs/lessons_learned.md)）。
 
-## 治療の水の板と前立腺シード
+## 電子輸送のシーン
 
 | YAML の指定 | 計算 |
 |---|---|
 | `tally: {kind: pdd_ocr}` | 水 30 cm の板で電子を輸送し、PDD と OCR を採点。横は `lateral: infinite` と指定する。[水の板の例](examples/therapy/water_pdd_ocr.yaml) |
 | `template: prostate_seed_7field` | 前立腺シードの 7 門照射。[シードの例](examples/therapy/prostate_seed_7field_template.yaml) |
+| `physics.specialization: electron-transport` | 水・肺・骨・鉛の世界と箱・円柱・球で、吸収線量を Gy/history で採点。[混合場の例](examples/therapy/free_mixed.yaml) |
 | 上の指定を省略 | 診断のシーン（上限 150 keV） |
 
 水の板は `geometry` と `source.position`・`direction`・`field` で記述します。
 照射野は水の入射面（焦点から 100 cm）で 10×10 cm² です。線源には Mohan 10 MV・4 MV、
 単色の `energy_keV`、または治療用の連続 bin を指定できます。水の板は既定の封印済みの束を使います。
 シードは `preview`・`approve`・`run` に `--bundle B` が必要です。履歴数・seed・engine は
-どちらも YAML の `run:` に指定します。
+各経路で YAML の `run:` に指定します。自由形状では `cpu_local` と `colab` を選べます。
+世界の外は真空です。矩形の照射野を z 軸方向に向け、世界を等間隔の立方体に分けて採点します。
+水の板と同じ既定の束を使い、同じ手順で承認して実行します。自由形状の出力は
+`plot DIR/results/dose.npz --scene SCENE` または `preview SCENE --dose DIR/results/dose.npz --quantity dose` で表示できます。
 
 ```bash
 # ユーザーが preview.html を確認してから approve する

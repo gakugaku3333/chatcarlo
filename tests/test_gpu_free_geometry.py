@@ -307,8 +307,13 @@ def test_b07_source_hashes_and_h4_pins():
     tracked = subprocess.check_output(['git', 'ls-tree', '--name-only', BASE, 'chatcarlo/gpu/'],
                                       cwd=ROOT, text=True).splitlines()
     expected = [ROOT/name for name in tracked if Path(name).suffix in ('.py', '.json', '.h', '.cpp', '.cu')]
-    assert sources == {p.name: hash_baseline(p) for p in expected}
-    h4 = Path(a4u_h4_gate.__file__)
+    # B2 (2026-12-09 plan) added the free entry and changed the scene router.
+    # Every other B0 source must stay byte-identical to BASE.
+    b2_added, b2_changed = {'free_entry.py', 'free_colab.py'}, {'scene_route.py'}
+    assert set(sources) == {p.name for p in expected} | b2_added
+    assert {name: sources[name] for name in sources if name not in b2_added | b2_changed} == {
+        p.name: hash_baseline(p) for p in expected if p.name not in b2_changed}
+    h4 =Path(a4u_h4_gate.__file__)
     assert a4u_h4_gate.sha(h4) == hash_baseline(h4)
     h4_sources = [p for p in expected if p.name.startswith('t2_') and p.suffix in ('.h', '.cpp')]
     h4_sources += [free.HERE.parent/name for name in ('photon_physics.h', 'g5_base.h', 'physics_set.h',

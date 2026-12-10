@@ -46,7 +46,9 @@ historical records, not regenerated data.
 `chatcarlo/gpu/therapy_entry.py` (water 30 cm, `lateral: infinite`, 10×10 cm² at SSD 100 cm, P7 scoring ±20 cm).
 Runtime reads an externally exported sealed `therapy_bundle`. `template: prostate_seed_7field` selects
 `chatcarlo/gpu/seed_entry.py` (`--bundle B` for `preview`, `approve`, `run`). Both read histories, seed and engine from
-YAML `run:`. Legacy `domain: therapy_mv` emits a migration warning. Diagnostic sources stay
+YAML `run:`. For a material-filled world with box, cylinder and sphere objects,
+`physics.specialization: electron-transport` selects `chatcarlo/gpu/free_entry.py` and a voxel absorbed-dose output
+(Gy/history). See [the mixed example](examples/therapy/free_mixed.yaml). Legacy `domain: therapy_mv` emits a migration warning. Diagnostic sources stay
 at maximum 150 keV; `physics.set` optionally names the single GPU physics set, `chatcarlo-photon-electron-v1` (the entry
 picks its specialization: local deposition for diagnostic, electron transport for therapy; retired names are rejected). Standing rules:
 [.claude/rules/mv.md](.claude/rules/mv.md), status: [docs/validation/mv/STATUS.md](docs/validation/mv/STATUS.md).

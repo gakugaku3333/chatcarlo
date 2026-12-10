@@ -32,7 +32,7 @@ PREPROCESSOR = shutil.which('clang') or shutil.which('gcc') or shutil.which('cc'
 
 def modules():
     """(label, source, options) for every module a launcher compiles with NVRTC."""
-    from chatcarlo.gpu import core, therapy, seed_core
+    from chatcarlo.gpu import core, free, therapy, seed_core
     common = ('-DP5_GPU', '-DP5_RNG_PHILOX')
     local = core.CUDA_OPTIONS + ('-DG5_SET_ID=1', '-DG5_SET_TAG=1ULL', '-DG5_PHOTON_STACK_CAP=18',
                                  '-DG5_PHOTON_FAULT=0', '-DG5_TEST_TWO_PHOTONS=0')
@@ -49,6 +49,8 @@ def modules():
                     electron + (f'-DG5_TEST_LEGACY_ELECTRON={legacy}',)))
         out.append((f'seed(legacy={legacy})', seed_core.cuda_source(),
                     seed + (f'-DG5_TEST_LEGACY_ELECTRON={legacy}',)))
+    out.extend((f'free(observe={observe})', free.source_text('gpu.cu', observe),
+                free.cuda_options(observe)) for observe in (False, True))
     return out
 
 

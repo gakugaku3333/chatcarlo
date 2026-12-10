@@ -150,7 +150,7 @@ def _overlay_geometry_contour(ax_plt, geometry, axis, pos_cm, origin_cm, voxel_s
 
 def plot_dose_npz(npz_path: str, out_path: str, quantity: str = "dose",
                    axis: str | None = None, pos_cm: float | None = None,
-                   scene_path: str | None = None) -> bool:
+                   scene_path: str | None = None, geometry=None) -> bool:
     """線量/H*(10)/相対誤差マップをPNGに書き出す。
 
     axis未指定時は最大値ボクセルを通る3断面（既定）。axis指定時はその1断面のみ
@@ -187,8 +187,7 @@ def plot_dose_npz(npz_path: str, out_path: str, quantity: str = "dose",
         vmin = max(float(data[data > 0].min()), vmax * 1e-6)
         center_idx = dict(zip(("x", "y", "z"), max_voxel_index(data)))
 
-    geometry = None
-    if scene_path:
+    if geometry is None and scene_path:
         from .geometry import Geometry
         from .scene import load_scene
         scene = load_scene(scene_path)

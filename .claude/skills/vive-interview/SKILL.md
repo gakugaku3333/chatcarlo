@@ -110,7 +110,7 @@ description: どんなシミュレーションをしたいのかをヒアリン�
 | 評価量 | ボクセルの吸収線量（カーマ近似）、H*(10)、相対誤差R、材料別の吸収エネルギー | 臓器線量（臓器の形を持たない → 臓器の位置にある水・軟組織の吸収線量で代える）。電子の輸送（二次電子平衡が崩れる境界付近の吸収線量は近似になる） |
 | 絶対値 | `source.mas` または CTDIvol（`source.ctdi_vol_mGy`）での校正（`kvp` の線源のみ） | 単色・任意スペクトル、平行ビームでの絶対値（→ 1 historyあたりの相対値） |
 | 線量の格子 | シーン全体に均一な格子（`--resolution`）。断面図・Rマップ | 一部の領域だけ細かい格子（→ 全体の解像度を上げる。メモリと時間が増える） |
-| 治療の入口 | 水の板は `tally: {kind: pdd_ocr}` と `geometry[0].lateral: infinite`、前立腺シードは `template: prostate_seed_7field`（下の「治療領域（MV）の入口」） | 自由形状での電子輸送やシードの任意配置 |
+| 治療の入口 | 水の板は `tally: {kind: pdd_ocr}` と `geometry[0].lateral: infinite`、前立腺シードは `template: prostate_seed_7field`。箱・円柱・球を使う自由形状の電子輸送は `physics.specialization: electron-transport`（[混合場の例](../../../examples/therapy/free_mixed.yaml)）。背景は水・肺・骨・鉛、照射野は z 軸方向の矩形 | シードの任意配置、自由形状の空気背景・物体回転・H*(10) |
 | 出力の形 | 段階3の表にあるもの。検出器面の画像（scene.yaml の `detector:` ＋ `run --engine gpu`。Colab は `preview` → 承認 → `approve` → `run`。2026-10-24 に依頼 2 で入口から通した: `docs/jsmp133/request_2_entry/RESULTS.md`） | 検出器画像の GPU 計算は箱だけ・`mas`/ヒール効果/回転なし（→ 箱で近似、相対値。円柱・球が要るなら NumPy 版で、時間がかかると伝える）。複数の実行を並べた図・動画を作るコマンドはない（→ 出てきた NPZ から作る後処理と明示する） |
 
 ## 段階3: 結果の出力形式の確認
@@ -128,6 +128,7 @@ description: どんなシミュレーションをしたいのかをヒアリン�
 | 出力の形 | 作り方 |
 |---|---|
 | 水の板の PDD・OCR（電子輸送） | `tally: {kind: pdd_ocr}` の `run` が `results/dose.npz` と受領書を出力する。吸収線量は Gy/history、沈着エネルギーは MeV の合計。 |
+| 自由形状の吸収線量（電子輸送） | `results/dose.npz` に Gy/history と相対誤差 R を出力。`plot --scene SCENE` や `preview SCENE --dose X.npz --quantity dose` で表示。 |
 | 前立腺シードあり／なしの線量比 | `template: prostate_seed_7field` を使い、束を指定して実行。 |
 | 材料ごとの吸収エネルギー、吸収・脱出の割合（校正時はその値） | `run` の標準出力 |
 | 線量・H*(10)の断面図（3断面、または指定した軸と位置） | `plot`（`--quantity dose/h10`、`--axis`、`--pos`） |

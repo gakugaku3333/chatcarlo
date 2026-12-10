@@ -35,17 +35,18 @@ vive-interviewから引き継いだ場合は `runs/<シーン名>/requirements.m
 価値のある成果物は、`docs/` 以下の適切な場所へ意図的にコピーして追跡する
 （`runs/`はgitignore対象で自動では残らない）。
 
-## 治療の水の板・前立腺シード
+## 水の板・前立腺シード・自由形状の電子輸送
 
-`tally: {kind: pdd_ocr}` の水の板と `template: prostate_seed_7field` のシードは、
-YAML の `run:` に履歴数・seed・engine を記述する。旧式の `domain: therapy_mv` もこの手順で扱う。
+`tally: {kind: pdd_ocr}` の水の板と `template: prostate_seed_7field` のシード、
+`physics.specialization: electron-transport` の自由形状は、YAML の `run:` に履歴数・seed・engine を記述する。旧式の `domain: therapy_mv` もこの手順で扱う。
 
 1. `chatcarlo validate SCENE` → `chatcarlo preview SCENE --out DIR` を実行する。DIR は
    リポジトリ外の新しい出力先にする。
 2. 関門1と同様に使用者に `DIR/preview.html` を提示し、承認を得る。
-   水の板は電子を運び、横は無限の板として計算することを確認する。軌跡表示は未対応なので関門2は省略する。
+   水の板は横が無限であること、自由形状は世界・物体・線源・格子と材質密度を確認する。軌跡表示は未対応なので関門2は省略する。
 3. `chatcarlo approve SCENE --preview DIR` → `chatcarlo run SCENE --out DIR` を実行し、結果と受領書を確認する。
-   シードでは `preview`・`approve`・`run` に `--bundle B` を添える。
+   シードでは `preview`・`approve`・`run` に `--bundle B` を添える。自由形状の `results/dose.npz` は、
+   `plot --scene SCENE` または `preview SCENE --dose X.npz --quantity dose` で表示する。
    版が変わったら、新しい DIR でプレビューからやり直して承認を取り直す。
 
 ## 関門1: ジオメトリー確認

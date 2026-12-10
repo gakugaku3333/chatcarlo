@@ -60,7 +60,14 @@ def build_dose_overlay(npz_path, scene, quantity="h10") -> dict:
         raise DoseOverlayError(f"線量.npz: 期待値 読み取り可能な正しい入力、実際の値 {exc}") from exc
 
 
-def _build(data, scene, quantity):
+def build_explicit_dose_overlay(npz_path, scene, origin, width, shape, *, mask_air=True):
+    """Build the drawing grid from a scene's explicit scoring grid."""
+    grid = VoxelGrid(np.asarray(origin), shape, width)
+    with np.load(npz_path, allow_pickle=False) as data:
+        return _build(data, scene, "dose", grid=grid, mask_air=mask_air)
+
+
+def _build(data, scene, quantity, *, grid=None, mask_air=True):
     if quantity not in ("h10", "dose"):
         _expect("quantity", "h10 または dose", quantity)
     calibrated_key, relative_key, unit = (("h10_pSv", "h10_per_history_pSv", "pSv")
@@ -74,13 +81,19 @@ def _build(data, scene, quantity):
     if not np.isfinite(size) or size <= 0:
         _expect("voxel_size_cm", "正の有限値", size)
     geometry = Geometry(scene.raw["geometry"])
-    grid = VoxelGrid.from_bbox(geometry.tally_bbox_min, geometry.tally_bbox_max, size)
+    explicit = grid is not None
+    if explicit:
+        if size != grid.voxel_size_cm:
+            _expect("voxel_size_cm", grid.voxel_size_cm, size)
+    else:
+        grid = VoxelGrid.from_bbox(geometry.tally_bbox_min, geometry.tally_bbox_max, size)
     shape = data["shape"]
     if shape.shape != (3,) or not np.array_equal(shape, grid.shape):
         _expect("shape", grid.shape, shape.tolist())
     shape = tuple(int(x) for x in shape)
     origin = data["origin_cm"]
-    if origin.shape != (3,) or not np.allclose(origin, grid.origin_cm, rtol=0, atol=1e-9):
+    tolerance = 0 if explicit else 1e-9
+    if origin.shape != (3,) or not np.allclose(origin, grid.origin_cm, rtol=0, atol=tolerance):
         _expect("origin_cm", grid.origin_cm.tolist(), origin.tolist())
     values, _ = select_quantity(data, quantity)
     stat_keys = (f"rel_err_{quantity}", "n_batches", "n_batches_hit")
@@ -107,8 +120,10 @@ def _build(data, scene, quantity):
     if stats:
         zero |= hit == 0
     src = np.asarray(scene.raw["source"]["position"])
-    near = (~zero & (mats == geometry.background) &
-            (np.linalg.norm(points - src, axis=1) < geometry.nearest_object_distance_cm(src)))
+    near = np.zeros_like(zero)
+    if mask_air:
+        near = (~zero & (mats == geometry.background) &
+                (np.linalg.norm(points - src, axis=1) < geometry.nearest_object_distance_cm(src)))
     why = np.zeros(len(values), dtype=np.uint8)
     if stats:
         why |= (R > diagnostics._UNRELIABLE_R_THRESHOLD).astype(np.uint8)
@@ -119,6 +134,8 @@ def _build(data, scene, quantity):
     reference = max(values[masks["main"]], default=0) or max(values[masks["unreliable"]], default=0)
     counts = {"zero": int(zero.sum()), "near_source_air": int(near.sum()),
               "below_range": {}, "thinned": {}, "embedded": {}}
+    if not mask_air:
+        del counts["near_source_air"]
     columns, decades = {}, {}
     for name, limit in (("main", 30000), ("unreliable", 20000)):
         mask = masks[name]
@@ -140,11 +157,12 @@ def _build(data, scene, quantity):
                f"mAs={source.get('mas', '未指定')}")
     calibration_note = f".npz は校正済み。シーンの設定: {setting}" if calibrated else "相対値・校正なし"
     unit_label = f"{'H*(10)' if quantity == 'h10' else '吸収線量'} [{unit if calibrated else unit + '/history'}]"
-    notes = ["外形が同じ別のシーンは見分けられない。",
-             "色は turbo（低い値は青、高い値は赤）。半透明の重なりで画面の色は変わる。数値はクリックで確認。"]
+    notes = ["色は turbo（低い値は青、高い値は赤）。半透明の重なりで画面の色は変わる。数値はクリックで確認。"]
+    if not explicit:
+        notes.insert(0, "外形が同じ別のシーンは見分けられない。")
     if not stats:
         notes.append("統計の情報が無いため、どのボクセルの信頼性も確かめていない")
-    if quantity == "dose":
+    if quantity == "dose" and mask_air:
         notes.append("空気のボクセルの吸収線量は、人や検出器がいる位置の評価には使えない")
     if source.get("rotation") is not None:
         notes.append("線源近くの空気は、最初の線源の位置だけで判定している。")
@@ -157,7 +175,8 @@ def _build(data, scene, quantity):
         notes.append("表示は間引き済み。空間的な広がりは保つが、隣り合うボクセルが欠ける")
     if not masks["main"].any():
         if masks["unreliable"].any():
-            notes.append("統計条件を満たすボクセルが無い。-n を増やすか --batch-size を下げる")
+            notes.append("統計条件を満たすボクセルが無い。run.histories を増やす" if explicit else
+                         "統計条件を満たすボクセルが無い。-n を増やすか --batch-size を下げる")
         elif np.all(near[values > 0]):
             notes.append("正の値はすべて線源のすぐ近くの空気（点線源の 1/r² による非物理的な値）にある。評価したい位置に細かいグリッドを敷く")
         else:

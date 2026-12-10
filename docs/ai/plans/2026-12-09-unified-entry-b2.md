@@ -1,6 +1,6 @@
 # 計画: 入口の統一 B2（自由な形の幾何の電子輸送を YAML・CLI から使い、dose.npz に Gy で出す）
 
-- 状態: approved（2026-12-09 ユーザー承認、実装は Codex）
+- 状態: implemented（2026-12-09 ユーザー承認、Codex 実装。2026-12-10 A7 を T4 で合格、結果は docs/validation/gpu/b/b2/RESULTS.md）
 - Codexレビュー: 2巡（骨子: 致命 2・実質 6、詳細: 致命 0・実質 11・軽微 1。すべて採用、末尾の表）
 - 規模: 重（単位の換算・データの完全性・承認の契約）
 - 親: [B の計画](2026-12-08-unified-entry-b/plan.md)、[B1](2026-12-09-unified-entry-b1.md)（核は P7 C・60 keV PDD・混合の幾何で合格）
